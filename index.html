@@ -1215,5 +1215,74 @@
       renderSoftwareHub();
     });
   </script>
+  <!-- Firebase Live Sync Module (mmsh-mobilemservice) -->
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+  import {
+    getFirestore,
+    collection,
+    onSnapshot,
+    addDoc,
+    updateDoc,
+    deleteDoc,
+    doc,
+    serverTimestamp,
+    query,
+    orderBy
+  } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+
+  // မိုးမိုးရဲ့ Firebase Config Key များ
+  const firebaseConfig = {
+    apiKey: "AIzaSyBgvu4XdI_WfUgIqadCjnKrQDESl3ETsjk",
+    authDomain: "mmsh-mobilemservice.firebaseapp.com",
+    projectId: "mmsh-mobilemservice",
+    storageBucket: "mmsh-mobilemservice.firebasestorage.app",
+    messagingSenderId: "834575593033",
+    appId: "1:834575593033:web:90f49c4452372824861998",
+    measurementId: "G-FC24Y16NP4"
+  };
+
+  // Initialize Firebase & Firestore
+  const app = initializeApp(firebaseConfig);
+  const db = getFirestore(app);
+  const itemsCol = collection(db, "software_items");
+
+  // 1. Live Real-time Sync (User အားလုံးဆီ တိုက်ရိုက် Update လုပ်ပေးမည်)
+  const q = query(itemsCol, orderBy("createdAt", "desc"));
+  onSnapshot(q, (snapshot) => {
+    const liveItems = snapshot.docs.map((d) => ({
+      id: d.id,
+      ...d.data()
+    }));
+
+    window.softwareItems = liveItems;
+    if (typeof window.renderSoftwareHub === "function") {
+      window.renderSoftwareHub();
+    }
+    if (typeof window.renderAdminTable === "function") {
+      window.renderAdminTable();
+    }
+  }, (error) => {
+    console.error("Firestore sync error:", error);
+  });
+
+  // 2. Admin Functions (Add / Edit / Delete)
+  window.fbAddItem = async (itemData) => {
+    await addDoc(itemsCol, {
+      ...itemData,
+      createdAt: serverTimestamp()
+    });
+  };
+
+  window.fbUpdateItem = async (id, itemData) => {
+    const docRef = doc(db, "software_items", id);
+    await updateDoc(docRef, itemData);
+  };
+
+  window.fbDeleteItem = async (id) => {
+    const docRef = doc(db, "software_items", id);
+    await deleteDoc(docRef);
+  };
+</script>
 </body>
 </html>
