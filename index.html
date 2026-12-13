@@ -1,0 +1,1219 @@
+<!DOCTYPE html>
+<html lang="my" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MMSH Mobile Service — Hardware Lab • Software Hub • Admin</title>
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Noto Sans Myanmar, Padauk, Inter, JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&family=Noto+Sans+Myanmar:wght@400;500;600;700&family=Padauk:wght@400;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Noto Sans Myanmar"', 'Padauk', 'Inter', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'Noto Sans Myanmar', 'Padauk', 'Inter', sans-serif;
+      background-color: #020617;
+      color: #e2e8f0;
+      overflow-x: hidden;
+    }
+    .pcb-grid {
+      background-color: #070d1e;
+      background-image:
+        radial-gradient(rgba(56, 189, 248, 0.08) 1px, transparent 1px),
+        linear-gradient(to right, rgba(30, 41, 59, 0.45) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(30, 41, 59, 0.45) 1px, transparent 1px);
+      background-size: 22px 22px, 44px 44px, 44px 44px;
+    }
+    .glow-cyan { filter: drop-shadow(0 0 6px rgba(34, 211, 238, 0.9)); }
+    .glow-amber { filter: drop-shadow(0 0 7px rgba(251, 191, 36, 0.9)); }
+    .glow-emerald { filter: drop-shadow(0 0 6px rgba(52, 211, 153, 0.9)); }
+    .glow-red { filter: drop-shadow(0 0 6px rgba(248, 113, 113, 0.9)); }
+    .glow-blue { filter: drop-shadow(0 0 6px rgba(59, 130, 246, 0.9)); }
+
+    @keyframes pulseDot {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(1.2); }
+    }
+    .fault-blink {
+      animation: pulseDot 0.65s ease-in-out infinite;
+    }
+    @keyframes dashMove {
+      to { stroke-dashoffset: -36; }
+    }
+    .dash-flow {
+      stroke-dasharray: 8 6;
+      animation: dashMove 1.1s linear infinite;
+    }
+    .dash-flow-fast {
+      stroke-dasharray: 8 6;
+      animation: dashMove 0.65s linear infinite;
+    }
+    .dash-paused {
+      animation-play-state: paused !important;
+    }
+
+    input[type="range"].custom-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      background: #1e293b;
+      height: 8px;
+      border-radius: 9999px;
+      outline: none;
+    }
+    input[type="range"].custom-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: #22d3ee;
+      cursor: pointer;
+      box-shadow: 0 0 10px rgba(34, 211, 238, 0.85);
+      border: 2px solid #020617;
+    }
+    /* Smooth view transitions */
+    .tab-panel {
+      animation: fadeIn 0.22s ease-out;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-cyan-500/30 selection:text-cyan-200">
+
+  <!-- Toast Notification Container (No alert()/confirm()) -->
+  <div id="toastContainer" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 max-w-xs w-full pointer-events-none"></div>
+
+  <!-- Custom Confirm Modal (No confirm()) -->
+  <div id="confirmModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4">
+    <div class="bg-slate-900 border border-slate-700 rounded-2xl p-5 max-w-sm w-full shadow-2xl space-y-4">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-rose-500/20 text-rose-400 flex items-center justify-center shrink-0">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m9-.75a9 9 0 11-18 0 9 9 0 0118 0zm-9 3.75h.008v.008H12v-.008z"/></svg>
+        </div>
+        <div>
+          <h3 id="confirmTitle" class="font-bold text-slate-100 text-sm">သေချာပါသလား?</h3>
+          <p id="confirmMessage" class="text-xs text-slate-400 mt-0.5">ဤလုပ်ဆောင်ချက်ကို ပြန်ပြင်လို့ မရပါ။</p>
+        </div>
+      </div>
+      <div class="flex justify-end gap-2">
+        <button id="confirmCancelBtn" class="px-4 py-2 rounded-xl text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-300 transition cursor-pointer">မလုပ်တော့ပါ</button>
+        <button id="confirmOkBtn" class="px-4 py-2 rounded-xl text-xs font-semibold bg-rose-600 hover:bg-rose-500 text-white transition cursor-pointer">အတည်ပြုမည်</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 1. HEADER & NAVIGATION ==================== -->
+  <header class="sticky top-0 z-40 bg-slate-950/85 backdrop-blur-md border-b border-slate-800/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6">
+      <div class="flex items-center justify-between h-16 sm:h-18 gap-3">
+
+        <!-- Brand Logo & Title -->
+        <button onclick="switchTab('home')" class="flex items-center gap-2.5 text-left group cursor-pointer shrink-0">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-cyan-500 to-emerald-500 flex items-center justify-center shadow-lg shadow-cyan-500/20 group-hover:scale-105 transition">
+            <svg class="w-6 h-6 text-slate-950" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 3v1.5M4.5 8.25H3m18 0h-1.5M4.5 12H3m18 0h-1.5m-15 3.75H3m18 0h-1.5M8.25 19.5V21M12 3v1.5m0 15V21m3.75-18v1.5m0 15V21m-9-1.5h10.5a2.25 2.25 0 002.25-2.25V6.75a2.25 2.25 0 00-2.25-2.25H6.75A2.25 2.25 0 004.5 6.75v10.5a2.25 2.25 0 002.25 2.25zm.75-12h9v9h-9v-9z"/>
+            </svg>
+          </div>
+          <div>
+            <div class="font-bold text-sm sm:text-base text-slate-100 leading-tight tracking-tight">MMSH Mobile Service</div>
+            <div class="text-[10px] sm:text-[11px] text-cyan-400 font-medium">Hardware Lab • Software Hub • Unlock Services</div>
+          </div>
+        </button>
+
+        <!-- Desktop Navigation Tabs -->
+        <nav class="hidden lg:flex items-center gap-1 bg-slate-900/90 border border-slate-800 p-1 rounded-xl">
+          <button data-tab="home" class="nav-tab px-3.5 py-2 rounded-lg text-xs font-semibold transition cursor-pointer">ပင်မ (Home)</button>
+          <button data-tab="lab" class="nav-tab px-3.5 py-2 rounded-lg text-xs font-semibold transition cursor-pointer">Hardware Lab</button>
+          <button data-tab="software" class="nav-tab px-3.5 py-2 rounded-lg text-xs font-semibold transition cursor-pointer">Software &amp; Firmware</button>
+          <button data-tab="services" class="nav-tab px-3.5 py-2 rounded-lg text-xs font-semibold transition cursor-pointer">VIP &amp; ဝန်ဆောင်မှု</button>
+        </nav>
+
+        <!-- Right: Admin Button & Mobile Menu Toggle -->
+        <div class="flex items-center gap-2">
+          <button onclick="openAdminTab()" id="headerAdminBtn" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-400 hover:to-orange-400 text-slate-950 shadow-lg shadow-amber-500/20 flex items-center gap-1.5 transition cursor-pointer">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z"/></svg>
+            <span>Admin</span>
+          </button>
+
+          <button id="mobileMenuBtn" class="lg:hidden p-2 rounded-xl bg-slate-900 border border-slate-700 text-slate-300 hover:text-white cursor-pointer" aria-label="Menu">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Navigation Dropdown -->
+      <div id="mobileMenu" class="hidden lg:hidden pb-3 pt-1 border-t border-slate-800/80 space-y-1">
+        <button data-tab="home" class="nav-tab-mobile w-full text-left px-3 py-2.5 rounded-xl text-sm font-semibold transition cursor-pointer">ပင်မ (Home)</button>
+        <button data-tab="lab" class="nav-tab-mobile w-full text-left px-3 py-2.5 rounded-xl text-sm font-semibold transition cursor-pointer">Hardware Lab</button>
+        <button data-tab="software" class="nav-tab-mobile w-full text-left px-3 py-2.5 rounded-xl text-sm font-semibold transition cursor-pointer">Software &amp; Firmware</button>
+        <button data-tab="services" class="nav-tab-mobile w-full text-left px-3 py-2.5 rounded-xl text-sm font-semibold transition cursor-pointer">VIP &amp; ဝန်ဆောင်မှု</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== MAIN CONTENT AREA ==================== -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
+
+    <!-- ==================== TAB 1: HOME (ပင်မ) ==================== -->
+    <section id="tab-home" class="tab-panel space-y-6">
+      <!-- Hero Banner -->
+      <div class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-slate-900 via-slate-900 to-cyan-950/60 border border-slate-700/80 p-6 sm:p-10 shadow-2xl">
+        <div class="relative z-10 max-w-3xl space-y-4">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-500/15 border border-cyan-500/40 text-cyan-300 text-xs font-semibold">
+            <span class="w-2 h-2 rounded-full bg-cyan-400 animate-pulse"></span>
+            ဖုန်းပြင်ဆရာများနှင့် ဝါသနာရှင်များအတွက် All-in-One Portal
+          </div>
+          <h1 class="text-2xl sm:text-4xl font-extrabold text-white leading-snug">
+            <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-emerald-400">MMSH Mobile Service</span> မှ ကြိုဆိုပါသည်
+          </h1>
+          <p class="text-sm sm:text-base text-slate-300 leading-relaxed">
+            Hardware Circuit Interactive Animations များ၊ စိတ်ချရသော Free &amp; Paid Software/Firmware များ၊ FRP / Mi Account / Tool Rental ဝန်ဆောင်မှုများကို တစ်နေရာတည်းမှာ လွယ်ကူစွာ အသုံးပြုနိုင်ပါပြီ။
+          </p>
+
+          <!-- Social & Contact Pills -->
+          <div class="flex flex-wrap gap-2.5 pt-2">
+            <a href="https://t.me/MOEMOE34569" target="_blank" rel="noopener" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-sky-500/20 hover:bg-sky-500/30 border border-sky-500/40 text-sky-300 text-xs font-semibold transition">
+              <span>Telegram: @MOEMOE34569</span>
+            </a>
+            <a href="viber://chat?number=+959670145127" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-purple-500/20 hover:bg-purple-500/30 border border-purple-500/40 text-purple-300 text-xs font-semibold transition">
+              <span>Viber: 09670145127</span>
+            </a>
+            <a href="https://www.youtube.com/@MMSH-p3s2m" target="_blank" rel="noopener" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-rose-500/20 hover:bg-rose-500/30 border border-rose-500/40 text-rose-300 text-xs font-semibold transition">
+              <span>YouTube: @MMSH-p3s2m</span>
+            </a>
+            <a href="https://www.tiktok.com/@moemoe19936" target="_blank" rel="noopener" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-slate-200 text-xs font-semibold transition">
+              <span>TikTok: @moemoe19936</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Stats Cards -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+        <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-4 sm:p-5">
+          <div class="text-xs text-slate-400 font-medium">Hardware Animations</div>
+          <div class="text-2xl sm:text-3xl font-bold text-cyan-400 font-mono mt-1">3+</div>
+          <div class="text-[11px] text-emerald-400 mt-1">Interactive Diagrams</div>
+        </div>
+        <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-4 sm:p-5">
+          <div class="text-xs text-slate-400 font-medium">Free &amp; Paid Tools</div>
+          <div id="homeTotalItemsStat" class="text-2xl sm:text-3xl font-bold text-emerald-400 font-mono mt-1">0</div>
+          <div class="text-[11px] text-slate-400 mt-1">Admin မှ တိုက်ရိုက်ထိန်းချုပ်နိုင်</div>
+        </div>
+        <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-4 sm:p-5">
+          <div class="text-xs text-slate-400 font-medium">Firmware &amp; Services</div>
+          <div class="text-2xl sm:text-3xl font-bold text-amber-400 font-mono mt-1">24/7</div>
+          <div class="text-[11px] text-slate-400 mt-1">Remote FRP / Unlock</div>
+        </div>
+        <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-4 sm:p-5">
+          <div class="text-xs text-slate-400 font-medium">VIP Technical Group</div>
+          <div class="text-2xl sm:text-3xl font-bold text-purple-400 font-mono mt-1">ACTIVE</div>
+          <div class="text-[11px] text-purple-300 mt-1">MOE MOE TECH GROUP</div>
+        </div>
+      </div>
+
+      <!-- Quick Jump Cards -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <button onclick="switchTab('lab')" class="text-left group bg-slate-900/90 hover:bg-slate-900 border border-slate-800 hover:border-cyan-500/60 rounded-2xl p-5 transition cursor-pointer shadow-lg">
+          <div class="w-11 h-11 rounded-xl bg-cyan-500/15 text-cyan-400 flex items-center justify-center mb-3 group-hover:scale-105 transition">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 13.5l10.5-11.25L12 10.5h8.25L9.75 21.75 12 13.5H3.75z"/></svg>
+          </div>
+          <h3 class="font-bold text-slate-100 text-base">Hardware Lab (Animations)</h3>
+          <p class="text-xs text-slate-400 mt-1.5 leading-relaxed">Backlight IC (Boost Converter), Boot Sequence (DC Supply + Faults) နဲ့ RF Network (WTR3925) တို့ကို Animation ဖြင့် လေ့လာပါ။</p>
+        </button>
+
+        <button onclick="switchTab('software')" class="text-left group bg-slate-900/90 hover:bg-slate-900 border border-slate-800 hover:border-emerald-500/60 rounded-2xl p-5 transition cursor-pointer shadow-lg">
+          <div class="w-11 h-11 rounded-xl bg-emerald-500/15 text-emerald-400 flex items-center justify-center mb-3 group-hover:scale-105 transition">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3"/></svg>
+          </div>
+          <h3 class="font-bold text-slate-100 text-base">Software &amp; Firmware Hub</h3>
+          <p class="text-xs text-slate-400 mt-1.5 leading-relaxed">Free Tools, Drivers, Firmware ဖိုင်များနှင့် Paid Tool / Rent ဝန်ဆောင်မှုများကို ရှာဖွေဒေါင်းလုဒ် ရယူနိုင်ပါသည်။</p>
+        </button>
+
+        <button onclick="switchTab('services')" class="text-left group bg-slate-900/90 hover:bg-slate-900 border border-slate-800 hover:border-purple-500/60 rounded-2xl p-5 transition cursor-pointer shadow-lg">
+          <div class="w-11 h-11 rounded-xl bg-purple-500/15 text-purple-400 flex items-center justify-center mb-3 group-hover:scale-105 transition">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09z"/></svg>
+          </div>
+          <h3 class="font-bold text-slate-100 text-base">VIP Group &amp; ဝန်ဆောင်မှုများ</h3>
+          <p class="text-xs text-slate-400 mt-1.5 leading-relaxed">Tool Rental/Credits, Xiaomi/Honor FRP, iCloud, Digital Subscriptions နှင့် MOE MOE TECH GROUP ဝင်ရောက်ရန်။</p>
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: HARDWARE LAB ==================== -->
+    <section id="tab-lab" class="tab-panel hidden space-y-5">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <h2 class="text-xl sm:text-2xl font-bold text-white">Hardware Lab <span class="text-cyan-400 text-base font-mono">(Interactive)</span></h2>
+          <p class="text-xs sm:text-sm text-slate-400">Circuit အလုပ်လုပ်ပုံကို တိုက်ရိုက်နှိပ်ကြည့်ပြီး စမ်းသပ်လေ့လာပါ</p>
+        </div>
+
+        <!-- Lab Sub-tabs -->
+        <div class="flex flex-wrap gap-2">
+          <button onclick="switchLabSub('backlight')" data-sub="backlight" class="lab-sub-btn px-3.5 py-2 rounded-xl text-xs font-bold border transition cursor-pointer">Backlight IC</button>
+          <button onclick="switchLabSub('boot')" data-sub="boot" class="lab-sub-btn px-3.5 py-2 rounded-xl text-xs font-bold border transition cursor-pointer">Boot Sequence</button>
+          <button onclick="switchLabSub('rf')" data-sub="rf" class="lab-sub-btn px-3.5 py-2 rounded-xl text-xs font-bold border transition cursor-pointer">RF Network (WTR3925)</button>
+        </div>
+      </div>
+
+      <!-- SUB-TAB A: Backlight IC (Boost Converter) -->
+      <div id="lab-backlight" class="lab-panel space-y-4">
+        <div class="pcb-grid border border-slate-700/80 rounded-2xl p-4 shadow-2xl overflow-x-auto">
+          <div class="flex items-center justify-between mb-3 text-xs">
+            <span class="font-bold text-amber-300">Backlight Boost Converter (3.7V → 15V - 30V+)</span>
+            <span id="blVoltageReadout" class="font-mono font-bold text-emerald-400 bg-emerald-950/70 border border-emerald-500/40 px-2.5 py-1 rounded-lg">LED_A: 21.1 V</span>
+          </div>
+          <svg viewBox="0 0 820 280" class="w-full h-auto min-w-[600px]">
+            <!-- Base traces -->
+            <path d="M 80 100 L 210 100 L 340 100 L 420 100 L 560 100 L 680 100 L 680 220" fill="none" stroke="#334155" stroke-width="5" stroke-linecap="round"/>
+            <path id="blActiveFlow" d="M 80 100 L 210 100 L 340 100 L 420 100 L 560 100 L 680 100 L 680 220" fill="none" stroke="#34d399" stroke-width="4" class="dash-flow glow-emerald"/>
+            <path d="M 380 100 L 380 175" fill="none" stroke="#f59e0b" stroke-width="4.5" class="dash-flow"/>
+            <path d="M 575 100 L 575 210" fill="none" stroke="#38bdf8" stroke-width="3.5"/>
+
+            <!-- Battery VPH_PWR -->
+            <rect x="20" y="70" width="95" height="60" rx="10" fill="#1e293b" stroke="#f59e0b" stroke-width="2.5"/>
+            <text x="67" y="96" text-anchor="middle" fill="#fcd34d" font-size="11.5" font-weight="700" class="font-mono">VPH_PWR</text>
+            <text x="67" y="114" text-anchor="middle" fill="#94a3b8" font-size="10.5" class="font-mono">3.7V</text>
+
+            <!-- Coil -->
+            <rect x="190" y="72" width="130" height="56" rx="10" fill="#0f172a" stroke="#f59e0b" stroke-width="2"/>
+            <path d="M 205 100 C 205 80, 230 80, 230 100 C 230 80, 255 80, 255 100 C 255 80, 280 80, 280 100 C 280 80, 305 80, 305 100" fill="none" stroke="#fbbf24" stroke-width="3.5"/>
+            <text x="255" y="146" text-anchor="middle" fill="#e2e8f0" font-size="11" font-weight="700">Boost Coil (L)</text>
+
+            <!-- Backlight IC -->
+            <rect x="315" y="175" width="135" height="72" rx="12" fill="#0f172a" stroke="#22d3ee" stroke-width="2.5"/>
+            <text x="382" y="206" text-anchor="middle" fill="#38bdf8" font-size="11.5" font-weight="700">Backlight IC</text>
+            <text x="382" y="226" text-anchor="middle" fill="#94a3b8" font-size="9.5" class="font-mono">PWM / SW Control</text>
+
+            <!-- Diode -->
+            <polygon points="435,80 435,120 475,100" fill="#1e293b" stroke="#34d399" stroke-width="3"/>
+            <line x1="475" y1="80" x2="475" y2="120" stroke="#34d399" stroke-width="3.5"/>
+            <text x="455" y="68" text-anchor="middle" fill="#6ee7b7" font-size="10.5" font-weight="700">Schottky Diode</text>
+
+            <!-- Output Cap -->
+            <line x1="555" y1="150" x2="595" y2="150" stroke="#38bdf8" stroke-width="4"/>
+            <line x1="555" y1="168" x2="595" y2="168" stroke="#94a3b8" stroke-width="4"/>
+            <text x="608" y="164" fill="#cbd5e1" font-size="10" class="font-mono">C_OUT</text>
+
+            <!-- LCD LED Strip -->
+            <rect x="645" y="65" width="135" height="175" rx="14" fill="#1e293b" stroke="#475569" stroke-width="2"/>
+            <text x="712" y="90" text-anchor="middle" fill="#f8fafc" font-size="11.5" font-weight="700">LCD Backlight</text>
+            <circle class="bl-led-bulb" cx="712" cy="122" r="14" fill="#facc15" opacity="0.7"/>
+            <circle class="bl-led-bulb" cx="712" cy="160" r="14" fill="#facc15" opacity="0.7"/>
+            <circle class="bl-led-bulb" cx="712" cy="198" r="14" fill="#facc15" opacity="0.7"/>
+          </svg>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-4 bg-slate-900/90 border border-slate-800 rounded-2xl p-4">
+          <div class="md:col-span-5 flex flex-col justify-center gap-3">
+            <div class="flex items-center justify-between text-xs font-semibold">
+              <span class="text-cyan-300">CABC / PWM အလင်းအမှောင် (0% - 100%)</span>
+              <span id="blPwmLabel" class="font-mono text-cyan-400">70%</span>
+            </div>
+            <input id="blPwmSlider" type="range" min="0" max="100" value="70" class="custom-slider w-full"/>
+            <button id="blPlayPauseBtn" class="w-fit px-4 py-2 rounded-xl text-xs font-bold bg-cyan-500 hover:bg-cyan-400 text-slate-950 transition cursor-pointer">⏸ ရပ်မည် (Pause)</button>
+          </div>
+          <div class="md:col-span-7 bg-slate-950/80 border border-slate-800 rounded-xl p-3.5 text-xs sm:text-sm text-slate-300 leading-relaxed">
+            <span class="font-bold text-amber-300">ရှင်းလင်းချက်:</span> Backlight IC က LCD ဆီက <span class="font-mono text-cyan-300">PWM / CABC</span> အချက်ပြမှု ရတာနဲ့ Coil ကို တစ်စက္ကန့် အကြိမ်သိန်းချီ အဖွင့်/အပိတ် (Switching) လုပ်ပေးပြီး 3.7V မှ <span class="font-mono text-emerald-300">15V - 30V+</span> မြှင့်ထုတ်ပေးပါတယ်။ Switch OFF အချိန်မှာ Diode မှတစ်ဆင့် Capacitor နဲ့ LED_A ဆီ ဗို့အားအမြင့် စီးဝင်ပါတယ်။
+          </div>
+        </div>
+      </div>
+
+      <!-- SUB-TAB B: Boot Sequence -->
+      <div id="lab-boot" class="lab-panel hidden space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3 bg-slate-900/90 border border-slate-800 rounded-2xl p-3.5">
+          <div class="flex flex-wrap gap-2">
+            <button onclick="setBootFault('normal')" data-bf="normal" class="boot-fault-btn px-3 py-1.5 rounded-lg text-xs font-semibold border cursor-pointer">ပုံမှန် (Normal)</button>
+            <button onclick="setBootFault('short')" data-bf="short" class="boot-fault-btn px-3 py-1.5 rounded-lg text-xs font-semibold border cursor-pointer">VPH_PWR Short</button>
+            <button onclick="setBootFault('nops')" data-bf="nops" class="boot-fault-btn px-3 py-1.5 rounded-lg text-xs font-semibold border cursor-pointer">No PS_HOLD</button>
+            <button onclick="setBootFault('emmc')" data-bf="emmc" class="boot-fault-btn px-3 py-1.5 rounded-lg text-xs font-semibold border cursor-pointer">Dead eMMC (9008)</button>
+          </div>
+          <div class="flex items-center gap-2 bg-slate-950 border border-slate-700 rounded-xl px-3 py-1.5 font-mono text-xs sm:text-sm">
+            <span class="text-amber-400 font-bold">4.00V</span>
+            <span class="text-slate-600">|</span>
+            <span id="bootAmpDisplay" class="text-emerald-400 font-bold">0.720A</span>
+          </div>
+        </div>
+
+        <div class="pcb-grid border border-slate-700/80 rounded-2xl p-4 shadow-2xl overflow-x-auto">
+          <svg viewBox="0 0 860 220" class="w-full h-auto min-w-[640px]">
+            <!-- Flow lines -->
+            <line x1="125" y1="110" x2="180" y2="110" stroke="#f87171" stroke-width="5" class="dash-flow"/>
+            <line id="bootLinePmic" x1="295" y1="110" x2="355" y2="110" stroke="#fbbf24" stroke-width="5" class="dash-flow"/>
+            <line id="bootLinePshold" x1="470" y1="110" x2="530" y2="110" stroke="#c084fc" stroke-width="5" class="dash-flow"/>
+            <line id="bootLineEmmc" x1="645" y1="110" x2="705" y2="110" stroke="#34d399" stroke-width="5" class="dash-flow"/>
+
+            <!-- Blocks -->
+            <g transform="translate(20,75)">
+              <rect width="105" height="70" rx="12" fill="#1e293b" stroke="#f87171" stroke-width="2.5"/>
+              <text x="52" y="32" text-anchor="middle" fill="#fca5a5" font-size="12" font-weight="700">Battery</text>
+              <text x="52" y="50" text-anchor="middle" fill="#94a3b8" font-size="10" class="font-mono">VBAT / VPH</text>
+            </g>
+            <g transform="translate(180,75)">
+              <rect id="bootBoxPmic" width="115" height="70" rx="12" fill="#1e293b" stroke="#fbbf24" stroke-width="2.5"/>
+              <text x="57" y="32" text-anchor="middle" fill="#fde68a" font-size="12" font-weight="700">PMIC</text>
+              <text x="57" y="50" text-anchor="middle" fill="#94a3b8" font-size="9.5" class="font-mono">Buck / LDO 1.8V</text>
+            </g>
+            <g transform="translate(355,75)">
+              <rect id="bootBoxPshold" width="115" height="70" rx="12" fill="#1e293b" stroke="#c084fc" stroke-width="2.5"/>
+              <text x="57" y="32" text-anchor="middle" fill="#e9d5ff" font-size="11.5" font-weight="700">PS_HOLD</text>
+              <text x="57" y="50" text-anchor="middle" fill="#94a3b8" font-size="9.5" class="font-mono">1.8V Lock</text>
+            </g>
+            <g transform="translate(530,75)">
+              <rect id="bootBoxCpu" width="115" height="70" rx="12" fill="#1e293b" stroke="#38bdf8" stroke-width="2.5"/>
+              <text x="57" y="32" text-anchor="middle" fill="#7dd3fc" font-size="12" font-weight="700">CPU / SoC</text>
+              <text x="57" y="50" text-anchor="middle" fill="#94a3b8" font-size="9.5" class="font-mono">PBL → XBL</text>
+            </g>
+            <g transform="translate(705,75)">
+              <rect id="bootBoxEmmc" width="130" height="70" rx="12" fill="#1e293b" stroke="#34d399" stroke-width="2.5"/>
+              <text x="65" y="32" text-anchor="middle" fill="#6ee7b7" font-size="11.5" font-weight="700">eMMC / Display</text>
+              <text x="65" y="50" text-anchor="middle" fill="#94a3b8" font-size="9.5" class="font-mono">Android OS</text>
+            </g>
+          </svg>
+        </div>
+
+        <div id="bootDescBox" class="bg-slate-900/90 border-l-4 border-emerald-400 rounded-2xl p-4 text-xs sm:text-sm text-slate-200 leading-relaxed">
+          ပုံမှန်ပါဝါနိုးလာချိန်: Battery → VPH_PWR → PMIC → Buck/LDO (0.8V/1.8V) → CPU က PS_HOLD (1.8V) ပြန်ပို့ပြီး eMMC/UFS ထဲမှ OS ဖတ်ကာ Logo မှ Home Screen သို့ တက်လာပါတယ်။ (DC Supply: 0.65A - 0.85A)
+        </div>
+      </div>
+
+      <!-- SUB-TAB C: RF Network (WTR3925) -->
+      <div id="lab-rf" class="lab-panel hidden space-y-4">
+        <div class="flex flex-wrap items-center gap-2 bg-slate-900/90 border border-slate-800 rounded-2xl p-3">
+          <button onclick="setRfMode('all')" data-rf="all" class="rf-mode-btn px-3.5 py-1.5 rounded-lg text-xs font-bold border cursor-pointer">ALL (အားလုံး)</button>
+          <button onclick="setRfMode('tx')" data-rf="tx" class="rf-mode-btn px-3.5 py-1.5 rounded-lg text-xs font-bold border cursor-pointer">TX (လှိုင်းလွှတ်)</button>
+          <button onclick="setRfMode('prx')" data-rf="prx" class="rf-mode-btn px-3.5 py-1.5 rounded-lg text-xs font-bold border cursor-pointer">PRX (အဓိကဖမ်း)</button>
+          <button onclick="setRfMode('drx')" data-rf="drx" class="rf-mode-btn px-3.5 py-1.5 rounded-lg text-xs font-bold border cursor-pointer">DRX (အရန်ဖမ်း)</button>
+        </div>
+
+        <div class="pcb-grid border border-slate-700/80 rounded-2xl p-4 shadow-2xl overflow-x-auto">
+          <svg viewBox="0 0 860 280" class="w-full h-auto min-w-[640px]">
+            <!-- TX (Red) -->
+            <path id="rfTxLine" d="M 155 80 L 250 80 L 385 80 L 420 55 L 555 55 L 605 100 L 765 100" fill="none" stroke="#f87171" stroke-width="4.5" class="dash-flow glow-red"/>
+            <!-- PRX (Blue) -->
+            <path id="rfPrxLine" d="M 765 135 L 605 135 L 385 135 L 155 135" fill="none" stroke="#3b82f6" stroke-width="4.5" class="dash-flow glow-blue"/>
+            <!-- DRX (Cyan) -->
+            <path id="rfDrxLine" d="M 765 215 L 605 215 L 385 215 L 250 215 L 155 180" fill="none" stroke="#22d3ee" stroke-width="4.5" class="dash-flow glow-cyan"/>
+
+            <!-- CPU/Baseband -->
+            <rect x="25" y="65" width="130" height="145" rx="12" fill="#0f172a" stroke="#64748b" stroke-width="2.5"/>
+            <text x="90" y="130" text-anchor="middle" fill="#f8fafc" font-size="12" font-weight="700">Baseband / CPU</text>
+            <text x="90" y="149" text-anchor="middle" fill="#94a3b8" font-size="9.5" class="font-mono">TX/PRX/DRX_BB_IQ</text>
+
+            <!-- WTR3925 -->
+            <rect x="250" y="65" width="135" height="165" rx="12" fill="#0f172a" stroke="#38bdf8" stroke-width="2.5"/>
+            <text x="317" y="142" text-anchor="middle" fill="#38bdf8" font-size="12" font-weight="700" class="font-mono">WTR3925</text>
+            <text x="317" y="160" text-anchor="middle" fill="#94a3b8" font-size="9.5">Transceiver IC</text>
+
+            <!-- PA Block -->
+            <rect x="420" y="25" width="135" height="60" rx="10" fill="#1e293b" stroke="#f87171" stroke-width="2"/>
+            <text x="487" y="53" text-anchor="middle" fill="#fca5a5" font-size="11.5" font-weight="700">PA Block</text>
+            <text x="487" y="69" text-anchor="middle" fill="#94a3b8" font-size="9" class="font-mono">Power Amplifier</text>
+
+            <!-- S100 ANT SW -->
+            <rect x="605" y="85" width="90" height="80" rx="10" fill="#1e293b" stroke="#64748b" stroke-width="2"/>
+            <text x="650" y="120" text-anchor="middle" fill="#f8fafc" font-size="11" font-weight="700" class="font-mono">S100</text>
+            <text x="650" y="137" text-anchor="middle" fill="#94a3b8" font-size="9.5">ANT SW</text>
+
+            <!-- S201 DRX-SW -->
+            <rect x="605" y="185" width="90" height="60" rx="10" fill="#1e293b" stroke="#22d3ee" stroke-width="2"/>
+            <text x="650" y="212" text-anchor="middle" fill="#67e8f9" font-size="11" font-weight="700" class="font-mono">S201</text>
+            <text x="650" y="229" text-anchor="middle" fill="#94a3b8" font-size="9">DRX-SW</text>
+
+            <!-- Cell Tower -->
+            <polygon points="790,75 765,195 815,195" fill="none" stroke="#e2e8f0" stroke-width="2.5"/>
+            <circle cx="790" cy="70" r="7" fill="#38bdf8"/>
+            <text x="790" y="218" text-anchor="middle" fill="#f8fafc" font-size="11" font-weight="700">တာဝါတိုင်</text>
+          </svg>
+        </div>
+
+        <div id="rfDescBox" class="bg-slate-900/90 border-l-4 border-cyan-400 rounded-2xl p-4 text-xs sm:text-sm text-slate-200 leading-relaxed">
+          <span class="font-bold text-cyan-300">ALL Mode:</span> TX (အနီ) = ဖုန်းမှ တာဝါတိုင်သို့ လှိုင်းလွှတ် • PRX (အပြာ) = အဓိကလှိုင်းဖမ်း (ပျက်လျှင် No Service) • DRX (စိမ်းပြာ) = အရန်လှိုင်းဖမ်း (ပျက်လျှင် လိုင်းအားနည်း/4G နှေး)။
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: SOFTWARE & FIRMWARE HUB ==================== -->
+    <section id="tab-software" class="tab-panel hidden space-y-5">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div>
+          <h2 class="text-xl sm:text-2xl font-bold text-white">Software &amp; Firmware Hub</h2>
+          <p class="text-xs sm:text-sm text-slate-400">Free Tools, Drivers, Firmware ဖိုင်များနှင့် Paid / Rent ဝန်ဆောင်မှုများ</p>
+        </div>
+
+        <!-- Search Bar -->
+        <div class="relative w-full md:w-80">
+          <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z"/></svg>
+          <input id="hubSearchInput" type="text" placeholder="Tool / Firmware နာမည် ရှာရန်..." class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-slate-900 border border-slate-700 focus:border-cyan-500 text-xs sm:text-sm text-slate-100 outline-none transition"/>
+        </div>
+      </div>
+
+      <!-- Category Filter Pills -->
+      <div class="flex flex-wrap gap-2">
+        <button data-cat="All" class="cat-pill px-3.5 py-1.5 rounded-full text-xs font-semibold border transition cursor-pointer">အားလုံး (All)</button>
+        <button data-cat="Free Tools" class="cat-pill px-3.5 py-1.5 rounded-full text-xs font-semibold border transition cursor-pointer">Free Tools</button>
+        <button data-cat="Firmware" class="cat-pill px-3.5 py-1.5 rounded-full text-xs font-semibold border transition cursor-pointer">Firmware</button>
+        <button data-cat="Drivers" class="cat-pill px-3.5 py-1.5 rounded-full text-xs font-semibold border transition cursor-pointer">Drivers</button>
+        <button data-cat="Paid / Rent Tools" class="cat-pill px-3.5 py-1.5 rounded-full text-xs font-semibold border transition cursor-pointer">Paid / Rent Tools</button>
+      </div>
+
+      <!-- Software Cards Grid -->
+      <div id="softwareGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+    </section>
+
+    <!-- ==================== TAB 4: VIP & SERVICES ==================== -->
+    <section id="tab-services" class="tab-panel hidden space-y-6">
+      <div>
+        <h2 class="text-xl sm:text-2xl font-bold text-white">VIP Group &amp; <span class="text-purple-400">ဝန်ဆောင်မှုများ</span></h2>
+        <p class="text-xs sm:text-sm text-slate-400">စိတ်ချယုံကြည်ရသော Tool Rental, Remote Unlock နှင့် Technical Support ဝန်ဆောင်မှုများ</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <!-- Service 1 -->
+        <div class="bg-slate-900/90 border border-slate-800 hover:border-cyan-500/50 rounded-2xl p-5 flex flex-col justify-between gap-4 transition">
+          <div class="space-y-2">
+            <span class="inline-block px-2.5 py-0.5 rounded-full bg-cyan-500/15 text-cyan-300 border border-cyan-500/30 text-[11px] font-bold">Rent &amp; Credits</span>
+            <h3 class="text-lg font-bold text-white">Unlock Tool / DFT Pro / Chimera / BD Auth</h3>
+            <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+              နာရီပိုင်း / ရက်ပိုင်း အငှား (Rental) များ၊ Activations နှင့် Auth Tool Credits များကို ဈေးနှုန်းသက်သာစွာဖြင့် ချက်ချင်း ဆောင်ရွက်ပေးပါသည်။
+            </p>
+          </div>
+          <a href="https://t.me/MOEMOE34569" target="_blank" rel="noopener" class="w-full text-center py-2.5 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold text-xs sm:text-sm transition">Telegram မှ ဆက်သွယ်ဝယ်ယူရန်</a>
+        </div>
+
+        <!-- Service 2 -->
+        <div class="bg-slate-900/90 border border-slate-800 hover:border-emerald-500/50 rounded-2xl p-5 flex flex-col justify-between gap-4 transition">
+          <div class="space-y-2">
+            <span class="inline-block px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 text-[11px] font-bold">Remote Unlock</span>
+            <h3 class="text-lg font-bold text-white">Xiaomi / Honor / Mi Account &amp; iCloud</h3>
+            <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+              Official Mi Account Remove, Xiaomi &amp; Honor FRP Remote Service, Samsung FRP နှင့် iCloud Bypass/Unlock ဝန်ဆောင်မှုများ။
+            </p>
+          </div>
+          <a href="https://t.me/MOEMOE34569" target="_blank" rel="noopener" class="w-full text-center py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs sm:text-sm transition">Telegram မှ ဈေးနှုန်းမေးရန်</a>
+        </div>
+
+        <!-- Service 3 -->
+        <div class="bg-slate-900/90 border border-slate-800 hover:border-amber-500/50 rounded-2xl p-5 flex flex-col justify-between gap-4 transition">
+          <div class="space-y-2">
+            <span class="inline-block px-2.5 py-0.5 rounded-full bg-amber-500/15 text-amber-300 border border-amber-500/30 text-[11px] font-bold">Digital Subscriptions</span>
+            <h3 class="text-lg font-bold text-white">CapCut Pro / Canva Pro / ExpressVPN</h3>
+            <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+              Video Editing နှင့် နေ့စဉ်သုံး Premium Account များ (CapCut Pro, Canva Pro, ExpressVPN) ကို အာမခံဖြင့် ရောင်းချပေးနေပါသည်။
+            </p>
+          </div>
+          <a href="https://t.me/MOEMOE34569" target="_blank" rel="noopener" class="w-full text-center py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs sm:text-sm transition">Order တင်ရန် (Telegram)</a>
+        </div>
+
+        <!-- Service 4: VIP Group -->
+        <div class="bg-gradient-to-br from-purple-950/70 to-slate-900 border border-purple-500/40 rounded-2xl p-5 flex flex-col justify-between gap-4">
+          <div class="space-y-2">
+            <span class="inline-block px-2.5 py-0.5 rounded-full bg-purple-500/20 text-purple-300 border border-purple-500/40 text-[11px] font-bold">VIP Community</span>
+            <h3 class="text-lg font-bold text-white">MOE MOE TECH GROUP (Telegram VIP)</h3>
+            <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+              ဖုန်းပြင်နည်းပညာ ဆွေးနွေးမှုများ၊ Schematic နှင့် Hardware/Software ပြစ်ချက်ရှာနည်း ဗီဒီယိုသင်ခန်းစာများ အမြဲမျှဝေပေးနေပါသည်။
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <a href="https://t.me/MOEMOE34569" target="_blank" rel="noopener" class="flex-1 text-center py-2.5 px-3 rounded-xl bg-purple-500 hover:bg-purple-400 text-white font-bold text-xs transition">Telegram: @MOEMOE34569</a>
+            <a href="viber://chat?number=+959670145127" class="flex-1 text-center py-2.5 px-3 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-slate-100 font-bold text-xs transition">Viber: 09670145127</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 5: ADMIN DASHBOARD ==================== -->
+    <section id="tab-admin" class="tab-panel hidden space-y-6">
+
+      <!-- Admin Login Gate -->
+      <div id="adminLoginGate" class="max-w-md mx-auto bg-slate-900 border border-slate-700 rounded-3xl p-6 sm:p-8 shadow-2xl space-y-5 mt-6">
+        <div class="text-center space-y-2">
+          <div class="w-12 h-12 rounded-2xl bg-amber-500/20 text-amber-400 flex items-center justify-center mx-auto">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 10-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 002.25-2.25v-6.75a2.25 2.25 0 00-2.25-2.25H6.75a2.25 2.25 0 00-2.25 2.25v6.75a2.25 2.25 0 002.25 2.25z"/></svg>
+          </div>
+          <h2 class="text-xl font-bold text-white">Admin Panel Login</h2>
+          <p class="text-xs text-slate-400">Software &amp; Firmware စာရင်းများကို စီမံခန့်ခွဲရန် Password ထည့်ပါ</p>
+        </div>
+
+        <form id="adminLoginForm" class="space-y-4">
+          <div>
+            <label class="block text-xs font-semibold text-slate-300 mb-1.5">Admin Password</label>
+            <input id="adminPasswordInput" type="password" placeholder="Password ထည့်ပါ..." class="w-full px-4 py-2.5 rounded-xl bg-slate-950 border border-slate-700 focus:border-amber-500 text-sm text-white outline-none"/>
+            <p class="text-[11px] text-slate-500 mt-1.5">Demo Password: <code class="text-amber-400 font-mono bg-slate-950 px-1.5 py-0.5 rounded">mmsh2026</code></p>
+          </div>
+          <button type="submit" class="w-full py-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-400 hover:to-orange-400 text-slate-950 font-bold text-sm transition cursor-pointer">
+            ဝင်ရောက်မည် (Login)
+          </button>
+        </form>
+      </div>
+
+      <!-- Admin Dashboard Content (Shown after login) -->
+      <div id="adminDashboardContent" class="hidden space-y-6">
+        <!-- Top Bar -->
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-slate-900 border border-slate-800 rounded-2xl p-4">
+          <div>
+            <h2 class="text-xl font-bold text-white flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+              Admin Dashboard
+            </h2>
+            <p class="text-xs text-slate-400">ပြင်ဆင်မှုအားလုံး Browser localStorage တွင် အလိုအလျောက် သိမ်းဆည်းပေးပါသည်</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button onclick="exportJsonData()" class="px-3 py-2 rounded-xl text-xs font-semibold bg-cyan-500/20 hover:bg-cyan-500/30 text-cyan-300 border border-cyan-500/40 cursor-pointer">Export JSON</button>
+            <label class="px-3 py-2 rounded-xl text-xs font-semibold bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 border border-emerald-500/40 cursor-pointer">
+              Import JSON
+              <input id="importJsonInput" type="file" accept=".json" class="hidden"/>
+            </label>
+            <button onclick="confirmResetDefaults()" class="px-3 py-2 rounded-xl text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-600 cursor-pointer">Reset Defaults</button>
+            <button onclick="adminLogout()" class="px-3 py-2 rounded-xl text-xs font-semibold bg-rose-500/20 hover:bg-rose-500/30 text-rose-300 border border-rose-500/40 cursor-pointer">Logout</button>
+          </div>
+        </div>
+
+        <!-- Summary Stats -->
+        <div class="grid grid-cols-3 gap-3">
+          <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4">
+            <div class="text-xs text-slate-400">စုစုပေါင်း (Total)</div>
+            <div id="adminStatTotal" class="text-2xl font-bold text-white font-mono mt-1">0</div>
+          </div>
+          <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4">
+            <div class="text-xs text-slate-400">အခမဲ့ (Free)</div>
+            <div id="adminStatFree" class="text-2xl font-bold text-emerald-400 font-mono mt-1">0</div>
+          </div>
+          <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4">
+            <div class="text-xs text-slate-400">အခပေး (Paid/Rent)</div>
+            <div id="adminStatPaid" class="text-2xl font-bold text-amber-400 font-mono mt-1">0</div>
+          </div>
+        </div>
+
+        <!-- Add / Edit Form -->
+        <div class="bg-slate-900 border border-slate-800 rounded-2xl p-5 space-y-4">
+          <div class="flex items-center justify-between">
+            <h3 id="formHeading" class="font-bold text-slate-100 text-sm sm:text-base">Software / Firmware အသစ် ထည့်ရန်</h3>
+            <button id="cancelEditBtn" onclick="resetItemForm()" class="hidden text-xs text-rose-400 hover:underline cursor-pointer">Edit ပယ်ဖျက်မည်</button>
+          </div>
+
+          <form id="itemForm" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3.5">
+            <input type="hidden" id="editItemId" value=""/>
+            <div class="lg:col-span-2">
+              <label class="block text-[11px] font-semibold text-slate-400 mb-1">ခေါင်းစဉ် (Title) *</label>
+              <input id="itemTitle" required type="text" placeholder="ဥပမာ- MMSH ADB Tool" class="w-full px-3.5 py-2 rounded-xl bg-slate-950 border border-slate-700 focus:border-cyan-500 text-xs sm:text-sm text-white outline-none"/>
+            </div>
+            <div>
+              <label class="block text-[11px] font-semibold text-slate-400 mb-1">အမျိုးအစား (Category) *</label>
+              <select id="itemCategory" class="w-full px-3.5 py-2 rounded-xl bg-slate-950 border border-slate-700 focus:border-cyan-500 text-xs sm:text-sm text-white outline-none">
+                <option value="Free Tools">Free Tools</option>
+                <option value="Firmware">Firmware</option>
+                <option value="Drivers">Drivers</option>
+                <option value="Paid / Rent Tools">Paid / Rent Tools</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-[11px] font-semibold text-slate-400 mb-1">Version</label>
+              <input id="itemVersion" type="text" placeholder="v1.0" class="w-full px-3.5 py-2 rounded-xl bg-slate-950 border border-slate-700 focus:border-cyan-500 text-xs sm:text-sm text-white outline-none"/>
+            </div>
+
+            <div>
+              <label class="block text-[11px] font-semibold text-slate-400 mb-1">ဖိုင်ဆိုဒ် (File Size)</label>
+              <input id="itemSize" type="text" placeholder="45 MB" class="w-full px-3.5 py-2 rounded-xl bg-slate-950 border border-slate-700 focus:border-cyan-500 text-xs sm:text-sm text-white outline-none"/>
+            </div>
+            <div>
+              <label class="block text-[11px] font-semibold text-slate-400 mb-1">အမျိုးအစား (Type)</label>
+              <select id="itemType" class="w-full px-3.5 py-2 rounded-xl bg-slate-950 border border-slate-700 focus:border-cyan-500 text-xs sm:text-sm text-white outline-none">
+                <option value="Free">Free (အခမဲ့)</option>
+                <option value="Paid">Paid / Rent (အခပေး)</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-[11px] font-semibold text-slate-400 mb-1">ဈေးနှုန်း (MMK/USDT)</label>
+              <input id="itemPrice" type="text" placeholder="ဥပမာ- 5,000 MMK" class="w-full px-3.5 py-2 rounded-xl bg-slate-950 border border-slate-700 focus:border-cyan-500 text-xs sm:text-sm text-white outline-none"/>
+            </div>
+            <div>
+              <label class="block text-[11px] font-semibold text-slate-400 mb-1">Download / Telegram Link *</label>
+              <input id="itemUrl" required type="url" placeholder="https://..." class="w-full px-3.5 py-2 rounded-xl bg-slate-950 border border-slate-700 focus:border-cyan-500 text-xs sm:text-sm text-white outline-none"/>
+            </div>
+
+            <div class="lg:col-span-3">
+              <label class="block text-[11px] font-semibold text-slate-400 mb-1">အကြောင်းအရာအကျဉ်း (Description)</label>
+              <input id="itemDesc" type="text" placeholder="Tool / Firmware အကြောင်း အတိုချုပ်..." class="w-full px-3.5 py-2 rounded-xl bg-slate-950 border border-slate-700 focus:border-cyan-500 text-xs sm:text-sm text-white outline-none"/>
+            </div>
+            <div class="flex items-end">
+              <button type="submit" id="saveItemBtn" class="w-full py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs sm:text-sm transition cursor-pointer">
+                + သိမ်းဆည်းမည် (Save)
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Existing Items Table -->
+        <div class="bg-slate-900 border border-slate-800 rounded-2xl overflow-hidden">
+          <div class="p-4 border-b border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <h3 class="font-bold text-slate-100 text-sm">ရှိပြီးသား Software / Firmware စာရင်း</h3>
+            <input id="adminSearchInput" type="text" placeholder="ဇယားထဲတွင် ရှာရန်..." class="px-3 py-1.5 rounded-lg bg-slate-950 border border-slate-700 text-xs text-white outline-none w-full sm:w-56"/>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-xs">
+              <thead class="bg-slate-950/70 text-slate-400 border-b border-slate-800">
+                <tr>
+                  <th class="px-4 py-3 font-semibold">Title</th>
+                  <th class="px-4 py-3 font-semibold">Category</th>
+                  <th class="px-4 py-3 font-semibold">Version / Size</th>
+                  <th class="px-4 py-3 font-semibold">Type / Price</th>
+                  <th class="px-4 py-3 font-semibold text-right">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="adminTableBody" class="divide-y divide-slate-800/80"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-slate-800/80 bg-slate-950/80 py-5 mt-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+      <div>© 2026 <span class="text-slate-300 font-semibold">MMSH Mobile Service</span> — Hardware Lab &amp; Software Hub</div>
+      <div>Telegram: <a href="https://t.me/MOEMOE34569" target="_blank" rel="noopener" class="text-cyan-400 hover:underline">@MOEMOE34569</a> • Viber: 09670145127</div>
+    </div>
+  </footer>
+
+  <!-- ==================== JAVASCRIPT ==================== -->
+  <script>
+    // ---------- DEFAULT STARTER DATA ----------
+    const STORAGE_KEY = 'mmsh_mobile_hub_items_v1';
+    const DEFAULT_ITEMS = [
+      {
+        id: 'mmsh-1',
+        title: 'MMSH ADB & Fastboot Tool',
+        category: 'Free Tools',
+        version: 'v2.4',
+        size: '28 MB',
+        type: 'Free',
+        price: '',
+        url: 'https://t.me/MOEMOE34569',
+        desc: 'Android ဖုန်းများ ADB/Fastboot Command, Reboot EDL, Bootloader စစ်ဆေးရန် အသုံးဝင်သော အခမဲ့ Tool။'
+      },
+      {
+        id: 'mmsh-2',
+        title: 'Xiaomi / Honor FRP Remote Service',
+        category: 'Paid / Rent Tools',
+        version: 'Online',
+        size: 'Remote',
+        type: 'Paid',
+        price: 'Contact MMK',
+        url: 'https://t.me/MOEMOE34569',
+        desc: 'Xiaomi, Redmi, Poco နှင့် Honor ဖုန်းများ FRP / Mi Account ကို အွန်လိုင်းမှ အမြန်ဆုံး ဖြေရှင်းပေးပါသည်။'
+      },
+      {
+        id: 'mmsh-3',
+        title: 'Qualcomm HS-USB QDLoader 9008 Driver',
+        category: 'Drivers',
+        version: 'v2.1.2',
+        size: '16 MB',
+        type: 'Free',
+        price: '',
+        url: 'https://t.me/MOEMOE34569',
+        desc: 'Windows 10/11 (64-bit) အတွက် Qualcomm EDL 9008 Port သိစေရန် မရှိမဖြစ် Driver။'
+      },
+      {
+        id: 'mmsh-4',
+        title: 'Unlock Tool / DFT Pro Rental',
+        category: 'Paid / Rent Tools',
+        version: 'Latest',
+        size: 'Rent',
+        type: 'Paid',
+        price: 'နာရီပိုင်း / ရက်ပိုင်း',
+        url: 'https://t.me/MOEMOE34569',
+        desc: 'Unlock Tool, DFT Pro, Chimera နှင့် Auth Tool များကို ဈေးနှုန်းသက်သာစွာ ငှားရမ်းအသုံးပြုနိုင်ပါသည်။'
+      },
+      {
+        id: 'mmsh-5',
+        title: 'Samsung A17 FRP File',
+        category: 'Firmware',
+        version: 'BIT-1',
+        size: '120 MB',
+        type: 'Paid',
+        price: '5,000 MMK',
+        url: 'https://t.me/MOEMOE34569',
+        desc: 'Samsung A17 FRP Bypass / Remove အတွက် စမ်းသပ်ပြီးသား ဖိုင်။'
+      },
+      {
+        id: 'mmsh-6',
+        title: 'Redmi Note 9 Pro Schematic Reference',
+        category: 'Free Tools',
+        version: 'PDF',
+        size: '14 MB',
+        type: 'Free',
+        price: '',
+        url: 'https://t.me/MOEMOE34569',
+        desc: 'Hardware ပြင်ဆင်သူများအတွက် Redmi Note 9 Pro (curtana/joyeuse) လမ်းကြောင်းကြည့် PDF ဖိုင်။'
+      }
+    ];
+
+    let items = [];
+    let activeCategory = 'All';
+    let isAdminLoggedIn = false;
+    let confirmCallback = null;
+
+    // ---------- LOAD / SAVE ----------
+    function loadItems() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed)) {
+            items = parsed;
+            return;
+          }
+        }
+      } catch (err) {
+        console.error('Load error:', err);
+      }
+      items = [...DEFAULT_ITEMS];
+      saveItems();
+    }
+
+    function saveItems() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
+      } catch (err) {
+        console.error('Save error:', err);
+      }
+      updateAllCounts();
+    }
+
+    function updateAllCounts() {
+      const total = items.length;
+      const freeCount = items.filter(i => i.type === 'Free').length;
+      const paidCount = items.filter(i => i.type !== 'Free').length;
+
+      document.getElementById('homeTotalItemsStat').textContent = total;
+      document.getElementById('adminStatTotal').textContent = total;
+      document.getElementById('adminStatFree').textContent = freeCount;
+      document.getElementById('adminStatPaid').textContent = paidCount;
+    }
+
+    // ---------- TOAST & CONFIRM ----------
+    function showToast(message, type = 'success') {
+      const container = document.getElementById('toastContainer');
+      const div = document.createElement('div');
+      const color = type === 'error'
+        ? 'bg-rose-950/95 border-rose-500/60 text-rose-200'
+        : 'bg-emerald-950/95 border-emerald-500/60 text-emerald-200';
+      div.className = `pointer-events-auto border rounded-xl px-4 py-3 text-xs font-semibold shadow-xl ${color}`;
+      div.textContent = message;
+      container.appendChild(div);
+      setTimeout(() => div.remove(), 3200);
+    }
+
+    function showConfirm(title, message, onOk) {
+      document.getElementById('confirmTitle').textContent = title;
+      document.getElementById('confirmMessage').textContent = message;
+      confirmCallback = onOk;
+      document.getElementById('confirmModal').classList.remove('hidden');
+      document.getElementById('confirmModal').classList.add('flex');
+    }
+
+    document.getElementById('confirmCancelBtn').addEventListener('click', () => {
+      document.getElementById('confirmModal').classList.add('hidden');
+      document.getElementById('confirmModal').classList.remove('flex');
+      confirmCallback = null;
+    });
+    document.getElementById('confirmOkBtn').addEventListener('click', () => {
+      document.getElementById('confirmModal').classList.add('hidden');
+      document.getElementById('confirmModal').classList.remove('flex');
+      if (confirmCallback) confirmCallback();
+      confirmCallback = null;
+    });
+
+    // ---------- NAVIGATION ----------
+    function switchTab(tabName) {
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+      document.getElementById(`tab-${tabName}`).classList.remove('hidden');
+
+      document.querySelectorAll('.nav-tab').forEach(btn => {
+        const active = btn.dataset.tab === tabName;
+        btn.className = active
+          ? 'nav-tab px-3.5 py-2 rounded-lg text-xs font-bold transition cursor-pointer bg-cyan-500 text-slate-950 shadow'
+          : 'nav-tab px-3.5 py-2 rounded-lg text-xs font-semibold transition cursor-pointer text-slate-300 hover:text-white hover:bg-slate-800';
+      });
+      document.querySelectorAll('.nav-tab-mobile').forEach(btn => {
+        const active = btn.dataset.tab === tabName;
+        btn.className = active
+          ? 'nav-tab-mobile w-full text-left px-3 py-2.5 rounded-xl text-sm font-bold transition cursor-pointer bg-cyan-500/20 text-cyan-300'
+          : 'nav-tab-mobile w-full text-left px-3 py-2.5 rounded-xl text-sm font-semibold transition cursor-pointer text-slate-300 hover:bg-slate-800';
+      });
+      document.getElementById('mobileMenu').classList.add('hidden');
+
+      if (tabName === 'software') renderSoftwareHub();
+      if (tabName === 'admin' && isAdminLoggedIn) renderAdminTable();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function openAdminTab() {
+      switchTab('admin');
+    }
+
+    document.querySelectorAll('.nav-tab, .nav-tab-mobile').forEach(btn => {
+      btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+    });
+    document.getElementById('mobileMenuBtn').addEventListener('click', () => {
+      document.getElementById('mobileMenu').classList.toggle('hidden');
+    });
+
+    // ---------- HARDWARE LAB SUB-TABS ----------
+    function switchLabSub(sub) {
+      document.querySelectorAll('.lab-panel').forEach(p => p.classList.add('hidden'));
+      document.getElementById(`lab-${sub}`).classList.remove('hidden');
+      document.querySelectorAll('.lab-sub-btn').forEach(b => {
+        const active = b.dataset.sub === sub;
+        b.className = active
+          ? 'lab-sub-btn px-3.5 py-2 rounded-xl text-xs font-bold border transition cursor-pointer bg-cyan-500 text-slate-950 border-cyan-300'
+          : 'lab-sub-btn px-3.5 py-2 rounded-xl text-xs font-bold border transition cursor-pointer bg-slate-900 text-slate-300 border-slate-700 hover:bg-slate-800';
+      });
+    }
+
+    // Backlight Controls
+    let blPlaying = true;
+    const blSlider = document.getElementById('blPwmSlider');
+    function updateBacklightUI() {
+      const val = Number(blSlider.value);
+      document.getElementById('blPwmLabel').textContent = val + '%';
+      const volt = (3.7 + (val / 100) * 24.8).toFixed(1);
+      document.getElementById('blVoltageReadout').textContent = `LED_A: ${volt} V`;
+      document.querySelectorAll('.bl-led-bulb').forEach(bulb => {
+        bulb.setAttribute('opacity', val === 0 ? '0.12' : (0.2 + (val / 100) * 0.8).toFixed(2));
+        bulb.setAttribute('fill', val === 0 ? '#475569' : '#facc15');
+      });
+      const flow = document.getElementById('blActiveFlow');
+      if (val === 0 || !blPlaying) flow.classList.add('dash-paused');
+      else flow.classList.remove('dash-paused');
+    }
+    blSlider.addEventListener('input', updateBacklightUI);
+    document.getElementById('blPlayPauseBtn').addEventListener('click', (e) => {
+      blPlaying = !blPlaying;
+      e.target.textContent = blPlaying ? '⏸ ရပ်မည် (Pause)' : '▶ စတင်မည် (Play)';
+      updateBacklightUI();
+    });
+
+    // Boot Sequence Fault Controls
+    function setBootFault(mode) {
+      document.querySelectorAll('.boot-fault-btn').forEach(b => {
+        const active = b.dataset.bf === mode;
+        b.className = active
+          ? 'boot-fault-btn px-3 py-1.5 rounded-lg text-xs font-semibold border cursor-pointer bg-emerald-500/20 text-emerald-300 border-emerald-500/60'
+          : 'boot-fault-btn px-3 py-1.5 rounded-lg text-xs font-semibold border cursor-pointer bg-slate-800 text-slate-300 border-slate-600';
+      });
+      const amp = document.getElementById('bootAmpDisplay');
+      const desc = document.getElementById('bootDescBox');
+      if (mode === 'normal') {
+        amp.textContent = '0.720A';
+        amp.className = 'text-emerald-400 font-bold';
+        desc.className = 'bg-slate-900/90 border-l-4 border-emerald-400 rounded-2xl p-4 text-xs sm:text-sm text-slate-200 leading-relaxed';
+        desc.textContent = 'ပုံမှန်ပါဝါနိုးလာချိန်: Battery → VPH_PWR → PMIC → Buck/LDO (0.8V/1.8V) → CPU က PS_HOLD (1.8V) ပြန်ပို့ပြီး eMMC/UFS ထဲမှ OS ဖတ်ကာ Logo မှ Home Screen သို့ တက်လာပါတယ်။';
+      } else if (mode === 'short') {
+        amp.textContent = '1.850A+ SHORT';
+        amp.className = 'text-rose-400 font-bold fault-blink';
+        desc.className = 'bg-slate-900/90 border-l-4 border-rose-500 rounded-2xl p-4 text-xs sm:text-sm text-rose-200 leading-relaxed';
+        desc.textContent = '⚠️ VPH_PWR Short: ပါဝါခလုတ် မနှိပ်ခင်မှာပဲ DC Supply Ampere ချက်ချင်း 1.5A+ တက်သွားပြီး ဘုတ်ပြား ပူလာပါတယ်။ Rosin Smoke / Thermal Camera ဖြင့် Short Capacitor ကို ရှာပါ။';
+      } else if (mode === 'nops') {
+        amp.textContent = '0.095A → 0.000A';
+        amp.className = 'text-purple-400 font-bold';
+        desc.className = 'bg-slate-900/90 border-l-4 border-purple-500 rounded-2xl p-4 text-xs sm:text-sm text-purple-200 leading-relaxed';
+        desc.textContent = '⚠️ No PS_HOLD: ပါဝါခလုတ် လွှတ်လိုက်တာနဲ့ 0.000A ပြန်ကျသွားပါတယ်။ CPU က PS_HOLD (1.8V Lock) ပြန်မပို့နိုင်လို့ ဖြစ်တတ်ပါတယ်။';
+      } else {
+        amp.textContent = '0.082A (Stuck)';
+        amp.className = 'text-amber-400 font-bold';
+        desc.className = 'bg-slate-900/90 border-l-4 border-amber-500 rounded-2xl p-4 text-xs sm:text-sm text-amber-200 leading-relaxed';
+        desc.textContent = '⚠️ Dead eMMC / 9008: CPU နိုးလာပေမဲ့ eMMC/UFS ထဲက PBL/XBL မဖတ်နိုင်လို့ 0.08A ဝန်းကျင်မှာပဲ ရပ်နေပါတယ်။ PC တွင် EDL 9008 ပေါ်တတ်ပါတယ်။';
+      }
+    }
+
+    // RF Network Mode Controls
+    function setRfMode(mode) {
+      document.querySelectorAll('.rf-mode-btn').forEach(b => {
+        const active = b.dataset.rf === mode;
+        b.className = active
+          ? 'rf-mode-btn px-3.5 py-1.5 rounded-lg text-xs font-bold border cursor-pointer bg-slate-100 text-slate-950 border-white'
+          : 'rf-mode-btn px-3.5 py-1.5 rounded-lg text-xs font-bold border cursor-pointer bg-slate-800 text-slate-300 border-slate-700';
+      });
+      document.getElementById('rfTxLine').style.opacity = (mode === 'all' || mode === 'tx') ? '1' : '0.15';
+      document.getElementById('rfPrxLine').style.opacity = (mode === 'all' || mode === 'prx') ? '1' : '0.15';
+      document.getElementById('rfDrxLine').style.opacity = (mode === 'all' || mode === 'drx') ? '1' : '0.15';
+
+      const rfDesc = document.getElementById('rfDescBox');
+      if (mode === 'tx') rfDesc.textContent = 'TX (Transmitter): CPU → WTR3925 → PA (Power Amplifier) → S100 ANT SW → တာဝါတိုင်။ ပျက်လျှင် ဖုန်းခေါ်မရ (Call Failed) ဖြစ်တတ်ပါတယ်။';
+      else if (mode === 'prx') rfDesc.textContent = 'PRX (Primary Receiver): တာဝါတိုင် → S100 ANT SW → WTR3925 → CPU။ ပျက်လျှင် No Service (လိုင်းလုံးဝပျောက်) ဖြစ်ပါတယ်။';
+      else if (mode === 'drx') rfDesc.textContent = 'DRX (Diversity Receiver): အရန်အင်တင်နာ → S201 DRX-SW → WTR3925 → CPU။ ပျက်လျှင် လိုင်းအားနည်းခြင်း/4G နှေးခြင်း ဖြစ်တတ်ပါတယ်။';
+      else rfDesc.textContent = 'ALL Mode: TX (အနီ) = လှိုင်းလွှတ် • PRX (အပြာ) = အဓိကလှိုင်းဖမ်း (No Service စစ်ရန်) • DRX (စိမ်းပြာ) = အရန်လှိုင်းဖမ်း။';
+    }
+
+    // ---------- SOFTWARE & FIRMWARE HUB ----------
+    function renderSoftwareHub() {
+      const query = document.getElementById('hubSearchInput').value.trim().toLowerCase();
+      const grid = document.getElementById('softwareGrid');
+
+      document.querySelectorAll('.cat-pill').forEach(p => {
+        const active = p.dataset.cat === activeCategory;
+        p.className = active
+          ? 'cat-pill px-3.5 py-1.5 rounded-full text-xs font-bold border transition cursor-pointer bg-cyan-500 text-slate-950 border-cyan-400'
+          : 'cat-pill px-3.5 py-1.5 rounded-full text-xs font-semibold border transition cursor-pointer bg-slate-900 text-slate-300 border-slate-700 hover:bg-slate-800';
+      });
+
+      const filtered = items.filter(item => {
+        const matchCat = activeCategory === 'All' || item.category === activeCategory;
+        const matchQuery = !query ||
+          item.title.toLowerCase().includes(query) ||
+          (item.desc || '').toLowerCase().includes(query) ||
+          item.category.toLowerCase().includes(query);
+        return matchCat && matchQuery;
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div class="col-span-full text-center py-12 bg-slate-900/60 border border-dashed border-slate-700 rounded-2xl text-sm text-slate-400">ရှာဖွေမှုနှင့် ကိုက်ညီသော Software / Firmware မရှိသေးပါ။</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(item => {
+        const isFree = item.type === 'Free';
+        const badge = isFree
+          ? `<span class="px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/40 text-[11px] font-bold">FREE</span>`
+          : `<span class="px-2.5 py-0.5 rounded-full bg-amber-500/15 text-amber-300 border border-amber-500/40 text-[11px] font-bold">${escapeHtml(item.price || 'PAID')}</span>`;
+
+        const actionBtn = isFree
+          ? `<a href="${escapeHtml(item.url)}" target="_blank" rel="noopener" class="w-full py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs flex items-center justify-center gap-1.5 transition">Download Now</a>`
+          : `<a href="https://t.me/MOEMOE34569" target="_blank" rel="noopener" class="w-full py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs flex items-center justify-center gap-1.5 transition">Buy via Telegram</a>`;
+
+        return `
+          <article class="bg-slate-900/90 border border-slate-800 hover:border-slate-600 rounded-2xl p-5 flex flex-col justify-between gap-4 transition shadow-lg">
+            <div class="space-y-2.5">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-[11px] font-semibold text-cyan-400 bg-cyan-500/10 border border-cyan-500/30 px-2.5 py-0.5 rounded-full">${escapeHtml(item.category)}</span>
+                ${badge}
+              </div>
+              <h3 class="font-bold text-slate-100 text-base leading-snug">${escapeHtml(item.title)}</h3>
+              <p class="text-xs text-slate-400 leading-relaxed">${escapeHtml(item.desc || '')}</p>
+            </div>
+            <div class="space-y-3 pt-2 border-t border-slate-800/80">
+              <div class="flex items-center justify-between text-[11px] font-mono text-slate-400">
+                <span>Ver: ${escapeHtml(item.version || '-')}</span>
+                <span>Size: ${escapeHtml(item.size || '-')}</span>
+              </div>
+              ${actionBtn}
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function escapeHtml(str) {
+      return String(str || '').replace(/[&<>"']/g, s => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[s]));
+    }
+
+    document.getElementById('hubSearchInput').addEventListener('input', renderSoftwareHub);
+    document.querySelectorAll('.cat-pill').forEach(p => {
+      p.addEventListener('click', () => {
+        activeCategory = p.dataset.cat;
+        renderSoftwareHub();
+      });
+    });
+
+    // ---------- ADMIN AUTH & DASHBOARD ----------
+    document.getElementById('adminLoginForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const pwd = document.getElementById('adminPasswordInput').value;
+      if (pwd === 'mmsh2026') {
+        isAdminLoggedIn = true;
+        document.getElementById('adminLoginGate').classList.add('hidden');
+        document.getElementById('adminDashboardContent').classList.remove('hidden');
+        document.getElementById('adminPasswordInput').value = '';
+        renderAdminTable();
+        showToast('Admin Dashboard သို့ အောင်မြင်စွာ ဝင်ရောက်ပြီးပါပြီ။');
+      } else {
+        showToast('Password မှားနေပါသည်။ (Demo: mmsh2026)', 'error');
+      }
+    });
+
+    function adminLogout() {
+      isAdminLoggedIn = false;
+      document.getElementById('adminDashboardContent').classList.add('hidden');
+      document.getElementById('adminLoginGate').classList.remove('hidden');
+      showToast('Admin မှ ထွက်လိုက်ပါပြီ။');
+    }
+
+    function renderAdminTable() {
+      const q = document.getElementById('adminSearchInput').value.trim().toLowerCase();
+      const tbody = document.getElementById('adminTableBody');
+      const filtered = items.filter(i =>
+        !q || i.title.toLowerCase().includes(q) || i.category.toLowerCase().includes(q)
+      );
+
+      if (filtered.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="5" class="px-4 py-8 text-center text-slate-500">စာရင်းမရှိသေးပါ။</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = filtered.map(item => `
+        <tr class="hover:bg-slate-800/40 transition">
+          <td class="px-4 py-3 font-semibold text-slate-100">${escapeHtml(item.title)}</td>
+          <td class="px-4 py-3 text-cyan-300">${escapeHtml(item.category)}</td>
+          <td class="px-4 py-3 font-mono text-slate-400">${escapeHtml(item.version || '-')} • ${escapeHtml(item.size || '-')}</td>
+          <td class="px-4 py-3">
+            ${item.type === 'Free'
+              ? '<span class="text-emerald-400 font-bold">Free</span>'
+              : `<span class="text-amber-400 font-bold">${escapeHtml(item.price || 'Paid')}</span>`}
+          </td>
+          <td class="px-4 py-3 text-right space-x-1.5 whitespace-nowrap">
+            <button onclick="startEditItem('${escapeHtml(item.id)}')" class="px-2.5 py-1 rounded-lg bg-cyan-500/20 hover:bg-cyan-500/30 text-cyan-300 font-semibold cursor-pointer">Edit</button>
+            <button onclick="deleteItem('${escapeHtml(item.id)}')" class="px-2.5 py-1 rounded-lg bg-rose-500/20 hover:bg-rose-500/30 text-rose-300 font-semibold cursor-pointer">Delete</button>
+          </td>
+        </tr>
+      `).join('');
+    }
+    document.getElementById('adminSearchInput').addEventListener('input', renderAdminTable);
+
+    document.getElementById('itemForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const editId = document.getElementById('editItemId').value;
+      const newItem = {
+        id: editId || 'mmsh-' + Date.now(),
+        title: document.getElementById('itemTitle').value.trim(),
+        category: document.getElementById('itemCategory').value,
+        version: document.getElementById('itemVersion').value.trim() || 'v1.0',
+        size: document.getElementById('itemSize').value.trim() || '-',
+        type: document.getElementById('itemType').value,
+        price: document.getElementById('itemPrice').value.trim(),
+        url: document.getElementById('itemUrl').value.trim(),
+        desc: document.getElementById('itemDesc').value.trim()
+      };
+
+      if (editId) {
+        const idx = items.findIndex(i => i.id === editId);
+        if (idx !== -1) items[idx] = newItem;
+        showToast('အချက်အလက်ကို ပြင်ဆင်ပြီးပါပြီ။');
+      } else {
+        items.unshift(newItem);
+        showToast('Software / Firmware အသစ် ထည့်သွင်းပြီးပါပြီ။');
+      }
+
+      saveItems();
+      resetItemForm();
+      renderAdminTable();
+      renderSoftwareHub();
+    });
+
+    function startEditItem(id) {
+      const item = items.find(i => i.id === id);
+      if (!item) return;
+      document.getElementById('editItemId').value = item.id;
+      document.getElementById('itemTitle').value = item.title;
+      document.getElementById('itemCategory').value = item.category;
+      document.getElementById('itemVersion').value = item.version || '';
+      document.getElementById('itemSize').value = item.size || '';
+      document.getElementById('itemType').value = item.type;
+      document.getElementById('itemPrice').value = item.price || '';
+      document.getElementById('itemUrl').value = item.url || '';
+      document.getElementById('itemDesc').value = item.desc || '';
+
+      document.getElementById('formHeading').textContent = 'ပြင်ဆင်နေသည် (Editing Item)';
+      document.getElementById('saveItemBtn').textContent = '✓ ပြင်ဆင်ချက် သိမ်းမည်';
+      document.getElementById('cancelEditBtn').classList.remove('hidden');
+      document.getElementById('itemTitle').focus();
+    }
+
+    function resetItemForm() {
+      document.getElementById('itemForm').reset();
+      document.getElementById('editItemId').value = '';
+      document.getElementById('formHeading').textContent = 'Software / Firmware အသစ် ထည့်ရန်';
+      document.getElementById('saveItemBtn').textContent = '+ သိမ်းဆည်းမည် (Save)';
+      document.getElementById('cancelEditBtn').classList.add('hidden');
+    }
+
+    function deleteItem(id) {
+      const item = items.find(i => i.id === id);
+      if (!item) return;
+      showConfirm('ဖျက်ရန် သေချာပါသလား?', `"${item.title}" ကို စာရင်းမှ ဖျက်ပါမည်။`, () => {
+        items = items.filter(i => i.id !== id);
+        saveItems();
+        renderAdminTable();
+        renderSoftwareHub();
+        showToast('ဖျက်ပြီးပါပြီ။');
+      });
+    }
+
+    function exportJsonData() {
+      const blob = new Blob([JSON.stringify(items, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'mmsh-software-hub-backup.json';
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('JSON Backup ဖိုင် ဒေါင်းလုဒ်ဆွဲပြီးပါပြီ။');
+    }
+
+    document.getElementById('importJsonInput').addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(reader.result);
+          if (!Array.isArray(parsed)) throw new Error('Invalid format');
+          items = parsed;
+          saveItems();
+          renderAdminTable();
+          renderSoftwareHub();
+          showToast('JSON Data ကို အောင်မြင်စွာ ထည့်သွင်းပြီးပါပြီ။');
+        } catch (err) {
+          showToast('JSON ဖိုင်ပုံစံ မမှန်ပါ။', 'error');
+        }
+      };
+      reader.readAsText(file);
+      e.target.value = '';
+    });
+
+    function confirmResetDefaults() {
+      showConfirm('မူလစာရင်းအတိုင်း ပြန်ထားမလား?', 'သင်ထည့်ထားသော အချက်အလက်အသစ်များ ပျက်သွားပါမည်။', () => {
+        items = [...DEFAULT_ITEMS];
+        saveItems();
+        renderAdminTable();
+        renderSoftwareHub();
+        showToast('မူလစာရင်းအတိုင်း ပြန်ထားပြီးပါပြီ။');
+      });
+    }
+
+    // ---------- INIT ----------
+    window.addEventListener('load', () => {
+      loadItems();
+      updateAllCounts();
+      switchTab('home');
+      switchLabSub('backlight');
+      updateBacklightUI();
+      setBootFault('normal');
+      setRfMode('all');
+      renderSoftwareHub();
+    });
+  </script>
+</body>
+</html>
