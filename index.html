@@ -147,7 +147,7 @@
 
         <!-- Right: Admin Button & Mobile Menu Toggle -->
         <div class="flex items-center gap-2">
-          <button onclick="openAdminTab()" id="headerAdminBtn" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-400 hover:to-orange-400 text-slate-950 shadow-lg shadow-amber-500/20 flex items-center gap-1.5 transition cursor-pointer">
+          <button onclick="openAdminTab()" id="headerAdminBtn" class="hidden px-3.5 py-2 rounded-xl text-xs font-bold bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-400 hover:to-orange-400 text-slate-950 shadow-lg shadow-amber-500/20 flex items-center gap-1.5 transition cursor-pointer">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z"/></svg>
             <span>Admin</span>
           </button>
@@ -692,11 +692,13 @@
           style='border:0; padding:0; width:100%; max-width:728px; height:90px; overflow:hidden; display:block; margin:auto;'></iframe>
 </div>
 <!-- END AADS AD UNIT 2465503 -->
-  <!-- Footer -->
+ <!-- Footer -->
   <footer class="border-t border-slate-800/80 bg-slate-950/80 py-5 mt-8">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
-      <div>© 2026 <span class="text-slate-300 font-semibold">MMSH Mobile Service</span> — Hardware Lab &amp; Software Hub</div>
-      <div>Telegram: <a href="https://t.me/MOEMOE34569" target="_blank" rel="noopener" class="text-cyan-400 hover:underline">@MOEMOE34569</a> • Viber: 09670145127</div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-400">
+      <div onclick="adminGoogleLogin()" class="cursor-pointer select-none">
+        © 2026 <span class="text-slate-300 font-semibold">MMSH Mobile Service</span> — Hardware Lab & Software Hub
+      </div>
+      <div>Telegram: <a href="https://t.me/MOEMOE34569" target="_blank" rel="noopener" class="text-cyan-400 hover:underline">@MOEMOE34569</a></div>
     </div>
   </footer>
 
@@ -1289,5 +1291,43 @@
     await deleteDoc(docRef);
   };
 </script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+  <script>
+    // ဒီနေရာမှာ မိုးမိုးရဲ့ Gmail အစစ်ကို ထည့်ပါ
+    const ADMIN_EMAIL = "moezawh369@gmail.com";
+
+    const auth = firebase.auth();
+    const provider = new firebase.auth.GoogleAuthProvider();
+
+    function adminGoogleLogin() {
+      auth.signInWithPopup(provider)
+        .then((result) => {
+          if (result.user.email === ADMIN_EMAIL) {
+            isAdminLoggedIn = true;
+            document.getElementById("headerAdminBtn").classList.remove("hidden");
+            alert("ကြိုဆိုပါတယ် မိုးမိုး — Admin Mode ပွင့်ပါပြီ");
+            openAdminTab();
+          } else {
+            alert("ခွင့်ပြုချက် မရှိပါ။ Admin Gmail မဟုတ်ပါ။");
+            auth.signOut();
+          }
+        })
+        .catch((error) => {
+          alert("Login မအောင်မြင်ပါ: " + error.message);
+        });
+    }
+
+    // Login ဝင်ပြီးသားဖြစ်နေရင် Admin ခလုတ်ကို အလိုအလျောက် ပြန်ဖော်ပေးရန်
+    auth.onAuthStateChanged((user) => {
+      const adminBtn = document.getElementById("headerAdminBtn");
+      if (user && user.email === ADMIN_EMAIL) {
+        isAdminLoggedIn = true;
+        if (adminBtn) adminBtn.classList.remove("hidden");
+      } else {
+        isAdminLoggedIn = false;
+        if (adminBtn) adminBtn.classList.add("hidden");
+      }
+    });
+  </script>
 </body>
 </html>
