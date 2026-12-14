@@ -1326,7 +1326,7 @@ window.adminGoogleLogin = async () => {
     alert("Login မအောင်မြင်ပါ: " + error.message);
   }
 };
-
+}
 onAuthStateChanged(auth, (user) => {
   const adminBtn = document.getElementById("headerAdminBtn");
   if (user && user.email === ADMIN_EMAIL) {
