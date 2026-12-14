@@ -1224,6 +1224,7 @@
   </script>
   <!-- Firebase Live Sync Module (mmsh-mobilemservice) -->
 <script type="module">
+  import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
   import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
   import {
     getFirestore,
@@ -1290,44 +1291,37 @@
     const docRef = doc(db, "software_items", id);
     await deleteDoc(docRef);
   };
-</script>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
-  <script>
-    // ဒီနေရာမှာ မိုးမိုးရဲ့ Gmail အစစ်ကို ထည့်ပါ
-    const ADMIN_EMAIL = "moezawh369@gmail.com";
+  const ADMIN_EMAIL = "moezawh369@gmail.com";
+const auth = getAuth(app);
+const provider = new GoogleAuthProvider();
 
-    const auth = firebase.auth();
-    const provider = new firebase.auth.GoogleAuthProvider();
-
-    function adminGoogleLogin() {
-      auth.signInWithPopup(provider)
-        .then((result) => {
-          if (result.user.email === ADMIN_EMAIL) {
-            isAdminLoggedIn = true;
-            document.getElementById("headerAdminBtn").classList.remove("hidden");
-            alert("ကြိုဆိုပါတယ် မိုးမိုး — Admin Mode ပွင့်ပါပြီ");
-            openAdminTab();
-          } else {
-            alert("ခွင့်ပြုချက် မရှိပါ။ Admin Gmail မဟုတ်ပါ။");
-            auth.signOut();
-          }
-        })
-        .catch((error) => {
-          alert("Login မအောင်မြင်ပါ: " + error.message);
-        });
+window.adminGoogleLogin = async () => {
+  try {
+    const result = await signInWithPopup(auth, provider);
+    if (result.user.email === ADMIN_EMAIL) {
+      isAdminLoggedIn = true;
+      document.getElementById("headerAdminBtn")?.classList.remove("hidden");
+      alert("ကြိုဆိုပါတယ် မိုးမိုး — Admin Mode ပွင့်ပါပြီ");
+      openAdminTab();
+    } else {
+      alert("ခွင့်ပြုချက် မရှိပါ။ Admin Gmail မဟုတ်ပါ။");
+      await signOut(auth);
     }
+  } catch (error) {
+    alert("Login မအောင်မြင်ပါ: " + error.message);
+  }
+};
 
-    // Login ဝင်ပြီးသားဖြစ်နေရင် Admin ခလုတ်ကို အလိုအလျောက် ပြန်ဖော်ပေးရန်
-    auth.onAuthStateChanged((user) => {
-      const adminBtn = document.getElementById("headerAdminBtn");
-      if (user && user.email === ADMIN_EMAIL) {
-        isAdminLoggedIn = true;
-        if (adminBtn) adminBtn.classList.remove("hidden");
-      } else {
-        isAdminLoggedIn = false;
-        if (adminBtn) adminBtn.classList.add("hidden");
-      }
-    });
-  </script>
+onAuthStateChanged(auth, (user) => {
+  const adminBtn = document.getElementById("headerAdminBtn");
+  if (user && user.email === ADMIN_EMAIL) {
+    isAdminLoggedIn = true;
+    adminBtn?.classList.remove("hidden");
+  } else {
+    isAdminLoggedIn = false;
+    adminBtn?.classList.add("hidden");
+  }
+});
+</script>
 </body>
 </html>
