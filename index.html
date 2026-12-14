@@ -1296,6 +1296,21 @@ const auth = getAuth(app);
 const provider = new GoogleAuthProvider();
 
 window.adminGoogleLogin = async () => {
+ let adminTapCount = 0;
+let adminTapTimer = null;
+
+window.adminGoogleLogin = async () => {
+  adminTapCount++;
+  clearTimeout(adminTapTimer);
+
+  // ၃ စက္ကန့်အတွင်း ဆက်မနှိပ်ရင် အစကနေ ပြန်ရေမယ်
+  adminTapTimer = setTimeout(() => {
+    adminTapCount = 0;
+  }, 3000);
+
+  if (adminTapCount < 6) return;
+  adminTapCount = 0;
+
   try {
     const result = await signInWithPopup(auth, provider);
     if (result.user.email === ADMIN_EMAIL) {
