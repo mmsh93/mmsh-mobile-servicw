@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>MMSH Mobile Service — Hardware Lab • Software Hub • Admin</title>
+  <link rel="icon" type="image/png" href="favicon.png">
   <!-- Tailwind CSS via CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- Google Fonts: Noto Sans Myanmar, Padauk, Inter, JetBrains Mono -->
@@ -1024,7 +1025,12 @@
                 <span>Ver: ${escapeHtml(item.version || '-')}</span>
                 <span>Size: ${escapeHtml(item.size || '-')}</span>
               </div>
-              ${actionBtn}
+              <div class="flex items-center gap-2">
+            ${actionBtn}
+            <button onclick="shareItem('${item.id}')" title="Share" class="px-3.5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 text-xs font-semibold transition shrink-0">
+              Share
+            </button>
+          </div>
             </div>
           </article>
         `;
@@ -1170,7 +1176,27 @@
         showToast('ဖျက်ပြီးပါပြီ။');
       });
     }
+function shareItem(id) {
+  const item = items.find(i => i.id === id);
+  if (!item) return;
 
+  const shareText = `🔥 ${item.title}\n📦 Size: ${item.size || '-'}\n💰 Type: ${item.type} ${item.price ? '(' + item.price + ')' : ''}\n\n${item.desc || ''}\n👇 ကြည့်ရန်:\n`;
+  const shareUrl = `${window.location.origin}${window.location.pathname}?item=${encodeURIComponent(id)}`;
+
+  if (navigator.share) {
+    navigator.share({
+      title: item.title,
+      text: shareText,
+      url: shareUrl
+    }).catch(() => {});
+  } else {
+    navigator.clipboard.writeText(shareText + shareUrl).then(() => {
+      showToast('Share Link ကို Copy ကူးပြီးပါပြီ!');
+    }).catch(() => {
+      showToast('Copy ကူးမရပါ', 'error');
+    });
+  }
+}
     function exportJsonData() {
       const blob = new Blob([JSON.stringify(items, null, 2)], { type: 'application/json' });
       const url = URL.createObjectURL(blob);
