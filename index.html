@@ -1104,24 +1104,24 @@ const DEFAULT_ITEMS = [];
       document.getElementById('cancelEditBtn').classList.add('hidden');
     }
 
-function deleteItem(id) {
+async function deleteItem(id) {
   const item = items.find(i => i.id === id);
   if (!item) return;
 
-  openConfirm('ဖျက်ရန် သေချာပါသလား?', `"${item.title}" ကို စာရင်းမှ ဖျက်ပါမည်။`, async () => {
-    try {
-      if (window.fbDeleteItem) {
-        await window.fbDeleteItem(id);
-      }
-      items = items.filter(i => i.id !== id);
-      saveItems();
-      renderAdminTable();
-      renderSoftwareHub();
-      showToast('ဖျက်ပြီးပါပြီ။');
-    } catch (err) {
-      alert('ဖျက်မရပါ (Admin Gmail နဲ့ အရင် Login ပြန်ဝင်ပေးပါ): ' + err.message);
+  if (!confirm(`"${item.title}" ကို စာရင်းမှ ဖျက်ရန် သေချာပါသလား?`)) return;
+
+  try {
+    if (window.fbDeleteItem) {
+      await window.fbDeleteItem(id);
     }
-  });
+    items = items.filter(i => i.id !== id);
+    saveItems();
+    renderAdminTable();
+    renderSoftwareHub();
+    if (typeof showToast === 'function') showToast('ဖျက်ပြီးပါပြီ။');
+  } catch (err) {
+    alert('ဖျက်မရပါ (Admin Gmail နဲ့ အရင် Login ပြန်ဝင်ပေးပါ): ' + err.message);
+  }
 }
     
 function shareItem(id) {
