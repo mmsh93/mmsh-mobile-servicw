@@ -1112,7 +1112,7 @@ async function deleteItem(id) {
 
   try {
     if (window.fbDeleteItem) {
-      await window.fbDeleteItem(id);
+      await window.fbDeleteItem(id, item.title);
     }
     items = items.filter(i => i.id !== id);
     saveItems();
@@ -1203,18 +1203,20 @@ function shareItem(id) {
 <script type="module">
   import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
   import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
-  import {
-    getFirestore,
-    collection,
-    onSnapshot,
-    addDoc,
-    updateDoc,
-    deleteDoc,
-    doc,
-    serverTimestamp,
-    query,
-    orderBy
-  } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+ import {
+  getFirestore,
+  collection,
+  onSnapshot,
+  addDoc,
+  updateDoc,
+  deleteDoc,
+  doc,
+  serverTimestamp,
+  query,
+  orderBy,
+  getDocs,
+  where
+} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
   // မိုးမိုးရဲ့ Firebase Config Key များ
   const firebaseConfig = {
@@ -1267,10 +1269,20 @@ onSnapshot(itemsCol, (snapshot) => {
     await updateDoc(docRef, itemData);
   };
 
-  window.fbDeleteItem = async (id) => {
-    const docRef = doc(db, "software_items", id);
-    await deleteDoc(docRef);
-  };
+ window.fbDeleteItem = async (id, title) => {
+  // 1. Firestore Document ID အတိုင်း တိုက်ရိုက် ဖျက်ကြည့်မည်
+  const docRef = doc(db, "software_items", String(id));
+  await deleteDoc(docRef);
+
+  // 2. အကယ်၍ id မကိုက်ဘဲ title နဲ့ သိမ်းထားတဲ့ Document ကျန်နေရင်ပါ လိုက်ဖျက်မည်
+  if (title) {
+    const q = query(itemsCol, where("title", "==", title));
+    const snap = await getDocs(q);
+    for (const d of snap.docs) {
+      await deleteDoc(doc(db, "software_items", d.id));
+    }
+  }
+};
   const ADMIN_EMAIL = "moezawh369@gmail.com";
 const auth = getAuth(app);
 const provider = new GoogleAuthProvider();
