@@ -1267,6 +1267,9 @@
     }));
 
     window.softwareItems = liveItems;
+    window.softwareItems = liveItems;
+items = liveItems;
+if (typeof updateAllCounts === "function") updateAllCounts();
     if (typeof window.renderSoftwareHub === "function") {
       window.renderSoftwareHub();
     }
