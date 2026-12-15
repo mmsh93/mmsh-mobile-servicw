@@ -1104,19 +1104,26 @@ const DEFAULT_ITEMS = [];
       document.getElementById('cancelEditBtn').classList.add('hidden');
     }
 
-    function deleteItem(id) {
-    const item = items.find(i => i.id === id);
+function deleteItem(id) {
+  const item = items.find(i => i.id === id);
+  if (!item) return;
 
-      if (!item) return;
-      showConfirm('ဖျက်ရန် သေချာပါသလား?', `"${item.title}" ကို စာရင်းမှ ဖျက်ပါမည်။`, () => {
-        items = items.filter(i => i.id !== id);
-        if (window.fbDeleteItem) window.fbDeleteItem(id);
-        saveItems();
-        renderAdminTable();
-        renderSoftwareHub();
-        showToast('ဖျက်ပြီးပါပြီ။');
-      });
+  openConfirm('ဖျက်ရန် သေချာပါသလား?', `"${item.title}" ကို စာရင်းမှ ဖျက်ပါမည်။`, async () => {
+    try {
+      if (window.fbDeleteItem) {
+        await window.fbDeleteItem(id);
+      }
+      items = items.filter(i => i.id !== id);
+      saveItems();
+      renderAdminTable();
+      renderSoftwareHub();
+      showToast('ဖျက်ပြီးပါပြီ။');
+    } catch (err) {
+      alert('ဖျက်မရပါ (Admin Gmail နဲ့ အရင် Login ပြန်ဝင်ပေးပါ): ' + err.message);
     }
+  });
+}
+    
 function shareItem(id) {
   const item = items.find(i => i.id === id);
   if (!item) return;
@@ -1226,26 +1233,26 @@ function shareItem(id) {
   const itemsCol = collection(db, "software_items");
 
   // 1. Live Real-time Sync (User အားလုံးဆီ တိုက်ရိုက် Update လုပ်ပေးမည်)
-  const q = query(itemsCol, orderBy("createdAt", "desc"));
-  onSnapshot(q, (snapshot) => {
-    const liveItems = snapshot.docs.map((d) => ({
-      id: d.id,
-      ...d.data()
-    }));
+onSnapshot(itemsCol, (snapshot) => {
+  const liveItems = snapshot.docs.map((d) => ({
+    id: d.id,
+    ...d.data()
+  }));
 
-    window.softwareItems = liveItems;
-    window.softwareItems = liveItems;
-items = liveItems;
-if (typeof updateAllCounts === "function") updateAllCounts();
-    if (typeof window.renderSoftwareHub === "function") {
-      window.renderSoftwareHub();
-    }
-    if (typeof window.renderAdminTable === "function") {
-      window.renderAdminTable();
-    }
-  }, (error) => {
-    console.error("Firestore sync error:", error);
-  });
+  window.softwareItems = liveItems;
+  items = liveItems;
+  if (typeof saveItems === "function") saveItems();
+  if (typeof updateAllCounts === "function") updateAllCounts();
+  if (typeof window.renderSoftwareHub === "function") {
+    window.renderSoftwareHub();
+  }
+  if (typeof window.renderAdminTable === "function") {
+    window.renderAdminTable();
+  }
+}, (err) => {
+  console.error("Firestore sync error:", err);
+});
+
 
   // 2. Admin Functions (Add / Edit / Delete)
   window.fbAddItem = async (itemData) => {
@@ -1268,8 +1275,7 @@ if (typeof updateAllCounts === "function") updateAllCounts();
 const auth = getAuth(app);
 const provider = new GoogleAuthProvider();
 
-window.adminGoogleLogin = async () => {
- let adminTapCount = 0;
+let adminTapCount = 0;
 let adminTapTimer = null;
 
 window.adminGoogleLogin = async () => {
@@ -1289,7 +1295,7 @@ window.adminGoogleLogin = async () => {
     if (result.user.email === ADMIN_EMAIL) {
       isAdminLoggedIn = true;
       document.getElementById("headerAdminBtn")?.classList.remove("hidden");
-      alert("ကြိုဆိုပါတယ် မိုးမိုး — Admin Mode ပွင့်ပါပြီ");
+      alert("ကြိုဆိုပါတယ် မိုးမိုး - Admin Mode ပွင့်ပါပြီ");
       openAdminTab();
     } else {
       alert("ခွင့်ပြုချက် မရှိပါ။ Admin Gmail မဟုတ်ပါ။");
@@ -1299,7 +1305,6 @@ window.adminGoogleLogin = async () => {
     alert("Login မအောင်မြင်ပါ: " + error.message);
   }
 };
-}
 onAuthStateChanged(auth, (user) => {
   const adminBtn = document.getElementById("headerAdminBtn");
   if (user && user.email === ADMIN_EMAIL) {
