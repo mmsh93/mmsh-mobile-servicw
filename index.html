@@ -1113,15 +1113,16 @@
         url: document.getElementById('itemUrl').value.trim(),
         desc: document.getElementById('itemDesc').value.trim()
       };
-
-      if (editId) {
-        const idx = items.findIndex(i => i.id === editId);
-        if (idx !== -1) items[idx] = newItem;
-        showToast('အချက်အလက်ကို ပြင်ဆင်ပြီးပါပြီ။');
-      } else {
-        items.unshift(newItem);
-        showToast('Software / Firmware အသစ် ထည့်သွင်းပြီးပါပြီ။');
-      }
+    if (editId) {
+  const idx = items.findIndex(i => i.id === editId);
+  if (idx !== -1) items[idx] = newItem;
+  if (window.fbUpdateItem) window.fbUpdateItem(editId, newItem);
+  showToast('အချက်အလက်ကို ပြင်ဆင်ပြီးပါပြီ');
+} else {
+  items.unshift(newItem);
+  if (window.fbAddItem) window.fbAddItem(newItem);
+  showToast('Software / Firmware အသစ် ထည့်သွင်းပြီးပါပြီ');
+}
 
       saveItems();
       resetItemForm();
@@ -1157,10 +1158,12 @@
     }
 
     function deleteItem(id) {
-      const item = items.find(i => i.id === id);
+    const item = items.find(i => i.id === id);
+
       if (!item) return;
       showConfirm('ဖျက်ရန် သေချာပါသလား?', `"${item.title}" ကို စာရင်းမှ ဖျက်ပါမည်။`, () => {
         items = items.filter(i => i.id !== id);
+        if (window.fbDeleteItem) window.fbDeleteItem(id);
         saveItems();
         renderAdminTable();
         renderSoftwareHub();
