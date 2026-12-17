@@ -1197,7 +1197,36 @@ function shareItem(id) {
       setBootFault('normal');
       setRfMode('all');
       renderSoftwareHub();
-    });
+checkSharedItem();
+});
+      // URL မှာ ?item= ပါလာရင် အဲဒီ Item ကို အလိုအလျောက် ရှာပြီး ဖွင့်ပေးရန်
+function checkSharedItem() {
+  const params = new URLSearchParams(window.location.search);
+  const sharedId = params.get('item');
+  if (!sharedId) return;
+
+  let tries = 0;
+  const timer = setInterval(() => {
+    tries++;
+    const found = items.find(i => String(i.id) === String(sharedId));
+    if (found) {
+      clearInterval(timer);
+      switchTab('software');
+
+      const searchInput = document.getElementById('softwareSearch');
+      if (searchInput) {
+        searchInput.value = found.title;
+        renderSoftwareHub();
+      }
+
+      if (typeof showToast === 'function') {
+        showToast(`တွေ့ပါပြီ: ${found.title}`);
+      }
+    } else if (tries > 15) {
+      clearInterval(timer);
+    }
+  }, 500);
+}
   </script>
   <!-- Firebase Live Sync Module (mmsh-mobilemservice) -->
 <script type="module">
