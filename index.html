@@ -1266,9 +1266,10 @@ function checkSharedItem() {
     if (found) {
       clearInterval(timer);
       switchTab('software');
-      const searchBox = document.getElementById('searchInput');
+      const searchBox = document.getElementById('hubSearchInput');
         if (searchBox) {
           searchBox.value = found.title;
+          searchBox.dispatchEvent(new Event('input'));
         }
         if (typeof renderSoftwareHub === 'function') renderSoftwareHub();
     } else if (tries > 15) {
