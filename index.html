@@ -476,11 +476,27 @@
 
       <!-- Category Filter Pills -->
       <div class="flex flex-wrap gap-2">
-        <button data-cat="All" class="cat-pill px-3.5 py-1.5 rounded-full text-xs font-semibold border transition cursor-pointer">အားလုံး (All)</button>
-        <button data-cat="Free Tools" class="cat-pill px-3.5 py-1.5 rounded-full text-xs font-semibold border transition cursor-pointer">Free Tools</button>
-        <button data-cat="Firmware" class="cat-pill px-3.5 py-1.5 rounded-full text-xs font-semibold border transition cursor-pointer">Firmware</button>
-        <button data-cat="Drivers" class="cat-pill px-3.5 py-1.5 rounded-full text-xs font-semibold border transition cursor-pointer">Drivers</button>
-        <button data-cat="Paid / Rent Tools" class="cat-pill px-3.5 py-1.5 rounded-full text-xs font-semibold border transition cursor-pointer">Paid / Rent Tools</button>
+        <button class="cat-pill px-3.5 py-1.5 rounded-full text-xs font-bold border transition" data-cat="All" onclick="activeCategory='All'; renderSoftwareHub();">All</button>
+<button class="cat-pill px-3.5 py-1.5 rounded-full text-xs font-semibold border transition" data-cat="Xiaomi" onclick="activeCategory='Xiaomi'; renderSoftwareHub();">Xiaomi</button>
+<button class="cat-pill px-3.5 py-1.5 rounded-full text-xs font-semibold border transition" data-cat="Samsung" onclick="activeCategory='Samsung'; renderSoftwareHub();">Samsung</button>
+<button class="cat-pill px-3.5 py-1.5 rounded-full text-xs font-semibold border transition" data-cat="OPPO" onclick="activeCategory='OPPO'; renderSoftwareHub();">OPPO</button>
+<button class="cat-pill px-3.5 py-1.5 rounded-full text-xs font-semibold border transition" data-cat="Vivo" onclick="activeCategory='Vivo'; renderSoftwareHub();">Vivo</button>
+<button class="cat-pill px-3.5 py-1.5 rounded-full text-xs font-semibold border transition" data-cat="Realme" onclick="activeCategory='Realme'; renderSoftwareHub();">Realme</button>
+<button class="cat-pill px-3.5 py-1.5 rounded-full text-xs font-semibold border transition" data-cat="Tecno" onclick="activeCategory='Tecno'; renderSoftwareHub();">Tecno</button>
+<button class="cat-pill px-3.5 py-1.5 rounded-full text-xs font-semibold border transition" data-cat="Infinix" onclick="activeCategory='Infinix'; renderSoftwareHub();">Infinix</button>
+<button class="cat-pill px-3.5 py-1.5 rounded-full text-xs font-semibold border transition" data-cat="Itel" onclick="activeCategory='Itel'; renderSoftwareHub();">Itel</button>
+<button class="cat-pill px-3.5 py-1.5 rounded-full text-xs font-semibold border transition" data-cat="Honor" onclick="activeCategory='Honor'; renderSoftwareHub();">Honor</button>
+<button class="cat-pill px-3.5 py-1.5 rounded-full text-xs font-semibold border transition" data-cat="Huawei" onclick="activeCategory='Huawei'; renderSoftwareHub();">Huawei</button>
+<button class="cat-pill px-3.5 py-1.5 rounded-full text-xs font-semibold border transition" data-cat="iPhone" onclick="activeCategory='iPhone'; renderSoftwareHub();">iPhone</button>
+<button class="cat-pill px-3.5 py-1.5 rounded-full text-xs font-semibold border transition" data-cat="OnePlus" onclick="activeCategory='OnePlus'; renderSoftwareHub();">OnePlus</button>
+<button class="cat-pill px-3.5 py-1.5 rounded-full text-xs font-semibold border transition" data-cat="Meizu" onclick="activeCategory='Meizu'; renderSoftwareHub();">Meizu</button>
+<button class="cat-pill px-3.5 py-1.5 rounded-full text-xs font-semibold border transition" data-cat="Motorola" onclick="activeCategory='Motorola'; renderSoftwareHub();">Motorola</button>
+<button class="cat-pill px-3.5 py-1.5 rounded-full text-xs font-semibold border transition" data-cat="Nokia" onclick="activeCategory='Nokia'; renderSoftwareHub();">Nokia</button>
+<button class="cat-pill px-3.5 py-1.5 rounded-full text-xs font-semibold border transition" data-cat="Lenovo" onclick="activeCategory='Lenovo'; renderSoftwareHub();">Lenovo</button>
+<button class="cat-pill px-3.5 py-1.5 rounded-full text-xs font-semibold border transition" data-cat="Android Tool" onclick="activeCategory='Android Tool'; renderSoftwareHub();">Android Tool</button>
+<button class="cat-pill px-3.5 py-1.5 rounded-full text-xs font-semibold border transition" data-cat="Drivers" onclick="activeCategory='Drivers'; renderSoftwareHub();">Drivers</button>
+<button class="cat-pill px-3.5 py-1.5 rounded-full text-xs font-semibold border transition" data-cat="FRP / Unlock" onclick="activeCategory='FRP / Unlock'; renderSoftwareHub();">FRP / Unlock</button>
+<button class="cat-pill px-3.5 py-1.5 rounded-full text-xs font-semibold border transition" data-cat="Other" onclick="activeCategory='Other'; renderSoftwareHub();">Other</button>
       </div>
 
       <!-- Software Cards Grid -->
@@ -627,10 +643,26 @@
             <div>
               <label class="block text-[11px] font-semibold text-slate-400 mb-1">အမျိုးအစား (Category) *</label>
               <select id="itemCategory" class="w-full px-3.5 py-2 rounded-xl bg-slate-950 border border-slate-700 focus:border-cyan-500 text-xs sm:text-sm text-white outline-none">
-                <option value="Free Tools">Free Tools</option>
-                <option value="Firmware">Firmware</option>
-                <option value="Drivers">Drivers</option>
-                <option value="Paid / Rent Tools">Paid / Rent Tools</option>
+              <option value="Xiaomi">Xiaomi (Redmi / POCO)</option>
+          <option value="Samsung">Samsung</option>
+          <option value="OPPO">OPPO</option>
+          <option value="Vivo">Vivo</option>
+          <option value="Realme">Realme</option>
+          <option value="Tecno">Tecno</option>
+          <option value="Infinix">Infinix</option>
+          <option value="Itel">Itel</option>
+          <option value="Honor">Honor</option>
+          <option value="Huawei">Huawei</option>
+          <option value="iPhone">iPhone (Apple)</option>
+          <option value="OnePlus">OnePlus</option>
+          <option value="Meizu">Meizu</option>
+          <option value="Motorola">Motorola</option>
+          <option value="Nokia">Nokia</option>
+          <option value="Lenovo">Lenovo</option>
+          <option value="Android Tool">Android Tool</option>
+          <option value="Drivers">Drivers</option>
+          <option value="FRP / Unlock">FRP / Unlock</option>
+          <option value="Other">Other</option>
               </select>
             </div>
             <div>
@@ -928,7 +960,12 @@ const DEFAULT_ITEMS = [];
       });
 
       const filtered = items.filter(item => {
-        const matchCat = activeCategory === 'All' || item.category === activeCategory;
+        const matchCat = activeCategory === 'All' ||
+      item.category === activeCategory ||
+      (activeCategory === 'Xiaomi' && /redmi|xiaomi|poco|\bmi\s/i.test(item.title || '')) ||
+      (activeCategory === 'iPhone' && /iphone|ipad|apple|ios/i.test(item.title || '')) ||
+      (activeCategory === 'FRP / Unlock' && /frp|unlock|mdm|mi account|icloud/i.test(item.title || '')) ||
+      (item.title || '').toLowerCase().includes(activeCategory.toLowerCase());
         const matchQuery = !query ||
           item.title.toLowerCase().includes(query) ||
           (item.desc || '').toLowerCase().includes(query) ||
