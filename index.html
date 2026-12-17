@@ -694,6 +694,16 @@
               <label class="block text-[11px] font-semibold text-slate-400 mb-1">အကြောင်းအရာအကျဉ်း (Description)</label>
               <input id="itemDesc" type="text" placeholder="Tool / Firmware အကြောင်း အတိုချုပ်..." class="w-full px-3.5 py-2 rounded-xl bg-slate-950 border border-slate-700 focus:border-cyan-500 text-xs sm:text-sm text-white outline-none"/>
             </div>
+            <div class="lg:col-span-2">
+  <label class="block text-[11px] font-semibold text-slate-400 mb-1">ပုံ Link (ImgBB Direct Link - Optional)</label>
+  <input id="itemImage" type="url" placeholder="https://i.ibb.co/..."
+         class="w-full px-3.5 py-2 rounded-xl bg-slate-950 border border-slate-700 text-sm text-slate-100 focus:outline-none focus:border-cyan-500">
+</div>
+<div class="lg:col-span-2">
+  <label class="block text-[11px] font-semibold text-slate-400 mb-1">Video Link (YouTube / TikTok - Optional)</label>
+  <input id="itemVideo" type="url" placeholder="https://youtu.be/..."
+         class="w-full px-3.5 py-2 rounded-xl bg-slate-950 border border-slate-700 text-sm text-slate-100 focus:outline-none focus:border-cyan-500">
+</div>
             <div class="flex items-end">
               <button type="submit" id="saveItemBtn" class="w-full py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs sm:text-sm transition cursor-pointer">
                 + သိမ်းဆည်းမည် (Save)
@@ -987,10 +997,12 @@ const DEFAULT_ITEMS = [];
         const actionBtn = isFree
           ? `<a href="${escapeHtml(item.url)}" target="_blank" rel="noopener" class="w-full py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs flex items-center justify-center gap-1.5 transition">Download Now</a>`
           : `<a href="https://t.me/MOEMOE34569" target="_blank" rel="noopener" class="w-full py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs flex items-center justify-center gap-1.5 transition">Buy via Telegram</a>`;
-
+const imgHtml = item.image ? `<img src="${escapeHtml(item.image)}" alt="${escapeHtml(item.title)}" class="w-full h-40 object-cover rounded-xl mb-3 border border-slate-800">` : '';
+    const videoBtn = item.video ? `<a href="${escapeHtml(item.video)}" target="_blank" rel="noopener" class="w-full py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-white font-bold text-xs text-center transition block mt-2">🎬 Video ကြည့်ရန်</a>` : '';
         return `
           <article class="bg-slate-900/90 border border-slate-800 hover:border-slate-600 rounded-2xl p-5 flex flex-col justify-between gap-4 transition shadow-lg">
             <div class="space-y-2.5">
+              ${imgHtml}
               <div class="flex items-center justify-between gap-2">
                 <span class="text-[11px] font-semibold text-cyan-400 bg-cyan-500/10 border border-cyan-500/30 px-2.5 py-0.5 rounded-full">${escapeHtml(item.category)}</span>
                 ${badge}
@@ -1005,6 +1017,7 @@ const DEFAULT_ITEMS = [];
               </div>
               <div class="flex items-center gap-2">
             ${actionBtn}
+            ${videoBtn}
             <button onclick="shareItem('${item.id}')" title="Share" class="px-3.5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 text-xs font-semibold transition shrink-0">
               Share
             </button>
@@ -1087,6 +1100,8 @@ const DEFAULT_ITEMS = [];
       e.preventDefault();
       const editId = document.getElementById('editItemId').value;
       const newItem = {
+        image: document.getElementById('itemImage').value.trim(),
+video: document.getElementById('itemVideo').value.trim(),
         id: editId || 'mmsh-' + Date.now(),
         title: document.getElementById('itemTitle').value.trim(),
         category: document.getElementById('itemCategory').value,
@@ -1126,6 +1141,8 @@ const DEFAULT_ITEMS = [];
       document.getElementById('itemPrice').value = item.price || '';
       document.getElementById('itemUrl').value = item.url || '';
       document.getElementById('itemDesc').value = item.desc || '';
+      document.getElementById('itemImage').value = item.image || '';
+document.getElementById('itemVideo').value = item.video || '';
 
       document.getElementById('formHeading').textContent = 'ပြင်ဆင်နေသည် (Editing Item)';
       document.getElementById('saveItemBtn').textContent = '✓ ပြင်ဆင်ချက် သိမ်းမည်';
