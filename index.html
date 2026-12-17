@@ -1381,10 +1381,20 @@ onSnapshot(itemsCol, (snapshot) => {
     });
   };
 
-  window.fbUpdateItem = async (id, itemData) => {
-    const docRef = doc(db, "software_items", id);
-    await updateDoc(docRef, itemData);
-  };
+ window.fbUpdateItem = async (id, itemData) => {
+      try {
+        // 1. Document ID အတိုင်း တိုက်ရိုက် Update လုပ်ကြည့်မည်
+        const docRef = doc(db, "software_items", String(id));
+        await updateDoc(docRef, itemData);
+      } catch (err) {
+        // 2. Document ID မကိုက်ပါက id field နဲ့ ရှာပြီး Update လုပ်မည်
+        const q = query(itemsCol, where("id", "==", id));
+        const snap = await getDocs(q);
+        for (const d of snap.docs) {
+          await updateDoc(doc(db, "software_items", d.id), itemData);
+        }
+      }
+    };
 
  window.fbDeleteItem = async (id, title) => {
   // 1. Firestore Document ID အတိုင်း တိုက်ရိုက် ဖျက်ကြည့်မည်
