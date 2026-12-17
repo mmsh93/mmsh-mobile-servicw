@@ -1266,7 +1266,11 @@ function checkSharedItem() {
     if (found) {
       clearInterval(timer);
       switchTab('software');
-      showSharedItemModal(found);
+      const searchBox = document.getElementById('searchInput');
+        if (searchBox) {
+          searchBox.value = found.title;
+        }
+        if (typeof renderSoftwareHub === 'function') renderSoftwareHub();
     } else if (tries > 15) {
       clearInterval(timer);
     }
