@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MMSH Mobile Service — FRP Shortcuts</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(circle at top, #1e1b4b 0%, #090b14 60%);
+      color: #f8fafc;
+      min-height: 100vh;
+      padding: 20px 14px 40px;
+    }
+    .container { max-width: 480px; margin: 0 auto; }
+    .header { text-align: center; margin-bottom: 22px; }
+    .header h1 { font-size: 22px; color: #38bdf8; letter-spacing: 0.5px; }
+    .header p { font-size: 13px; color: #94a3b8; margin-top: 4px; }
+    .card {
+      background: rgba(30, 27, 56, 0.72);
+      border: 1px solid rgba(139, 92, 246, 0.28);
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 18px;
+      backdrop-filter: blur(8px);
+    }
+    .card-title {
+      font-size: 17px;
+      font-weight: 700;
+      color: #a78bfa;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .btn {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      width: 100%;
+      padding: 13px 15px;
+      margin-bottom: 9px;
+      background: rgba(51, 41, 82, 0.85);
+      border: 1px solid rgba(167, 139, 250, 0.18);
+      border-radius: 12px;
+      color: #f1f5f9;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 500;
+      transition: transform 0.12s, background 0.15s;
+    }
+    .btn:last-child { margin-bottom: 0; }
+    .btn:active { transform: scale(0.98); background: #4c3b82; }
+    .badge {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: rgba(56, 189, 248, 0.16);
+      display: grid;
+      place-items: center;
+      font-size: 14px;
+      flex-shrink: 0;
+    }
+    .footer { text-align: center; font-size: 12px; color: #64748b; margin-top: 10px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>MMSH FRP Shortcuts</h1>
+      <p>mmshservice.com — Quick Bypass Links</p>
+    </div>
+
+    <!-- System & Utilities -->
+    <div class="card">
+      <div class="card-title">⚙️ System &amp; Utilities</div>
+      <a class="btn" href="intent://com.android.settings/#Intent;scheme=android-app;end">
+        <span class="badge">⚙️</span> Open Settings
+      </a>
+      <a class="btn" href="intent://com.android.settings/#Intent;scheme=android-app;action=android.settings.SECURITY_SETTINGS;end">
+        <span class="badge">🔒</span> Set Screen Lock
+      </a>
+      <a class="btn" href="intent://com.google.android.googlequicksearchbox/#Intent;scheme=android-app;end">
+        <span class="badge">🔍</span> Google Search
+      </a>
+      <a class="btn" href="https://play.google.com/store">
+        <span class="badge">▶️</span> Google Play Store
+      </a>
+    </div>
+
+    <!-- Google Apps -->
+    <div class="card">
+      <div class="card-title">📱 Google Apps</div>
+      <a class="btn" href="intent://com.google.android.googlequicksearchbox/#Intent;scheme=android-app;action=android.intent.action.VOICE_COMMAND;end">
+        <span class="badge">✨</span> Google Assistant
+      </a>
+      <a class="btn" href="intent://com.google.android.gm/#Intent;scheme=android-app;end">
+        <span class="badge">✉️</span> Gmail
+      </a>
+      <a class="btn" href="https://maps.google.com">
+        <span class="badge">🗺️</span> Google Maps
+      </a>
+      <a class="btn" href="https://www.youtube.com">
+        <span class="badge">▶️</span> YouTube App
+      </a>
+      <a class="btn" href="intent://com.google.android.gsf.login/#Intent;scheme=android-app;end">
+        <span class="badge">🔑</span> Login Account
+      </a>
+    </div>
+
+    <!-- Samsung -->
+    <div class="card">
+      <div class="card-title">📲 Samsung Shortcuts</div>
+      <a class="btn" href="intent://com.samsung.android.app.settings.bixby/#Intent;scheme=android-app;end">
+        <span class="badge">🛠️</span> Hidden Settings
+      </a>
+      <a class="btn" href="samsungapps://">
+        <span class="badge">🛍️</span> Galaxy Store
+      </a>
+      <a class="btn" href="tel:*#0*#">
+        <span class="badge">📞</span> Dialer (Test Mode *#0*#)
+      </a>
+      <a class="btn" href="intent://com.sec.android.app.myfiles/#Intent;scheme=android-app;end">
+        <span class="badge">📁</span> My Files
+      </a>
+      <a class="btn" href="https://galaxystore.samsung.com/detail/com.rrivenllc.shieldx">
+        <span class="badge">🛡️</span> Alliance Shield Store
+      </a>
+    </div>
+
+    <div class="footer">© 2026 MMSH Mobile Service</div>
+  </div>
+</body>
+</html>
