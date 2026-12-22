@@ -118,15 +118,15 @@
       <div class="flex items-center justify-between h-16 sm:h-18 gap-2 sm:gap-3">
 
         <!-- Brand Logo & Title -->
-        <button onclick="switchTab('home')" class="flex items-center gap-2.5 text-left group cursor-pointer shrink-0">
-          <img src="favicon.png" alt="MMSH Logo" class="w-10 h-10 rounded-xl object-cover border border-cyan-500/40 shadow-lg shadow-cyan-500/20 group-hover:scale-105 transition shrink-0" onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');" />
-          <div class="hidden w-10 h-10 rounded-xl bg-gradient-to-br from-cyan-500 to-emerald-500 items-center justify-center shadow-lg shadow-cyan-500/20 group-hover:scale-105 transition shrink-0 flex">
-            <svg class="w-6 h-6 text-slate-950" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+        <button onclick="switchTab('home')" class="flex items-center gap-2 sm:gap-2.5 text-left group cursor-pointer shrink-0">
+          <img src="favicon.png" alt="MMSH Logo" class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl object-cover border border-cyan-500/40 shadow-lg shadow-cyan-500/20 group-hover:scale-105 transition shrink-0" onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden'); this.nextElementSibling.classList.add('flex');" />
+          <div class="hidden w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-gradient-to-br from-cyan-500 to-emerald-500 items-center justify-center shadow-lg shadow-cyan-500/20 group-hover:scale-105 transition shrink-0">
+            <svg class="w-5 h-5 sm:w-6 sm:h-6 text-slate-950" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 3v1.5M4.5 8.25H3m18 0h-1.5M4.5 12H3m18 0h-1.5m-15 3.75H3m18 0h-1.5M8.25 19.5V21M12 3v1.5m0 15V21m3.75-18v1.5m0 15V21m-9-1.5h10.5a2.25 2.25 0 002.25-2.25V6.75a2.25 2.25 0 00-2.25-2.25H6.75A2.25 2.25 0 004.5 6.75v10.5a2.25 2.25 0 002.25 2.25zm.75-12h9v9h-9v-9z"/>
             </svg>
           </div>
           <div class="min-w-0">
-            <div class="font-bold text-sm sm:text-base text-slate-100 leading-tight tracking-tight whitespace-nowrap">MMSH Mobile Service</div>
+            <div class="font-bold text-xs sm:text-base text-slate-100 leading-tight tracking-tight whitespace-nowrap">MMSH Mobile Service</div>
             <div class="hidden sm:block text-[10px] sm:text-[11px] text-cyan-400 font-medium whitespace-nowrap">Tool Rental • Software &amp; Hardware • Remote</div>
           </div>
         </button>
@@ -152,7 +152,7 @@
             <button onclick="userGoogleSignOut()" data-i18n="signOut" class="text-rose-400 hover:underline font-semibold cursor-pointer whitespace-nowrap">ထွက်ရန်</button>
           </div>
 
-          <button onclick="openAdminTab()" id="headerAdminBtn" class="hidden px-3 py-2 rounded-xl text-xs font-bold bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-400 hover:to-orange-400 text-slate-950 shadow-lg shadow-amber-500/20 flex items-center gap-1.5 transition cursor-pointer">
+          <button onclick="openAdminTab()" id="headerAdminBtn" class="hidden px-2.5 sm:px-3 py-2 rounded-xl text-xs font-bold bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-400 hover:to-orange-400 text-slate-950 shadow-lg shadow-amber-500/20 items-center gap-1.5 transition cursor-pointer">
             <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z"/></svg>
             <span class="hidden sm:inline">Admin</span>
           </button>
@@ -171,7 +171,7 @@
         <a href="frp.html" class="block md:hidden px-3 py-2.5 rounded-xl text-sm font-semibold text-cyan-300 hover:text-white hover:bg-slate-800">FRP Bypass</a>
         <button data-tab="software" class="nav-tab-mobile w-full text-left px-3 py-2.5 rounded-xl text-sm font-semibold transition cursor-pointer">Software &amp; Hardware</button>
         <button data-tab="services" class="nav-tab-mobile w-full text-left px-3 py-2.5 rounded-xl text-sm font-semibold transition cursor-pointer">Remote Service</button>
-        <div id="mobileUserStatus" class="hidden pt-2 mt-1 border-t border-slate-800/80 px-3 flex items-center justify-between text-xs">
+        <div id="mobileUserStatus" class="hidden pt-2 mt-1 border-t border-slate-800/80 px-3 items-center justify-between text-xs">
           <span id="mobileUserEmail" class="text-cyan-300 font-mono truncate max-w-[200px]"></span>
           <button onclick="userGoogleSignOut()" data-i18n="signOut" class="text-rose-400 font-semibold cursor-pointer">ထွက်ရန်</button>
         </div>
@@ -518,11 +518,15 @@
                 <input id="rentalPrice" required type="text" placeholder="ဥပမာ- 4,500 MMK" class="w-full px-3.5 py-2 rounded-xl bg-slate-950 border border-slate-700 focus:border-cyan-500 text-xs sm:text-sm text-white outline-none"/>
               </div>
               <div>
-                <label class="block text-[11px] font-semibold text-slate-400 mb-1">ဆက်သွယ်ရန် Link *</label>
+                <label class="block text-[11px] font-semibold text-slate-400 mb-1">Telegram Link *</label>
                 <input id="rentalContact" required type="url" value="https://t.me/MOEMOE34569" placeholder="https://t.me/..." class="w-full px-3.5 py-2 rounded-xl bg-slate-950 border border-slate-700 focus:border-cyan-500 text-xs sm:text-sm text-white outline-none"/>
               </div>
-              <div class="lg:col-span-2">
-                <label class="block text-[11px] font-semibold text-slate-400 mb-1">ပုံ Link (ImgBB Direct Link - Optional)</label>
+              <div>
+                <label class="block text-[11px] font-semibold text-slate-400 mb-1">Viber Number</label>
+                <input id="rentalViber" type="text" value="09670145127" placeholder="09670145127" class="w-full px-3.5 py-2 rounded-xl bg-slate-950 border border-slate-700 focus:border-purple-500 text-xs sm:text-sm text-white outline-none"/>
+              </div>
+              <div>
+                <label class="block text-[11px] font-semibold text-slate-400 mb-1">ပုံ Link (ImgBB - Optional)</label>
                 <input id="rentalImage" type="url" placeholder="https://i.ibb.co/..." class="w-full px-3.5 py-2 rounded-xl bg-slate-950 border border-slate-700 focus:border-cyan-500 text-xs sm:text-sm text-white outline-none"/>
               </div>
               <div class="lg:col-span-2">
@@ -693,7 +697,6 @@
         rentalsSub: 'လိုအပ်သော Tool များကို ဈေးနှုန်းသက်သာစွာဖြင့် အမြန်ငှားရမ်းနိုင်ပါသည်',
         rentalSearchPh: 'Tool နာမည် ရှာရန်...',
         rentalEmpty: 'ငှားရမ်းနိုင်သော Tool စာရင်း မရှိသေးပါ။',
-        rentBtn: 'ဆက်သွယ်ငှားရမ်းရန်',
         swSub: 'Free Tools, Drivers, Firmware ဖိုင်များနှင့် Hardware Solution များ',
         swSearchPh: 'Tool / Firmware / Hardware ရှာရန်...',
         swEmpty: 'ရှာဖွေမှုနှင့် ကိုက်ညီသော Software / Hardware မရှိသေးပါ။',
@@ -729,7 +732,6 @@
         rentalsSub: 'Fast and affordable software tool rentals for mobile technicians',
         rentalSearchPh: 'Search tool name...',
         rentalEmpty: 'No rental tools available yet.',
-        rentBtn: 'Rent via Telegram',
         swSub: 'Free Tools, Drivers, Firmware files & Hardware Solutions',
         swSearchPh: 'Search Tool / Firmware / Hardware...',
         swEmpty: 'No matching Software / Hardware items found.',
@@ -1005,6 +1007,8 @@
 
       grid.innerHTML = filtered.map(r => {
         const safeUrl = sanitizeUrl(r.contact || 'https://t.me/MOEMOE34569', 'https://t.me/MOEMOE34569');
+        const viberRaw = String(r.viber || '09670145127').trim() || '09670145127';
+        const viberHref = `viber://chat?number=${encodeURIComponent(normalizeViberPhone(viberRaw))}`;
         const safeImg = r.image ? sanitizeUrl(r.image, '') : '';
         const imgHtml = safeImg
           ? `<img src="${escapeHtml(safeImg)}" alt="${escapeHtml(r.title)}" data-src="${escapeHtml(safeImg)}" data-cap="${escapeHtml(r.title)}" onclick="openImageLightbox(this.dataset.src, this.dataset.cap)" class="w-full h-44 object-cover rounded-xl mb-3 border border-slate-800 cursor-zoom-in hover:opacity-90 transition" loading="lazy">`
@@ -1020,11 +1024,15 @@
               <h3 class="font-bold text-slate-100 text-base leading-snug">${escapeHtml(r.title)}</h3>
               <p class="text-xs text-slate-400 leading-relaxed whitespace-pre-line">${escapeHtml(r.note || '')}</p>
             </div>
-            <div class="pt-3 border-t border-slate-800/80">
-              <button data-url="${escapeHtml(safeUrl)}" onclick="handleProtectedAction(this.dataset.url)" class="w-full py-2.5 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold text-xs flex items-center justify-center gap-1.5 transition cursor-pointer">
+            <div class="pt-3 border-t border-slate-800/80 grid grid-cols-2 gap-2">
+              <button data-url="${escapeHtml(safeUrl)}" onclick="handleProtectedAction(this.dataset.url)" class="py-2.5 px-3 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold text-xs flex items-center justify-center gap-1.5 transition cursor-pointer">
                 ${ICON_TELEGRAM}
-                <span>${escapeHtml(t('rentBtn'))}</span>
+                <span>Telegram</span>
               </button>
+              <a href="${escapeHtml(viberHref)}" data-viber="${escapeHtml(viberRaw)}" onclick="copyViberToast(this.dataset.viber)" class="py-2.5 px-3 rounded-xl bg-purple-600 hover:bg-purple-500 text-white font-bold text-xs flex items-center justify-center gap-1.5 transition">
+                ${ICON_VIBER}
+                <span>Viber</span>
+              </a>
             </div>
           </article>
         `;
@@ -1325,7 +1333,8 @@
         id: editId || 'rent-' + Date.now(),
         title: document.getElementById('rentalTitle').value.trim(),
         price: document.getElementById('rentalPrice').value.trim(),
-        contact: document.getElementById('rentalContact').value.trim(),
+        contact: document.getElementById('rentalContact').value.trim() || 'https://t.me/MOEMOE34569',
+        viber: document.getElementById('rentalViber').value.trim() || '09670145127',
         image: document.getElementById('rentalImage').value.trim(),
         note: document.getElementById('rentalNote').value.trim()
       };
@@ -1350,6 +1359,7 @@
       document.getElementById('rentalTitle').value = r.title || '';
       document.getElementById('rentalPrice').value = r.price || '';
       document.getElementById('rentalContact').value = r.contact || 'https://t.me/MOEMOE34569';
+      document.getElementById('rentalViber').value = r.viber || '09670145127';
       document.getElementById('rentalImage').value = r.image || '';
       document.getElementById('rentalNote').value = r.note || '';
       document.getElementById('rentalFormHeading').textContent = 'Tool အငှား ပြင်ဆင်နေသည် (Editing)';
@@ -1362,6 +1372,7 @@
       document.getElementById('rentalForm').reset();
       document.getElementById('editRentalId').value = '';
       document.getElementById('rentalContact').value = 'https://t.me/MOEMOE34569';
+      document.getElementById('rentalViber').value = '09670145127';
       document.getElementById('rentalFormHeading').textContent = 'Tool အငှား အသစ် ထည့်ရန်';
       document.getElementById('saveRentalBtn').textContent = '+ Tool အငှား သိမ်းဆည်းမည်';
       document.getElementById('cancelRentalEditBtn').classList.add('hidden');
@@ -1583,7 +1594,7 @@
       renderAdminRentalTable();
     }, (err) => console.error("Firestore rentals sync error:", err));
 
-    // 3. Live Sync: Remote Services (id always uses Firestore doc ID)
+    // 3. Live Sync: Remote Services
     onSnapshot(servicesCol, (snapshot) => {
       services = snapshot.docs.map((d) => ({ ...d.data(), id: d.id }));
       saveServices();
@@ -1673,7 +1684,9 @@
         const result = await signInWithPopup(auth, provider);
         if (result.user.email === ADMIN_EMAIL) {
           isAdminLoggedIn = true;
-          document.getElementById("headerAdminBtn")?.classList.remove("hidden");
+          const btn = document.getElementById("headerAdminBtn");
+          btn?.classList.remove("hidden");
+          btn?.classList.add("flex");
           showToast("ကြိုဆိုပါတယ် မိုးမိုး - Admin Mode ပွင့်ပါပြီ");
           openAdminTab();
         } else {
@@ -1698,17 +1711,21 @@
         userBadge.style.display = '';
         mobileUserEmail.textContent = user.email;
         mobileUserStatus?.classList.remove("hidden");
+        mobileUserStatus?.classList.add("flex");
       } else {
         userBadge.style.display = 'none';
         mobileUserStatus?.classList.add("hidden");
+        mobileUserStatus?.classList.remove("flex");
       }
 
       if (user && user.email === ADMIN_EMAIL) {
         isAdminLoggedIn = true;
         adminBtn?.classList.remove("hidden");
+        adminBtn?.classList.add("flex");
       } else {
         isAdminLoggedIn = false;
         adminBtn?.classList.add("hidden");
+        adminBtn?.classList.remove("flex");
       }
     });
   </script>
