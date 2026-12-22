@@ -4,12 +4,12 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>MMSH Mobile Service — Tool ငှားရန် • Software &amp; Hardware Hub</title>
-  <meta name="description" content="Redmi 10A error fix firmware, Xiaomi, Samsung, Oppo, Vivo firmware files, FRP bypass tools, UnlockTool / DFT Pro tool rental and mobile software & hardware services in Myanmar." />
-  <meta name="keywords" content="mmshservice, redmi 10a error fix, unlock tool rent, dft pro rent, firmware download, frp bypass myanmar, mobile software hardware hub" />
+  <meta name="description" content="Redmi 10A error fix firmware, Xiaomi, Samsung, Oppo, Vivo firmware files, FRP bypass tools, UnlockTool / DFT Pro tool rental and remote mobile software & hardware services in Myanmar." />
+  <meta name="keywords" content="mmshservice, redmi 10a error fix, unlock tool rent, dft pro rent, firmware download, frp bypass myanmar, mobile software hardware hub, remote unlock service" />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://mmshservice.com/" />
   <meta property="og:title" content="MMSH Mobile Service — Tool ငှားရန် • Software & Hardware Hub" />
-  <meta property="og:description" content="ဖုန်းပြင်ဆရာများအတွက် Tool အငှားဝန်ဆောင်မှု၊ Software & Hardware ဖိုင်များနှင့် FRP Bypass Tools။" />
+  <meta property="og:description" content="ဖုန်းပြင်ဆရာများအတွက် Tool အငှားဝန်ဆောင်မှု၊ Software & Hardware ဖိုင်များနှင့် Remote Unlock ဝန်ဆောင်မှုများ။" />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://mmshservice.com/" />
   <link rel="icon" type="image/png" href="favicon.png">
@@ -64,7 +64,7 @@
   <!-- Toast Notification Container -->
   <div id="toastContainer" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 max-w-xs w-full pointer-events-none"></div>
 
-  <!-- Image Lightbox Modal (ImgBB ပုံအကြီးချဲ့ကြည့်ရန်) -->
+  <!-- Image Lightbox Modal -->
   <div id="imgLightboxModal" onclick="closeImageLightbox()" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/90 backdrop-blur-sm p-4 cursor-zoom-out">
     <button onclick="closeImageLightbox()" class="absolute top-4 right-5 text-white/80 hover:text-white text-4xl font-bold leading-none cursor-pointer">&times;</button>
     <div class="flex flex-col items-center gap-3 max-w-4xl w-full" onclick="event.stopPropagation()">
@@ -80,15 +80,15 @@
         <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z"/></svg>
       </div>
       <div>
-        <h3 class="font-bold text-slate-100 text-base">Gmail ဖြင့် ဝင်ရောက်ပါ</h3>
-        <p class="text-xs text-slate-400 mt-1 leading-relaxed">လင့်ခ်များ ရယူရန်နှင့် ဆက်သွယ်ရန် သင့် Gmail အကောင့်ဖြင့် တစ်ကြိမ်သာ ဝင်ရောက်ပေးရန် လိုအပ်ပါသည်။</p>
+        <h3 data-i18n="loginTitle" class="font-bold text-slate-100 text-base">Gmail ဖြင့် ဝင်ရောက်ပါ</h3>
+        <p data-i18n="loginDesc" class="text-xs text-slate-400 mt-1 leading-relaxed">လင့်ခ်များ ရယူရန်နှင့် ဆက်သွယ်ရန် သင့် Gmail အကောင့်ဖြင့် တစ်ကြိမ်သာ ဝင်ရောက်ပေးရန် လိုအပ်ပါသည်။</p>
       </div>
       <div class="space-y-2 pt-1">
         <button onclick="userGoogleSignIn()" class="w-full py-2.5 px-4 rounded-xl bg-white hover:bg-slate-100 text-slate-900 font-bold text-xs sm:text-sm flex items-center justify-center gap-2 transition cursor-pointer">
           <svg class="w-4 h-4" viewBox="0 0 24 24"><path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17z"/><path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24z"/><path fill="#FBBC05" d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14z"/><path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96z"/></svg>
           <span>Continue with Google</span>
         </button>
-        <button onclick="closeUserLoginModal()" class="w-full py-2 rounded-xl text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-300 transition cursor-pointer">မလုပ်တော့ပါ</button>
+        <button data-i18n="cancelBtn" onclick="closeUserLoginModal()" class="w-full py-2 rounded-xl text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-300 transition cursor-pointer">မလုပ်တော့ပါ</button>
       </div>
     </div>
   </div>
@@ -106,7 +106,7 @@
         </div>
       </div>
       <div class="flex justify-end gap-2">
-        <button id="confirmCancelBtn" class="px-4 py-2 rounded-xl text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-300 transition cursor-pointer">မလုပ်တော့ပါ</button>
+        <button id="confirmCancelBtn" data-i18n="cancelBtn" class="px-4 py-2 rounded-xl text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-300 transition cursor-pointer">မလုပ်တော့ပါ</button>
         <button id="confirmOkBtn" class="px-4 py-2 rounded-xl text-xs font-semibold bg-rose-600 hover:bg-rose-500 text-white transition cursor-pointer">အတည်ပြုမည်</button>
       </div>
     </div>
@@ -115,40 +115,46 @@
   <!-- ==================== 1. HEADER & NAVIGATION ==================== -->
   <header class="sticky top-0 z-40 bg-slate-950/85 backdrop-blur-md border-b border-slate-800/80">
     <div class="max-w-7xl mx-auto px-4 sm:px-6">
-      <div class="flex items-center justify-between h-16 sm:h-18 gap-3">
+      <div class="flex items-center justify-between h-16 sm:h-18 gap-2 sm:gap-3">
 
         <!-- Brand Logo & Title -->
         <button onclick="switchTab('home')" class="flex items-center gap-2.5 text-left group cursor-pointer shrink-0">
-          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-cyan-500 to-emerald-500 flex items-center justify-center shadow-lg shadow-cyan-500/20 group-hover:scale-105 transition">
+          <img src="favicon.png" alt="MMSH Logo" class="w-10 h-10 rounded-xl object-cover border border-cyan-500/40 shadow-lg shadow-cyan-500/20 group-hover:scale-105 transition shrink-0" onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');" />
+          <div class="hidden w-10 h-10 rounded-xl bg-gradient-to-br from-cyan-500 to-emerald-500 items-center justify-center shadow-lg shadow-cyan-500/20 group-hover:scale-105 transition shrink-0 flex">
             <svg class="w-6 h-6 text-slate-950" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 3v1.5M4.5 8.25H3m18 0h-1.5M4.5 12H3m18 0h-1.5m-15 3.75H3m18 0h-1.5M8.25 19.5V21M12 3v1.5m0 15V21m3.75-18v1.5m0 15V21m-9-1.5h10.5a2.25 2.25 0 002.25-2.25V6.75a2.25 2.25 0 00-2.25-2.25H6.75A2.25 2.25 0 004.5 6.75v10.5a2.25 2.25 0 002.25 2.25zm.75-12h9v9h-9v-9z"/>
             </svg>
           </div>
-          <div>
-            <div class="font-bold text-sm sm:text-base text-slate-100 leading-tight tracking-tight">MMSH Mobile Service</div>
-            <div class="text-[10px] sm:text-[11px] text-cyan-400 font-medium">Tool Rental • Software &amp; Hardware • Unlock</div>
+          <div class="min-w-0">
+            <div class="font-bold text-sm sm:text-base text-slate-100 leading-tight tracking-tight whitespace-nowrap">MMSH Mobile Service</div>
+            <div class="hidden sm:block text-[10px] sm:text-[11px] text-cyan-400 font-medium whitespace-nowrap">Tool Rental • Software &amp; Hardware • Remote</div>
           </div>
         </button>
 
-        <!-- Desktop Navigation Tabs -->
+        <!-- Desktop Navigation Tabs (FRP Bypass is mobile-only) -->
         <nav class="hidden lg:flex items-center gap-1 bg-slate-900/90 border border-slate-800 p-1 rounded-xl">
-          <button data-tab="home" class="nav-tab px-3.5 py-2 rounded-lg text-xs font-semibold transition cursor-pointer">Home</button>
-          <button data-tab="rentals" class="nav-tab px-3.5 py-2 rounded-lg text-xs font-semibold transition cursor-pointer">Tool ငှားရန်</button>
-          <a href="frp.html" class="nav-tab px-3.5 py-2 rounded-lg text-xs font-semibold transition-all text-slate-300 hover:text-white hover:bg-slate-800">FRP Bypass</a>
-          <button data-tab="software" class="nav-tab px-3.5 py-2 rounded-lg text-xs font-semibold transition cursor-pointer">Software &amp; Hardware</button>
-          <button data-tab="services" class="nav-tab px-3.5 py-2 rounded-lg text-xs font-semibold transition cursor-pointer">VIP &amp; ဝန်ဆောင်မှု</button>
+          <button data-tab="home" data-i18n="navHome" class="nav-tab px-3.5 py-2 rounded-lg text-xs font-semibold transition cursor-pointer whitespace-nowrap">Home</button>
+          <button data-tab="rentals" data-i18n="navRentals" class="nav-tab px-3.5 py-2 rounded-lg text-xs font-semibold transition cursor-pointer whitespace-nowrap">Tool ငှားရန်</button>
+          <button data-tab="software" class="nav-tab px-3.5 py-2 rounded-lg text-xs font-semibold transition cursor-pointer whitespace-nowrap">Software &amp; Hardware</button>
+          <button data-tab="services" class="nav-tab px-3.5 py-2 rounded-lg text-xs font-semibold transition cursor-pointer whitespace-nowrap">Remote Service</button>
         </nav>
 
-        <!-- Right: User Status, Admin Button & Mobile Menu Toggle -->
-        <div class="flex items-center gap-2">
-          <div id="userStatusBadge" class="hidden items-center gap-2 px-2.5 py-1.5 rounded-xl bg-slate-900 border border-slate-700 text-[11px] text-slate-300">
-            <span id="userEmailShort" class="max-w-[100px] truncate text-cyan-300 font-mono"></span>
-            <button onclick="userGoogleSignOut()" class="text-rose-400 hover:underline font-semibold cursor-pointer">ထွက်ရန်</button>
+        <!-- Right: Language Toggle, User Status, Admin Button & Mobile Menu Toggle -->
+        <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+          <!-- MY | EN Toggle -->
+          <div class="flex items-center bg-slate-900 border border-slate-700 rounded-xl p-0.5 text-[11px] font-bold" role="group" aria-label="Language">
+            <button type="button" onclick="setLanguage('my')" data-lang="my" class="lang-btn px-2 py-1 rounded-lg transition cursor-pointer">MY</button>
+            <button type="button" onclick="setLanguage('en')" data-lang="en" class="lang-btn px-2 py-1 rounded-lg transition cursor-pointer">EN</button>
           </div>
 
-          <button onclick="openAdminTab()" id="headerAdminBtn" class="hidden px-3.5 py-2 rounded-xl text-xs font-bold bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-400 hover:to-orange-400 text-slate-950 shadow-lg shadow-amber-500/20 flex items-center gap-1.5 transition cursor-pointer">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z"/></svg>
-            <span>Admin</span>
+          <div id="userStatusBadge" class="hidden sm:flex items-center gap-2 px-2.5 py-1.5 rounded-xl bg-slate-900 border border-slate-700 text-[11px] text-slate-300" style="display:none;">
+            <span id="userEmailShort" class="max-w-[90px] truncate text-cyan-300 font-mono"></span>
+            <button onclick="userGoogleSignOut()" data-i18n="signOut" class="text-rose-400 hover:underline font-semibold cursor-pointer whitespace-nowrap">ထွက်ရန်</button>
+          </div>
+
+          <button onclick="openAdminTab()" id="headerAdminBtn" class="hidden px-3 py-2 rounded-xl text-xs font-bold bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-400 hover:to-orange-400 text-slate-950 shadow-lg shadow-amber-500/20 flex items-center gap-1.5 transition cursor-pointer">
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z"/></svg>
+            <span class="hidden sm:inline">Admin</span>
           </button>
 
           <button id="mobileMenuBtn" class="lg:hidden p-2 rounded-xl bg-slate-900 border border-slate-700 text-slate-300 hover:text-white cursor-pointer" aria-label="Menu">
@@ -159,11 +165,16 @@
 
       <!-- Mobile Navigation Dropdown -->
       <div id="mobileMenu" class="hidden lg:hidden pb-3 pt-1 border-t border-slate-800/80 space-y-1">
-        <button data-tab="home" class="nav-tab-mobile w-full text-left px-3 py-2.5 rounded-xl text-sm font-semibold transition cursor-pointer">ပင်မ (Home)</button>
-        <button data-tab="rentals" class="nav-tab-mobile w-full text-left px-3 py-2.5 rounded-xl text-sm font-semibold transition cursor-pointer">Tool ငှားရန်</button>
-        <a href="frp.html" class="block px-4 py-2.5 rounded-lg text-sm font-semibold text-slate-300 hover:text-white hover:bg-slate-800">FRP Bypass</a>
+        <button data-tab="home" data-i18n="navHomeMob" class="nav-tab-mobile w-full text-left px-3 py-2.5 rounded-xl text-sm font-semibold transition cursor-pointer">ပင်မ (Home)</button>
+        <button data-tab="rentals" data-i18n="navRentals" class="nav-tab-mobile w-full text-left px-3 py-2.5 rounded-xl text-sm font-semibold transition cursor-pointer">Tool ငှားရန်</button>
+        <!-- FRP Bypass: Mobile Only (< 768px) -->
+        <a href="frp.html" class="block md:hidden px-3 py-2.5 rounded-xl text-sm font-semibold text-cyan-300 hover:text-white hover:bg-slate-800">FRP Bypass</a>
         <button data-tab="software" class="nav-tab-mobile w-full text-left px-3 py-2.5 rounded-xl text-sm font-semibold transition cursor-pointer">Software &amp; Hardware</button>
-        <button data-tab="services" class="nav-tab-mobile w-full text-left px-3 py-2.5 rounded-xl text-sm font-semibold transition cursor-pointer">VIP &amp; ဝန်ဆောင်မှု</button>
+        <button data-tab="services" class="nav-tab-mobile w-full text-left px-3 py-2.5 rounded-xl text-sm font-semibold transition cursor-pointer">Remote Service</button>
+        <div id="mobileUserStatus" class="hidden pt-2 mt-1 border-t border-slate-800/80 px-3 flex items-center justify-between text-xs">
+          <span id="mobileUserEmail" class="text-cyan-300 font-mono truncate max-w-[200px]"></span>
+          <button onclick="userGoogleSignOut()" data-i18n="signOut" class="text-rose-400 font-semibold cursor-pointer">ထွက်ရန်</button>
+        </div>
       </div>
     </div>
   </header>
@@ -177,20 +188,33 @@
         <div class="relative z-10 max-w-3xl space-y-4">
           <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-500/15 border border-cyan-500/40 text-cyan-300 text-xs font-semibold">
             <span class="w-2 h-2 rounded-full bg-cyan-400 animate-pulse"></span>
-            ဖုန်းပြင်ဆရာများနှင့် ဝါသနာရှင်များအတွက် All-in-One Portal
+            <span data-i18n="heroBadge">ဖုန်းပြင်ဆရာများနှင့် ဝါသနာရှင်များအတွက် All-in-One Portal</span>
           </div>
-          <h1 class="text-2xl sm:text-4xl font-extrabold text-white leading-snug">
+          <h1 data-i18n-html="heroTitleHtml" class="text-2xl sm:text-4xl font-extrabold text-white leading-snug">
             <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-emerald-400">MMSH Mobile Service</span> မှ ကြိုဆိုပါသည်
           </h1>
-          <p class="text-sm sm:text-base text-slate-300 leading-relaxed">
-            Unlock Tool / DFT Pro စသည့် Tool အငှားဝန်ဆောင်မှုများ၊ စိတ်ချရသော Free &amp; Paid Software/Hardware ဖိုင်များနှင့် FRP / Mi Account ဝန်ဆောင်မှုများကို တစ်နေရာတည်းမှာ လွယ်ကူစွာ အသုံးပြုနိုင်ပါပြီ။
+          <p data-i18n="heroDesc" class="text-sm sm:text-base text-slate-300 leading-relaxed">
+            Unlock Tool / DFT Pro စသည့် Tool အငှားဝန်ဆောင်မှုများ၊ စိတ်ချရသော Free &amp; Paid Software/Hardware ဖိုင်များနှင့် Remote Unlock ဝန်ဆောင်မှုများကို တစ်နေရာတည်းမှာ လွယ်ကူစွာ အသုံးပြုနိုင်ပါပြီ။
           </p>
 
+          <!-- Social & Direct Contact Buttons with Icons -->
           <div class="flex flex-wrap gap-2.5 pt-2">
-            <a href="https://t.me/MOEMOE34569" target="_blank" rel="noopener" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-sky-500/20 hover:bg-sky-500/30 border border-sky-500/40 text-sky-300 text-xs font-semibold transition"><span>Telegram: @MOEMOE34569</span></a>
-            <a href="viber://chat?number=+959670145127" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-purple-500/20 hover:bg-purple-500/30 border border-purple-500/40 text-purple-300 text-xs font-semibold transition"><span>Viber: 09670145127</span></a>
-            <a href="https://www.youtube.com/@MMSH-p3s2m" target="_blank" rel="noopener" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-rose-500/20 hover:bg-rose-500/30 border border-rose-500/40 text-rose-300 text-xs font-semibold transition"><span>YouTube: @MMSH-p3s2m</span></a>
-            <a href="https://www.tiktok.com/@moemoe19936" target="_blank" rel="noopener" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-slate-200 text-xs font-semibold transition"><span>TikTok: @moemoe19936</span></a>
+            <a href="https://t.me/MOEMOE34569" target="_blank" rel="noopener" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-sky-500/20 hover:bg-sky-500/30 border border-sky-500/40 text-sky-300 text-xs font-semibold transition">
+              <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="currentColor"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
+              <span>Telegram: @MOEMOE34569</span>
+            </a>
+            <a href="viber://chat?number=%2B959670145127" onclick="copyViberToast('09670145127')" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-purple-500/20 hover:bg-purple-500/30 border border-purple-500/40 text-purple-300 text-xs font-semibold transition">
+              <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="currentColor"><path d="M12.01 2C6.48 2 2.2 5.91 2.2 10.74c0 2.75 1.35 5.21 3.49 6.82v3.35c0 .44.49.7.85.46l2.96-1.95c.81.19 1.65.29 2.51.29 5.53 0 9.8-3.91 9.8-8.97S17.54 2 12.01 2zm4.82 12.33c-.22.61-1.26 1.17-1.74 1.24-.45.06-1.02.09-1.65-.1-.39-.12-.89-.29-1.53-.56-2.69-1.15-4.44-3.85-4.57-4.03-.13-.18-1.09-1.45-1.09-2.76 0-1.31.69-1.95.94-2.22.24-.27.53-.34.71-.34h.51c.16 0 .38-.06.6.46.22.53.75 1.84.82 1.97.07.13.11.29.02.47-.09.18-.13.29-.27.45-.13.16-.28.35-.4.47-.13.13-.27.28-.12.55.16.27.69 1.14 1.49 1.84 1.02.91 1.88 1.19 2.15 1.33.27.13.42.11.58-.07.16-.18.67-.78.85-1.05.18-.27.36-.22.6-.13.24.09 1.56.74 1.83.87.27.13.45.2.51.31.07.12.07.65-.15 1.26z"/></svg>
+              <span>Viber: 09670145127</span>
+            </a>
+            <a href="https://www.youtube.com/@MMSH-p3s2m" target="_blank" rel="noopener" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-rose-500/20 hover:bg-rose-500/30 border border-rose-500/40 text-rose-300 text-xs font-semibold transition">
+              <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="currentColor"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+              <span>YouTube: @MMSH-p3s2m</span>
+            </a>
+            <a href="https://www.tiktok.com/@moemoe19936" target="_blank" rel="noopener" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-slate-200 text-xs font-semibold transition">
+              <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg>
+              <span>TikTok: @moemoe19936</span>
+            </a>
           </div>
         </div>
       </div>
@@ -198,24 +222,24 @@
       <!-- Quick Stats Cards -->
       <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
         <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-4 sm:p-5">
-          <div class="text-xs text-slate-400 font-medium">Tool ငှားရန် (Rentals)</div>
+          <div data-i18n="statRentalsTitle" class="text-xs text-slate-400 font-medium">Tool ငှားရန် (Rentals)</div>
           <div id="homeTotalRentalsStat" class="text-2xl sm:text-3xl font-bold text-cyan-400 font-mono mt-1">0</div>
-          <div class="text-[11px] text-emerald-400 mt-1">နာရီပိုင်း / ရက်ပိုင်း အငှား</div>
+          <div data-i18n="statRentalsSub" class="text-[11px] text-emerald-400 mt-1">နာရီပိုင်း / ရက်ပိုင်း အငှား</div>
         </div>
         <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-4 sm:p-5">
           <div class="text-xs text-slate-400 font-medium">Software &amp; Hardware</div>
           <div id="homeTotalItemsStat" class="text-2xl sm:text-3xl font-bold text-emerald-400 font-mono mt-1">0</div>
-          <div class="text-[11px] text-slate-400 mt-1">Free &amp; Paid ဖိုင်များ</div>
+          <div data-i18n="statItemsSub" class="text-[11px] text-slate-400 mt-1">Free &amp; Paid ဖိုင်များ</div>
         </div>
         <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-4 sm:p-5">
-          <div class="text-xs text-slate-400 font-medium">Remote Services</div>
-          <div class="text-2xl sm:text-3xl font-bold text-amber-400 font-mono mt-1">24/7</div>
+          <div class="text-xs text-slate-400 font-medium">Remote Service</div>
+          <div id="homeTotalServicesStat" class="text-2xl sm:text-3xl font-bold text-amber-400 font-mono mt-1">0</div>
           <div class="text-[11px] text-slate-400 mt-1">FRP / Mi Account / Unlock</div>
         </div>
         <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-4 sm:p-5">
-          <div class="text-xs text-slate-400 font-medium">VIP Technical Group</div>
-          <div class="text-2xl sm:text-3xl font-bold text-purple-400 font-mono mt-1">ACTIVE</div>
-          <div class="text-[11px] text-purple-300 mt-1">MOE MOE TECH GROUP</div>
+          <div data-i18n="stat4Title" class="text-xs text-slate-400 font-medium">ဆက်သွယ်မှု (Support)</div>
+          <div data-i18n="stat4Val" class="text-2xl sm:text-3xl font-bold text-purple-400 font-mono mt-1">ONLINE</div>
+          <div data-i18n="stat4Sub" class="text-[11px] text-purple-300 mt-1">Telegram • Viber</div>
         </div>
       </div>
 
@@ -225,8 +249,8 @@
           <div class="w-11 h-11 rounded-xl bg-cyan-500/15 text-cyan-400 flex items-center justify-center mb-3 group-hover:scale-105 transition">
             <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 5.25a3 3 0 013 3m3 0a6 6 0 01-7.029 5.912c-.563-.097-1.159.026-1.563.43L10.5 17.25H8.25v2.25H6v2.25H2.25v-2.818c0-.597.237-1.17.659-1.591l6.499-6.499c.404-.404.527-1 .43-1.563A6 6 0 1121.75 8.25z"/></svg>
           </div>
-          <h3 class="font-bold text-slate-100 text-base">Tool ငှားရန် (Tool Rental)</h3>
-          <p class="text-xs text-slate-400 mt-1.5 leading-relaxed">UnlockTool, DFT Pro, Chimera, AMT, Borneo စတဲ့ Software Tool တွေကို ဈေးနှုန်းသက်သာစွာ ငှားရမ်းအသုံးပြုပါ။</p>
+          <h3 data-i18n="cardRentTitle" class="font-bold text-slate-100 text-base">Tool ငှားရန် (Tool Rental)</h3>
+          <p data-i18n="cardRentDesc" class="text-xs text-slate-400 mt-1.5 leading-relaxed">UnlockTool, DFT Pro, Chimera, AMT, Borneo စတဲ့ Software Tool တွေကို ဈေးနှုန်းသက်သာစွာ ငှားရမ်းအသုံးပြုပါ။</p>
         </button>
 
         <button onclick="switchTab('software')" class="text-left group bg-slate-900/90 hover:bg-slate-900 border border-slate-800 hover:border-emerald-500/60 rounded-2xl p-5 transition cursor-pointer shadow-lg">
@@ -234,33 +258,41 @@
             <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3"/></svg>
           </div>
           <h3 class="font-bold text-slate-100 text-base">Software &amp; Hardware Hub</h3>
-          <p class="text-xs text-slate-400 mt-1.5 leading-relaxed">Free Tools, Drivers, Firmware ဖိုင်များနှင့် Hardware Solution များကို ရှာဖွေဒေါင်းလုဒ် ရယူနိုင်ပါသည်။</p>
+          <p data-i18n="cardSwDesc" class="text-xs text-slate-400 mt-1.5 leading-relaxed">Free Tools, Drivers, Firmware ဖိုင်များနှင့် Hardware Solution များကို ရှာဖွေဒေါင်းလုဒ် ရယူနိုင်ပါသည်။</p>
         </button>
 
         <button onclick="switchTab('services')" class="text-left group bg-slate-900/90 hover:bg-slate-900 border border-slate-800 hover:border-purple-500/60 rounded-2xl p-5 transition cursor-pointer shadow-lg">
           <div class="w-11 h-11 rounded-xl bg-purple-500/15 text-purple-400 flex items-center justify-center mb-3 group-hover:scale-105 transition">
             <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09z"/></svg>
           </div>
-          <h3 class="font-bold text-slate-100 text-base">VIP Group &amp; ဝန်ဆောင်မှုများ</h3>
-          <p class="text-xs text-slate-400 mt-1.5 leading-relaxed">Xiaomi/Honor FRP, iCloud, Digital Subscriptions နှင့် MOE MOE TECH GROUP ဝင်ရောက်ရန်။</p>
+          <h3 class="font-bold text-slate-100 text-base">Remote Service</h3>
+          <p data-i18n="cardRsDesc" class="text-xs text-slate-400 mt-1.5 leading-relaxed">Remote Unlock, FRP, Mi Account နှင့် အခြားဝန်ဆောင်မှုများကို Telegram / Viber မှတစ်ဆင့် တိုက်ရိုက်ဆက်သွယ်နိုင်ပါသည်။</p>
         </button>
+
+        <!-- FRP Bypass Quick Card: Mobile Only (< 768px) -->
+        <a href="frp.html" class="block md:hidden text-left group bg-slate-900/90 hover:bg-slate-900 border border-cyan-500/40 rounded-2xl p-5 transition shadow-lg">
+          <div class="w-11 h-11 rounded-xl bg-cyan-500/15 text-cyan-400 flex items-center justify-center mb-3">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10.5 1.5H8.25A2.25 2.25 0 006 3.75v16.5a2.25 2.25 0 002.25 2.25h7.5A2.25 2.25 0 0018 20.25V3.75a2.25 2.25 0 00-2.25-2.25H13.5m-3 0V3h3V1.5m-3 0h3m-3 18.75h3"/></svg>
+          </div>
+          <h3 class="font-bold text-cyan-300 text-base">FRP Bypass</h3>
+          <p data-i18n="cardFrpDesc" class="text-xs text-slate-400 mt-1.5 leading-relaxed">ဖုန်းအတွင်းမှ တိုက်ရိုက်အသုံးပြုနိုင်သော FRP Bypass shortcuts များ။</p>
+        </a>
       </div>
     </section>
 
-    <!-- ==================== TAB 2: TOOL ငှားရန် (RENTALS) ==================== -->
+    <!-- ==================== TAB 2: TOOL RENTALS ==================== -->
     <section id="tab-rentals" class="tab-panel hidden space-y-5">
       <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
         <div>
-          <h2 class="text-xl sm:text-2xl font-bold text-white">Tool ငှားရန် <span class="text-cyan-400 text-base font-mono">(Tool Rental)</span></h2>
-          <p class="text-xs sm:text-sm text-slate-400">လိုအပ်သော Tool များကို ဈေးနှုန်းသက်သာစွာဖြင့် အမြန်ငှားရမ်းနိုင်ပါသည်</p>
+          <h2 data-i18n-html="rentalsHeadingHtml" class="text-xl sm:text-2xl font-bold text-white">Tool ငှားရန် <span class="text-cyan-400 text-base font-mono">(Tool Rental)</span></h2>
+          <p data-i18n="rentalsSub" class="text-xs sm:text-sm text-slate-400">လိုအပ်သော Tool များကို ဈေးနှုန်းသက်သာစွာဖြင့် အမြန်ငှားရမ်းနိုင်ပါသည်</p>
         </div>
         <div class="relative w-full md:w-80">
           <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z"/></svg>
-          <input id="rentalSearchInput" type="text" placeholder="Tool နာမည် ရှာရန်..." class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-slate-900 border border-slate-700 focus:border-cyan-500 text-xs sm:text-sm text-slate-100 outline-none transition"/>
+          <input id="rentalSearchInput" data-i18n-ph="rentalSearchPh" type="text" placeholder="Tool နာမည် ရှာရန်..." class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-slate-900 border border-slate-700 focus:border-cyan-500 text-xs sm:text-sm text-slate-100 outline-none transition"/>
         </div>
       </div>
 
-      <!-- Rental Tools Grid -->
       <div id="rentalGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
     </section>
 
@@ -269,11 +301,11 @@
       <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
         <div>
           <h2 class="text-xl sm:text-2xl font-bold text-white">Software &amp; Hardware Hub</h2>
-          <p class="text-xs sm:text-sm text-slate-400">Free Tools, Drivers, Firmware ဖိုင်များနှင့် Hardware Solution များ</p>
+          <p data-i18n="swSub" class="text-xs sm:text-sm text-slate-400">Free Tools, Drivers, Firmware ဖိုင်များနှင့် Hardware Solution များ</p>
         </div>
         <div class="relative w-full md:w-80">
           <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z"/></svg>
-          <input id="hubSearchInput" type="text" placeholder="Tool / Firmware / Hardware ရှာရန်..." class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-slate-900 border border-slate-700 focus:border-cyan-500 text-xs sm:text-sm text-slate-100 outline-none transition"/>
+          <input id="hubSearchInput" data-i18n-ph="swSearchPh" type="text" placeholder="Tool / Firmware / Hardware ရှာရန်..." class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-slate-900 border border-slate-700 focus:border-cyan-500 text-xs sm:text-sm text-slate-100 outline-none transition"/>
         </div>
       </div>
 
@@ -303,53 +335,39 @@
         <button class="cat-pill px-3.5 py-1.5 rounded-full text-xs font-semibold border transition" data-cat="Other">Other</button>
       </div>
 
-      <!-- Software & Hardware Cards Grid -->
       <div id="softwareGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
     </section>
 
-    <!-- ==================== TAB 4: VIP & SERVICES ==================== -->
-    <section id="tab-services" class="tab-panel hidden space-y-6">
-      <div>
-        <h2 class="text-xl sm:text-2xl font-bold text-white">VIP Group &amp; <span class="text-purple-400">ဝန်ဆောင်မှုများ</span></h2>
-        <p class="text-xs sm:text-sm text-slate-400">စိတ်ချယုံကြည်ရသော Tool Rental, Remote Unlock နှင့် Technical Support ဝန်ဆောင်မှုများ</p>
-      </div>
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <div class="bg-slate-900/90 border border-slate-800 hover:border-cyan-500/50 rounded-2xl p-5 flex flex-col justify-between gap-4 transition">
-          <div class="space-y-2">
-            <span class="inline-block px-2.5 py-0.5 rounded-full bg-cyan-500/15 text-cyan-300 border border-cyan-500/30 text-[11px] font-bold">Rent &amp; Credits</span>
-            <h3 class="text-lg font-bold text-white">Unlock Tool / DFT Pro / Chimera / BD Auth</h3>
-            <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">နာရီပိုင်း / ရက်ပိုင်း အငှား (Rental) များ၊ Activations နှင့် Auth Tool Credits များကို ဈေးနှုန်းသက်သာစွာဖြင့် ချက်ချင်း ဆောင်ရွက်ပေးပါသည်။</p>
-          </div>
-          <a href="https://t.me/MOEMOE34569" target="_blank" rel="noopener" class="w-full text-center py-2.5 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold text-xs sm:text-sm transition">Telegram မှ ဆက်သွယ်ဝယ်ယူရန်</a>
+    <!-- ==================== TAB 4: REMOTE SERVICE (Dynamic from Firebase) ==================== -->
+    <section id="tab-services" class="tab-panel hidden space-y-5">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div>
+          <h2 class="text-xl sm:text-2xl font-bold text-white">Remote <span class="text-purple-400">Service</span></h2>
+          <p data-i18n="rsSub" class="text-xs sm:text-sm text-slate-400">Remote Unlock, FRP, Mi Account နှင့် အခြားဝန်ဆောင်မှုများကို Telegram သို့မဟုတ် Viber မှတစ်ဆင့် တိုက်ရိုက်ဆက်သွယ်နိုင်ပါသည်</p>
         </div>
-        <div class="bg-slate-900/90 border border-slate-800 hover:border-emerald-500/50 rounded-2xl p-5 flex flex-col justify-between gap-4 transition">
-          <div class="space-y-2">
-            <span class="inline-block px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 text-[11px] font-bold">Remote Unlock</span>
-            <h3 class="text-lg font-bold text-white">Xiaomi / Honor / Mi Account &amp; iCloud</h3>
-            <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">Official Mi Account Remove, Xiaomi &amp; Honor FRP Remote Service, Samsung FRP နှင့် iCloud Bypass/Unlock ဝန်ဆောင်မှုများ။</p>
-          </div>
-          <a href="https://t.me/MOEMOE34569" target="_blank" rel="noopener" class="w-full text-center py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs sm:text-sm transition">Telegram မှ ဈေးနှုန်းမေးရန်</a>
-        </div>
-        <div class="bg-slate-900/90 border border-slate-800 hover:border-amber-500/50 rounded-2xl p-5 flex flex-col justify-between gap-4 transition">
-          <div class="space-y-2">
-            <span class="inline-block px-2.5 py-0.5 rounded-full bg-amber-500/15 text-amber-300 border border-amber-500/30 text-[11px] font-bold">Digital Subscriptions</span>
-            <h3 class="text-lg font-bold text-white">CapCut Pro / Canva Pro / ExpressVPN</h3>
-            <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">Video Editing နှင့် နေ့စဉ်သုံး Premium Account များ (CapCut Pro, Canva Pro, ExpressVPN) ကို အာမခံဖြင့် ရောင်းချပေးနေပါသည်။</p>
-          </div>
-          <a href="https://t.me/MOEMOE34569" target="_blank" rel="noopener" class="w-full text-center py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs sm:text-sm transition">Order တင်ရန် (Telegram)</a>
-        </div>
-        <div class="bg-gradient-to-br from-purple-950/70 to-slate-900 border border-purple-500/40 rounded-2xl p-5 flex flex-col justify-between gap-4">
-          <div class="space-y-2">
-            <span class="inline-block px-2.5 py-0.5 rounded-full bg-purple-500/20 text-purple-300 border border-purple-500/40 text-[11px] font-bold">VIP Community</span>
-            <h3 class="text-lg font-bold text-white">MOE MOE TECH GROUP (Telegram VIP)</h3>
-            <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">ဖုန်းပြင်နည်းပညာ ဆွေးနွေးမှုများ၊ Schematic နှင့် Hardware/Software ပြစ်ချက်ရှာနည်း ဗီဒီယိုသင်ခန်းစာများ အမြဲမျှဝေပေးနေပါသည်။</p>
-          </div>
-          <div class="flex flex-wrap gap-2">
-            <a href="https://t.me/MOEMOE34569" target="_blank" rel="noopener" class="flex-1 text-center py-2.5 px-3 rounded-xl bg-purple-500 hover:bg-purple-400 text-white font-bold text-xs transition">Telegram: @MOEMOE34569</a>
-            <a href="viber://chat?number=+959670145127" class="flex-1 text-center py-2.5 px-3 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-slate-100 font-bold text-xs transition">Viber: 09670145127</a>
-          </div>
+        <div class="relative w-full md:w-80">
+          <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z"/></svg>
+          <input id="serviceSearchInput" data-i18n-ph="rsSearchPh" type="text" placeholder="ဝန်ဆောင်မှု ရှာရန်..." class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-slate-900 border border-slate-700 focus:border-purple-500 text-xs sm:text-sm text-slate-100 outline-none transition"/>
         </div>
       </div>
+
+      <!-- Direct Contact Strip -->
+      <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div data-i18n="rsContactTitle" class="text-xs sm:text-sm font-semibold text-slate-200">တိုက်ရိုက်ဆက်သွယ်မေးမြန်းရန်</div>
+        <div class="flex flex-wrap gap-2">
+          <a href="https://t.me/MOEMOE34569" target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold text-xs transition">
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="currentColor"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
+            <span>Telegram: @MOEMOE34569</span>
+          </a>
+          <a href="viber://chat?number=%2B959670145127" onclick="copyViberToast('09670145127')" class="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl bg-purple-600 hover:bg-purple-500 text-white font-bold text-xs transition">
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="currentColor"><path d="M12.01 2C6.48 2 2.2 5.91 2.2 10.74c0 2.75 1.35 5.21 3.49 6.82v3.35c0 .44.49.7.85.46l2.96-1.95c.81.19 1.65.29 2.51.29 5.53 0 9.8-3.91 9.8-8.97S17.54 2 12.01 2zm4.82 12.33c-.22.61-1.26 1.17-1.74 1.24-.45.06-1.02.09-1.65-.1-.39-.12-.89-.29-1.53-.56-2.69-1.15-4.44-3.85-4.57-4.03-.13-.18-1.09-1.45-1.09-2.76 0-1.31.69-1.95.94-2.22.24-.27.53-.34.71-.34h.51c.16 0 .38-.06.6.46.22.53.75 1.84.82 1.97.07.13.11.29.02.47-.09.18-.13.29-.27.45-.13.16-.28.35-.4.47-.13.13-.27.28-.12.55.16.27.69 1.14 1.49 1.84 1.02.91 1.88 1.19 2.15 1.33.27.13.42.11.58-.07.16-.18.67-.78.85-1.05.18-.27.36-.22.6-.13.24.09 1.56.74 1.83.87.27.13.45.2.51.31.07.12.07.65-.15 1.26z"/></svg>
+            <span>Viber: 09670145127</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Dynamic Remote Services Grid (Managed via Admin Panel) -->
+      <div id="remoteServiceGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
     </section>
 
     <!-- ==================== TAB 5: ADMIN DASHBOARD ==================== -->
@@ -360,7 +378,7 @@
             <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 10-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 002.25-2.25v-6.75a2.25 2.25 0 00-2.25-2.25H6.75a2.25 2.25 0 00-2.25 2.25v6.75a2.25 2.25 0 002.25 2.25z"/></svg>
           </div>
           <h2 class="text-xl font-bold text-white">Admin Panel Login</h2>
-          <p class="text-xs text-slate-400">Software &amp; Hardware နှင့် Tool ငှားရန် စာရင်းများကို စီမံခန့်ခွဲရန် Password ထည့်ပါ</p>
+          <p class="text-xs text-slate-400">Software &amp; Hardware၊ Tool ငှားရန်နှင့် Remote Service စာရင်းများကို စီမံခန့်ခွဲရန် Password ထည့်ပါ</p>
         </div>
         <form id="adminLoginForm" class="space-y-4">
           <div>
@@ -391,6 +409,7 @@
         <div class="flex flex-wrap gap-2">
           <button onclick="switchAdminSub('software')" data-adminsub="software" class="admin-sub-btn px-4 py-2.5 rounded-xl text-xs font-bold border transition cursor-pointer">Software &amp; Hardware စီမံရန်</button>
           <button onclick="switchAdminSub('rentals')" data-adminsub="rentals" class="admin-sub-btn px-4 py-2.5 rounded-xl text-xs font-bold border transition cursor-pointer">Tool ငှားရန် စီမံရန်</button>
+          <button onclick="switchAdminSub('services')" data-adminsub="services" class="admin-sub-btn px-4 py-2.5 rounded-xl text-xs font-bold border transition cursor-pointer">Remote Service စီမံရန်</button>
         </div>
 
         <!-- ===== ADMIN SUB 1: SOFTWARE & HARDWARE ===== -->
@@ -481,7 +500,7 @@
           </div>
         </div>
 
-        <!-- ===== ADMIN SUB 2: TOOL ငှားရန် (RENTALS) ===== -->
+        <!-- ===== ADMIN SUB 2: TOOL RENTALS ===== -->
         <div id="admin-sub-rentals" class="hidden space-y-6">
           <div class="bg-slate-900 border border-slate-800 rounded-2xl p-5 space-y-4">
             <div class="flex items-center justify-between">
@@ -536,29 +555,231 @@
             </div>
           </div>
         </div>
+
+        <!-- ===== ADMIN SUB 3: REMOTE SERVICE ===== -->
+        <div id="admin-sub-services" class="hidden space-y-6">
+          <div class="bg-slate-900 border border-slate-800 rounded-2xl p-5 space-y-4">
+            <div class="flex items-center justify-between">
+              <h3 id="serviceFormHeading" class="font-bold text-slate-100 text-sm sm:text-base">Remote Service အသစ် ထည့်ရန်</h3>
+              <button id="cancelServiceEditBtn" onclick="resetServiceForm()" class="hidden text-xs text-rose-400 hover:underline cursor-pointer">Edit ပယ်ဖျက်မည်</button>
+            </div>
+            <form id="serviceForm" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3.5">
+              <input type="hidden" id="editServiceId" value=""/>
+              <div class="lg:col-span-2">
+                <label class="block text-[11px] font-semibold text-slate-400 mb-1">ခေါင်းစဉ် (Title) *</label>
+                <input id="serviceTitle" required type="text" placeholder="ဥပမာ- Xiaomi FRP Remote Unlock" class="w-full px-3.5 py-2 rounded-xl bg-slate-950 border border-slate-700 focus:border-purple-500 text-xs sm:text-sm text-white outline-none"/>
+              </div>
+              <div>
+                <label class="block text-[11px] font-semibold text-slate-400 mb-1">Badge (အမျိုးအစားတံဆိပ်)</label>
+                <input id="serviceBadge" type="text" placeholder="ဥပမာ- Remote Unlock" class="w-full px-3.5 py-2 rounded-xl bg-slate-950 border border-slate-700 focus:border-purple-500 text-xs sm:text-sm text-white outline-none"/>
+              </div>
+              <div>
+                <label class="block text-[11px] font-semibold text-slate-400 mb-1">ပုံ Link (ImgBB - Optional)</label>
+                <input id="serviceImage" type="url" placeholder="https://i.ibb.co/..." class="w-full px-3.5 py-2 rounded-xl bg-slate-950 border border-slate-700 focus:border-purple-500 text-xs sm:text-sm text-white outline-none"/>
+              </div>
+              <div>
+                <label class="block text-[11px] font-semibold text-slate-400 mb-1">ဈေးနှုန်း (MMK)</label>
+                <input id="servicePriceMmk" type="text" placeholder="ဥပမာ- 25,000 MMK" class="w-full px-3.5 py-2 rounded-xl bg-slate-950 border border-slate-700 focus:border-purple-500 text-xs sm:text-sm text-white outline-none"/>
+              </div>
+              <div>
+                <label class="block text-[11px] font-semibold text-slate-400 mb-1">ဈေးနှုန်း (USD / USDT)</label>
+                <input id="servicePriceUsd" type="text" placeholder="ဥပမာ- $8 USDT" class="w-full px-3.5 py-2 rounded-xl bg-slate-950 border border-slate-700 focus:border-purple-500 text-xs sm:text-sm text-white outline-none"/>
+              </div>
+              <div>
+                <label class="block text-[11px] font-semibold text-slate-400 mb-1">Telegram Link</label>
+                <input id="serviceTelegram" type="url" value="https://t.me/MOEMOE34569" placeholder="https://t.me/..." class="w-full px-3.5 py-2 rounded-xl bg-slate-950 border border-slate-700 focus:border-purple-500 text-xs sm:text-sm text-white outline-none"/>
+              </div>
+              <div>
+                <label class="block text-[11px] font-semibold text-slate-400 mb-1">Viber Number</label>
+                <input id="serviceViber" type="text" value="09670145127" placeholder="09670145127" class="w-full px-3.5 py-2 rounded-xl bg-slate-950 border border-slate-700 focus:border-purple-500 text-xs sm:text-sm text-white outline-none"/>
+              </div>
+              <div class="lg:col-span-2">
+                <label class="block text-[11px] font-semibold text-slate-400 mb-1">ဖော်ပြချက် - မြန်မာ (Description MY)</label>
+                <textarea id="serviceDescMy" rows="2" placeholder="ဝန်ဆောင်မှုအသေးစိတ် မြန်မာလို ရေးပါ..." class="w-full px-3.5 py-2 rounded-xl bg-slate-950 border border-slate-700 focus:border-purple-500 text-xs sm:text-sm text-white outline-none"></textarea>
+              </div>
+              <div class="lg:col-span-2">
+                <label class="block text-[11px] font-semibold text-slate-400 mb-1">ဖော်ပြချက် - English (Description EN)</label>
+                <textarea id="serviceDescEn" rows="2" placeholder="Service description in English..." class="w-full px-3.5 py-2 rounded-xl bg-slate-950 border border-slate-700 focus:border-purple-500 text-xs sm:text-sm text-white outline-none"></textarea>
+              </div>
+              <div class="lg:col-span-4 flex justify-end">
+                <button type="submit" id="saveServiceBtn" class="px-6 py-2.5 rounded-xl bg-purple-500 hover:bg-purple-400 text-white font-bold text-xs sm:text-sm transition cursor-pointer">+ Remote Service သိမ်းဆည်းမည်</button>
+              </div>
+            </form>
+          </div>
+
+          <div class="bg-slate-900 border border-slate-800 rounded-2xl overflow-hidden">
+            <div class="p-4 border-b border-slate-800 flex items-center justify-between">
+              <h3 class="font-bold text-slate-100 text-sm">ရှိပြီးသား Remote Service စာရင်း</h3>
+              <span id="adminServiceCount" class="text-xs font-mono text-purple-400">0 Services</span>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left text-xs">
+                <thead class="bg-slate-950/70 text-slate-400 border-b border-slate-800">
+                  <tr>
+                    <th class="px-4 py-3 font-semibold">Title</th>
+                    <th class="px-4 py-3 font-semibold">Badge</th>
+                    <th class="px-4 py-3 font-semibold">Price (MMK / USD)</th>
+                    <th class="px-4 py-3 font-semibold text-right">Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="adminServiceTableBody" class="divide-y divide-slate-800/80"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
   </main>
 
- <!-- BEGIN AADS AD UNIT 2466722 -->
-<div id="frame" class="relative z-10" style="width: 100%; margin: 24px auto;">
-  <iframe data-aa='2466722' src='https://acceptable.a-ads.com/2466722/?size=Adaptive' style='border:0; padding:0; width:100%; max-width:728px; height:90px; overflow:hidden; display:block; margin:auto;'></iframe>
-</div>
-<!-- END AADS AD UNIT 2466722 -->
+  <!-- BEGIN AADS AD UNIT 2466722 -->
+  <div id="frame" class="relative z-10" style="width: 100%; margin: 24px auto;">
+    <iframe data-aa='2466722' src='https://acceptable.a-ads.com/2466722/?size=Adaptive' style='border:0; padding:0; width:100%; max-width:728px; height:90px; overflow:hidden; display:block; margin:auto;'></iframe>
+  </div>
+  <!-- END AADS AD UNIT 2466722 -->
 
   <!-- Footer -->
   <footer class="relative z-10 border-t border-slate-800/80 bg-slate-950/80 py-5 mt-8">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-400">
-      <div onclick="adminGoogleLogin()" class="cursor-pointer select-none">
-        © 2026 <span class="text-slate-300 font-semibold">MMSH Mobile Service</span> — Tool Rental &amp; Software/Hardware Hub
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-400">
+      <div onclick="adminGoogleLogin()" class="cursor-pointer select-none text-center sm:text-left">
+        © 2026 <span class="text-slate-300 font-semibold">MMSH Mobile Service</span> — Tool Rental • Software &amp; Hardware • Remote Service
       </div>
-      <div>Telegram: <a href="https://t.me/MOEMOE34569" target="_blank" rel="noopener" class="text-cyan-400 hover:underline">@MOEMOE34569</a></div>
+      <div class="flex flex-wrap items-center justify-center gap-4">
+        <a href="https://t.me/MOEMOE34569" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 text-sky-400 hover:underline font-medium">
+          <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="currentColor"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
+          <span>@MOEMOE34569</span>
+        </a>
+        <a href="viber://chat?number=%2B959670145127" onclick="copyViberToast('09670145127')" class="inline-flex items-center gap-1.5 text-purple-400 hover:underline font-medium">
+          <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="currentColor"><path d="M12.01 2C6.48 2 2.2 5.91 2.2 10.74c0 2.75 1.35 5.21 3.49 6.82v3.35c0 .44.49.7.85.46l2.96-1.95c.81.19 1.65.29 2.51.29 5.53 0 9.8-3.91 9.8-8.97S17.54 2 12.01 2zm4.82 12.33c-.22.61-1.26 1.17-1.74 1.24-.45.06-1.02.09-1.65-.1-.39-.12-.89-.29-1.53-.56-2.69-1.15-4.44-3.85-4.57-4.03-.13-.18-1.09-1.45-1.09-2.76 0-1.31.69-1.95.94-2.22.24-.27.53-.34.71-.34h.51c.16 0 .38-.06.6.46.22.53.75 1.84.82 1.97.07.13.11.29.02.47-.09.18-.13.29-.27.45-.13.16-.28.35-.4.47-.13.13-.27.28-.12.55.16.27.69 1.14 1.49 1.84 1.02.91 1.88 1.19 2.15 1.33.27.13.42.11.58-.07.16-.18.67-.78.85-1.05.18-.27.36-.22.6-.13.24.09 1.56.74 1.83.87.27.13.45.2.51.31.07.12.07.65-.15 1.26z"/></svg>
+          <span>09670145127</span>
+        </a>
+      </div>
     </div>
   </footer>
 
   <!-- ==================== MAIN JAVASCRIPT ==================== -->
   <script>
-    // ---------- 1. SUBTLE TECH BACKGROUND ANIMATION ----------
+    // ---------- SVG ICON CONSTANTS ----------
+    const ICON_TELEGRAM = `<svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="currentColor"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>`;
+    const ICON_VIBER = `<svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="currentColor"><path d="M12.01 2C6.48 2 2.2 5.91 2.2 10.74c0 2.75 1.35 5.21 3.49 6.82v3.35c0 .44.49.7.85.46l2.96-1.95c.81.19 1.65.29 2.51.29 5.53 0 9.8-3.91 9.8-8.97S17.54 2 12.01 2zm4.82 12.33c-.22.61-1.26 1.17-1.74 1.24-.45.06-1.02.09-1.65-.1-.39-.12-.89-.29-1.53-.56-2.69-1.15-4.44-3.85-4.57-4.03-.13-.18-1.09-1.45-1.09-2.76 0-1.31.69-1.95.94-2.22.24-.27.53-.34.71-.34h.51c.16 0 .38-.06.6.46.22.53.75 1.84.82 1.97.07.13.11.29.02.47-.09.18-.13.29-.27.45-.13.16-.28.35-.4.47-.13.13-.27.28-.12.55.16.27.69 1.14 1.49 1.84 1.02.91 1.88 1.19 2.15 1.33.27.13.42.11.58-.07.16-.18.67-.78.85-1.05.18-.27.36-.22.6-.13.24.09 1.56.74 1.83.87.27.13.45.2.51.31.07.12.07.65-.15 1.26z"/></svg>`;
+
+    // ---------- 1. I18N (MY / EN) ----------
+    const LANG_KEY = 'mmsh_lang_v1';
+    let currentLang = 'my';
+
+    const I18N = {
+      my: {
+        navHome: 'Home',
+        navHomeMob: 'ပင်မ (Home)',
+        navRentals: 'Tool ငှားရန်',
+        signOut: 'ထွက်ရန်',
+        loginTitle: 'Gmail ဖြင့် ဝင်ရောက်ပါ',
+        loginDesc: 'လင့်ခ်များ ရယူရန်နှင့် ဆက်သွယ်ရန် သင့် Gmail အကောင့်ဖြင့် တစ်ကြိမ်သာ ဝင်ရောက်ပေးရန် လိုအပ်ပါသည်။',
+        cancelBtn: 'မလုပ်တော့ပါ',
+        heroBadge: 'ဖုန်းပြင်ဆရာများနှင့် ဝါသနာရှင်များအတွက် All-in-One Portal',
+        heroTitleHtml: '<span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-emerald-400">MMSH Mobile Service</span> မှ ကြိုဆိုပါသည်',
+        heroDesc: 'Unlock Tool / DFT Pro စသည့် Tool အငှားဝန်ဆောင်မှုများ၊ စိတ်ချရသော Free & Paid Software/Hardware ဖိုင်များနှင့် Remote Unlock ဝန်ဆောင်မှုများကို တစ်နေရာတည်းမှာ လွယ်ကူစွာ အသုံးပြုနိုင်ပါပြီ။',
+        statRentalsTitle: 'Tool ငှားရန် (Rentals)',
+        statRentalsSub: 'နာရီပိုင်း / ရက်ပိုင်း အငှား',
+        statItemsSub: 'Free & Paid ဖိုင်များ',
+        stat4Title: 'ဆက်သွယ်မှု (Support)',
+        stat4Val: 'ONLINE',
+        stat4Sub: 'Telegram • Viber',
+        cardRentTitle: 'Tool ငှားရန် (Tool Rental)',
+        cardRentDesc: 'UnlockTool, DFT Pro, Chimera, AMT, Borneo စတဲ့ Software Tool တွေကို ဈေးနှုန်းသက်သာစွာ ငှားရမ်းအသုံးပြုပါ။',
+        cardSwDesc: 'Free Tools, Drivers, Firmware ဖိုင်များနှင့် Hardware Solution များကို ရှာဖွေဒေါင်းလုဒ် ရယူနိုင်ပါသည်။',
+        cardRsDesc: 'Remote Unlock, FRP, Mi Account နှင့် အခြားဝန်ဆောင်မှုများကို Telegram / Viber မှတစ်ဆင့် တိုက်ရိုက်ဆက်သွယ်နိုင်ပါသည်။',
+        cardFrpDesc: 'ဖုန်းအတွင်းမှ တိုက်ရိုက်အသုံးပြုနိုင်သော FRP Bypass shortcuts များ။',
+        rentalsHeadingHtml: 'Tool ငှားရန် <span class="text-cyan-400 text-base font-mono">(Tool Rental)</span>',
+        rentalsSub: 'လိုအပ်သော Tool များကို ဈေးနှုန်းသက်သာစွာဖြင့် အမြန်ငှားရမ်းနိုင်ပါသည်',
+        rentalSearchPh: 'Tool နာမည် ရှာရန်...',
+        rentalEmpty: 'ငှားရမ်းနိုင်သော Tool စာရင်း မရှိသေးပါ။',
+        rentBtn: 'ဆက်သွယ်ငှားရမ်းရန်',
+        swSub: 'Free Tools, Drivers, Firmware ဖိုင်များနှင့် Hardware Solution များ',
+        swSearchPh: 'Tool / Firmware / Hardware ရှာရန်...',
+        swEmpty: 'ရှာဖွေမှုနှင့် ကိုက်ညီသော Software / Hardware မရှိသေးပါ။',
+        rsSub: 'Remote Unlock, FRP, Mi Account နှင့် အခြားဝန်ဆောင်မှုများကို Telegram သို့မဟုတ် Viber မှတစ်ဆင့် တိုက်ရိုက်ဆက်သွယ်နိုင်ပါသည်',
+        rsSearchPh: 'ဝန်ဆောင်မှု ရှာရန်...',
+        rsContactTitle: 'တိုက်ရိုက်ဆက်သွယ်မေးမြန်းရန်',
+        rsEmpty: 'Remote Service စာရင်း မထည့်ရသေးပါ။',
+        contactPrice: 'ဈေးနှုန်းမေးရန်'
+      },
+      en: {
+        navHome: 'Home',
+        navHomeMob: 'Home',
+        navRentals: 'Tool Rental',
+        signOut: 'Sign Out',
+        loginTitle: 'Sign in with Gmail',
+        loginDesc: 'Please sign in once with your Google account to access links and services.',
+        cancelBtn: 'Cancel',
+        heroBadge: 'All-in-One Portal for Mobile Technicians & Enthusiasts',
+        heroTitleHtml: 'Welcome to <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-emerald-400">MMSH Mobile Service</span>',
+        heroDesc: 'One-stop hub for UnlockTool & DFT Pro rentals, tested Free & Paid firmware/hardware files, and reliable remote unlock services.',
+        statRentalsTitle: 'Tool Rentals',
+        statRentalsSub: 'Hourly / Daily Rental',
+        statItemsSub: 'Free & Paid Files',
+        stat4Title: 'Global Payment',
+        stat4Val: 'USDT',
+        stat4Sub: 'Binance • TRC20 • BEP20',
+        cardRentTitle: 'Tool Rental',
+        cardRentDesc: 'Rent UnlockTool, DFT Pro, Chimera, AMT, Borneo and more at affordable hourly and daily rates.',
+        cardSwDesc: 'Browse and download Free Tools, Drivers, Firmware files, and Hardware Solutions.',
+        cardRsDesc: 'Order Remote Unlock, FRP, Mi Account and digital services directly via Telegram or Viber.',
+        cardFrpDesc: 'Quick FRP Bypass shortcuts optimized for mobile devices.',
+        rentalsHeadingHtml: 'Tool Rental <span class="text-cyan-400 text-base font-mono">(Hourly / Daily)</span>',
+        rentalsSub: 'Fast and affordable software tool rentals for mobile technicians',
+        rentalSearchPh: 'Search tool name...',
+        rentalEmpty: 'No rental tools available yet.',
+        rentBtn: 'Rent via Telegram',
+        swSub: 'Free Tools, Drivers, Firmware files & Hardware Solutions',
+        swSearchPh: 'Search Tool / Firmware / Hardware...',
+        swEmpty: 'No matching Software / Hardware items found.',
+        rsSub: 'Order Remote Unlock, FRP, Mi Account and digital services directly via Telegram or Viber',
+        rsSearchPh: 'Search services...',
+        rsContactTitle: 'Direct Contact',
+        rsEmpty: 'No remote services have been added yet.',
+        contactPrice: 'Contact for price'
+      }
+    };
+
+    function t(key) {
+      return (I18N[currentLang] && I18N[currentLang][key]) || I18N.my[key] || key;
+    }
+
+    function setLanguage(lang) {
+      currentLang = lang === 'en' ? 'en' : 'my';
+      document.documentElement.lang = currentLang;
+      try { localStorage.setItem(LANG_KEY, currentLang); } catch (err) {}
+
+      document.querySelectorAll('.lang-btn').forEach(btn => {
+        const active = btn.dataset.lang === currentLang;
+        btn.className = active
+          ? 'lang-btn px-2 py-1 rounded-lg transition cursor-pointer bg-cyan-500 text-slate-950'
+          : 'lang-btn px-2 py-1 rounded-lg transition cursor-pointer text-slate-400 hover:text-white';
+      });
+
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.dataset.i18n;
+        if (I18N[currentLang][key]) el.textContent = I18N[currentLang][key];
+      });
+      document.querySelectorAll('[data-i18n-html]').forEach(el => {
+        const key = el.dataset.i18nHtml;
+        if (I18N[currentLang][key]) el.innerHTML = I18N[currentLang][key];
+      });
+      document.querySelectorAll('[data-i18n-ph]').forEach(el => {
+        const key = el.dataset.i18nPh;
+        if (I18N[currentLang][key]) el.placeholder = I18N[currentLang][key];
+      });
+
+      document.title = currentLang === 'en'
+        ? 'MMSH Mobile Service — Tool Rental • Software & Hardware Hub'
+        : 'MMSH Mobile Service — Tool ငှားရန် • Software & Hardware Hub';
+
+      renderRentals();
+      renderSoftwareHub();
+      renderRemoteServices();
+    }
+
+    // ---------- 2. SUBTLE TECH BACKGROUND ANIMATION ----------
     (function initTechBg() {
       const canvas = document.getElementById('techBgCanvas');
       if (!canvas) return;
@@ -597,10 +818,40 @@
       draw();
     })();
 
-    // ---------- 2. IMAGE LIGHTBOX (IMGBB ZOOM) ----------
+    // ---------- 3. HELPERS & LIGHTBOX ----------
+    function escapeHtml(str) {
+      return String(str || '').replace(/[&<>"']/g, s => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[s]));
+    }
+
+    function sanitizeUrl(url, fallback = '#') {
+      const s = String(url || '').trim();
+      if (!s) return fallback;
+      if (/^(https?:\/\/|viber:\/\/|mailto:|tel:)/i.test(s)) return s;
+      return fallback;
+    }
+
+    function normalizeViberPhone(num) {
+      const digits = String(num || '09670145127').replace(/\D/g, '');
+      if (!digits) return '+959670145127';
+      if (digits.startsWith('95')) return '+' + digits;
+      if (digits.startsWith('0')) return '+95' + digits.slice(1);
+      return '+' + digits;
+    }
+
+    function copyViberToast(num) {
+      const displayNum = String(num || '09670145127').trim();
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(displayNum).then(() => {
+          showToast(currentLang === 'en'
+            ? `Viber number copied: ${displayNum}`
+            : `Viber နံပါတ် ${displayNum} ကို Copy ကူးပြီးပါပြီ`);
+        }).catch(() => {});
+      }
+    }
+
     function openImageLightbox(src, caption = '') {
       const modal = document.getElementById('imgLightboxModal');
-      document.getElementById('imgLightboxSrc').src = src;
+      document.getElementById('imgLightboxSrc').src = sanitizeUrl(src, '');
       document.getElementById('imgLightboxCaption').textContent = caption;
       modal.classList.remove('hidden'); modal.classList.add('flex');
     }
@@ -609,15 +860,17 @@
       modal.classList.add('hidden'); modal.classList.remove('flex');
     }
 
-    // ---------- 3. USER GMAIL LOGIN GATE ----------
+    // ---------- 4. USER GMAIL LOGIN GATE ----------
     let pendingActionUrl = null;
     window.currentUser = null;
 
     function handleProtectedAction(url) {
+      const safe = sanitizeUrl(url, '');
+      if (!safe) return;
       if (window.currentUser) {
-        window.open(url, '_blank', 'noopener');
+        window.open(safe, '_blank', 'noopener');
       } else {
-        pendingActionUrl = url;
+        pendingActionUrl = safe;
         const m = document.getElementById('userLoginModal');
         m.classList.remove('hidden'); m.classList.add('flex');
       }
@@ -628,17 +881,17 @@
       pendingActionUrl = null;
     }
 
-    // ---------- 4. DATA & STATE ----------
+    // ---------- 5. DATA & STATE ----------
     const STORAGE_KEY = 'mmsh_mobile_hub_items_v1';
     const RENTAL_STORAGE_KEY = 'mmsh_mobile_hub_rentals_v1';
-    // Admin Password ကို ဒီနေရာမှာ ပြောင်းလို့ရပါတယ်
+    const SERVICE_STORAGE_KEY = 'mmsh_mobile_hub_services_v1';
     const ADMIN_PASS = 'Moe@1993';
 
     let items = [];
     let rentals = [];
+    let services = [];
     let activeCategory = 'All';
     let isAdminLoggedIn = false;
-    let confirmCallback = null;
 
     function loadLocalData() {
       try {
@@ -646,6 +899,10 @@
         if (raw) { const p = JSON.parse(raw); if (Array.isArray(p)) items = p; }
         const rawR = localStorage.getItem(RENTAL_STORAGE_KEY);
         if (rawR) { const pR = JSON.parse(rawR); if (Array.isArray(pR)) rentals = pR; }
+        const rawS = localStorage.getItem(SERVICE_STORAGE_KEY);
+        if (rawS) { const pS = JSON.parse(rawS); if (Array.isArray(pS)) services = pS; }
+        const savedLang = localStorage.getItem(LANG_KEY);
+        if (savedLang === 'en' || savedLang === 'my') currentLang = savedLang;
       } catch (err) {}
       updateAllCounts();
     }
@@ -658,6 +915,10 @@
       try { localStorage.setItem(RENTAL_STORAGE_KEY, JSON.stringify(rentals)); } catch (err) {}
       updateAllCounts();
     }
+    function saveServices() {
+      try { localStorage.setItem(SERVICE_STORAGE_KEY, JSON.stringify(services)); } catch (err) {}
+      updateAllCounts();
+    }
 
     function updateAllCounts() {
       const total = items.length;
@@ -665,10 +926,12 @@
       const paidCount = items.filter(i => i.type !== 'Free').length;
       document.getElementById('homeTotalItemsStat').textContent = total;
       document.getElementById('homeTotalRentalsStat').textContent = rentals.length;
+      document.getElementById('homeTotalServicesStat').textContent = services.length;
       document.getElementById('adminStatTotal').textContent = total;
       document.getElementById('adminStatFree').textContent = freeCount;
       document.getElementById('adminStatPaid').textContent = paidCount;
       document.getElementById('adminRentalCount').textContent = `${rentals.length} Tools`;
+      document.getElementById('adminServiceCount').textContent = `${services.length} Services`;
     }
 
     function showToast(message, type = 'success') {
@@ -681,19 +944,15 @@
       setTimeout(() => div.remove(), 3200);
     }
 
-    function escapeHtml(str) {
-      return String(str || '').replace(/[&<>"']/g, s => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[s]));
-    }
-
-    // ---------- NAVIGATION ----------
+    // ---------- 6. NAVIGATION ----------
     function switchTab(tabName) {
       document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
       document.getElementById(`tab-${tabName}`).classList.remove('hidden');
       document.querySelectorAll('.nav-tab').forEach(btn => {
         const active = btn.dataset.tab === tabName;
         btn.className = active
-          ? 'nav-tab px-3.5 py-2 rounded-lg text-xs font-bold transition cursor-pointer bg-cyan-500 text-slate-950 shadow'
-          : 'nav-tab px-3.5 py-2 rounded-lg text-xs font-semibold transition cursor-pointer text-slate-300 hover:text-white hover:bg-slate-800';
+          ? 'nav-tab px-3.5 py-2 rounded-lg text-xs font-bold transition cursor-pointer whitespace-nowrap bg-cyan-500 text-slate-950 shadow'
+          : 'nav-tab px-3.5 py-2 rounded-lg text-xs font-semibold transition cursor-pointer whitespace-nowrap text-slate-300 hover:text-white hover:bg-slate-800';
       });
       document.querySelectorAll('.nav-tab-mobile').forEach(btn => {
         const active = btn.dataset.tab === tabName;
@@ -704,11 +963,13 @@
       document.getElementById('mobileMenu').classList.add('hidden');
       if (tabName === 'rentals') renderRentals();
       if (tabName === 'software') renderSoftwareHub();
+      if (tabName === 'services') renderRemoteServices();
       if (tabName === 'admin' && isAdminLoggedIn) {
         document.getElementById('adminLoginGate').classList.add('hidden');
         document.getElementById('adminDashboardContent').classList.remove('hidden');
         renderAdminTable();
         renderAdminRentalTable();
+        renderAdminServiceTable();
       }
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
@@ -717,6 +978,7 @@
     function switchAdminSub(sub) {
       document.getElementById('admin-sub-software').classList.toggle('hidden', sub !== 'software');
       document.getElementById('admin-sub-rentals').classList.toggle('hidden', sub !== 'rentals');
+      document.getElementById('admin-sub-services').classList.toggle('hidden', sub !== 'services');
       document.querySelectorAll('.admin-sub-btn').forEach(b => {
         const active = b.dataset.adminsub === sub;
         b.className = active
@@ -728,7 +990,7 @@
     document.querySelectorAll('.nav-tab, .nav-tab-mobile').forEach(btn => btn.addEventListener('click', () => switchTab(btn.dataset.tab)));
     document.getElementById('mobileMenuBtn').addEventListener('click', () => document.getElementById('mobileMenu').classList.toggle('hidden'));
 
-    // ---------- TOOL RENTALS RENDER ----------
+    // ---------- 7. TOOL RENTALS RENDER ----------
     function renderRentals() {
       const query = document.getElementById('rentalSearchInput').value.trim().toLowerCase();
       const grid = document.getElementById('rentalGrid');
@@ -737,15 +999,15 @@
       );
 
       if (filtered.length === 0) {
-        grid.innerHTML = `<div class="col-span-full text-center py-12 bg-slate-900/60 border border-dashed border-slate-700 rounded-2xl text-sm text-slate-400">ငှားရမ်းနိုင်သော Tool စာရင်း မရှိသေးပါ။</div>`;
+        grid.innerHTML = `<div class="col-span-full text-center py-12 bg-slate-900/60 border border-dashed border-slate-700 rounded-2xl text-sm text-slate-400">${escapeHtml(t('rentalEmpty'))}</div>`;
         return;
       }
 
       grid.innerHTML = filtered.map(r => {
-        const safeUrl = escapeHtml(r.contact || 'https://t.me/MOEMOE34569').replace(/'/g, "\\'");
-        const safeTitle = escapeHtml(r.title).replace(/'/g, "\\'");
-        const imgHtml = r.image
-          ? `<img src="${escapeHtml(r.image)}" alt="${escapeHtml(r.title)}" onclick="openImageLightbox('${escapeHtml(r.image).replace(/'/g, "\\'")}', '${safeTitle}')" class="w-full h-44 object-cover rounded-xl mb-3 border border-slate-800 cursor-zoom-in hover:opacity-90 transition" loading="lazy">`
+        const safeUrl = sanitizeUrl(r.contact || 'https://t.me/MOEMOE34569', 'https://t.me/MOEMOE34569');
+        const safeImg = r.image ? sanitizeUrl(r.image, '') : '';
+        const imgHtml = safeImg
+          ? `<img src="${escapeHtml(safeImg)}" alt="${escapeHtml(r.title)}" data-src="${escapeHtml(safeImg)}" data-cap="${escapeHtml(r.title)}" onclick="openImageLightbox(this.dataset.src, this.dataset.cap)" class="w-full h-44 object-cover rounded-xl mb-3 border border-slate-800 cursor-zoom-in hover:opacity-90 transition" loading="lazy">`
           : '';
         return `
           <article class="bg-slate-900/90 border border-slate-800 hover:border-cyan-500/50 rounded-2xl p-5 flex flex-col justify-between gap-4 transition shadow-lg">
@@ -759,8 +1021,9 @@
               <p class="text-xs text-slate-400 leading-relaxed whitespace-pre-line">${escapeHtml(r.note || '')}</p>
             </div>
             <div class="pt-3 border-t border-slate-800/80">
-              <button onclick="handleProtectedAction('${safeUrl}')" class="w-full py-2.5 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold text-xs flex items-center justify-center gap-1.5 transition cursor-pointer">
-                ဆက်သွယ်ငှားရမ်းရန်
+              <button data-url="${escapeHtml(safeUrl)}" onclick="handleProtectedAction(this.dataset.url)" class="w-full py-2.5 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold text-xs flex items-center justify-center gap-1.5 transition cursor-pointer">
+                ${ICON_TELEGRAM}
+                <span>${escapeHtml(t('rentBtn'))}</span>
               </button>
             </div>
           </article>
@@ -769,7 +1032,7 @@
     }
     document.getElementById('rentalSearchInput').addEventListener('input', renderRentals);
 
-    // ---------- SOFTWARE & HARDWARE HUB RENDER ----------
+    // ---------- 8. SOFTWARE & HARDWARE HUB RENDER ----------
     function renderSoftwareHub() {
       const query = document.getElementById('hubSearchInput').value.trim().toLowerCase();
       const grid = document.getElementById('softwareGrid');
@@ -789,14 +1052,14 @@
           (activeCategory === 'FRP / Unlock' && /frp|unlock|mdm|mi account|icloud/i.test(item.title || '')) ||
           (item.title || '').toLowerCase().includes(activeCategory.toLowerCase());
         const matchQuery = !query ||
-          item.title.toLowerCase().includes(query) ||
+          (item.title || '').toLowerCase().includes(query) ||
           (item.desc || '').toLowerCase().includes(query) ||
-          item.category.toLowerCase().includes(query);
+          (item.category || '').toLowerCase().includes(query);
         return matchCat && matchQuery;
       });
 
       if (filtered.length === 0) {
-        grid.innerHTML = `<div class="col-span-full text-center py-12 bg-slate-900/60 border border-dashed border-slate-700 rounded-2xl text-sm text-slate-400">ရှာဖွေမှုနှင့် ကိုက်ညီသော Software / Hardware မရှိသေးပါ။</div>`;
+        grid.innerHTML = `<div class="col-span-full text-center py-12 bg-slate-900/60 border border-dashed border-slate-700 rounded-2xl text-sm text-slate-400">${escapeHtml(t('swEmpty'))}</div>`;
         return;
       }
 
@@ -806,20 +1069,20 @@
           ? `<span class="px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/40 text-[11px] font-bold">FREE</span>`
           : `<span class="px-2.5 py-0.5 rounded-full bg-amber-500/15 text-amber-300 border border-amber-500/40 text-[11px] font-bold">${escapeHtml(item.price || 'PAID')}</span>`;
 
-        const targetUrl = isFree ? item.url : 'https://t.me/MOEMOE34569';
-        const safeUrlAttr = escapeHtml(targetUrl).replace(/'/g, "\\'");
-        const safeTitleAttr = escapeHtml(item.title).replace(/'/g, "\\'");
+        const targetUrl = sanitizeUrl(isFree ? item.url : 'https://t.me/MOEMOE34569', 'https://t.me/MOEMOE34569');
+        const safeImg = item.image ? sanitizeUrl(item.image, '') : '';
+        const safeVideo = item.video ? sanitizeUrl(item.video, '') : '';
 
         const actionBtn = isFree
-          ? `<button onclick="handleProtectedAction('${safeUrlAttr}')" class="w-full py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs flex items-center justify-center gap-1.5 transition cursor-pointer">Download Now</button>`
-          : `<button onclick="handleProtectedAction('${safeUrlAttr}')" class="w-full py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs flex items-center justify-center gap-1.5 transition cursor-pointer">Buy via Telegram</button>`;
+          ? `<button data-url="${escapeHtml(targetUrl)}" onclick="handleProtectedAction(this.dataset.url)" class="w-full py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs flex items-center justify-center gap-1.5 transition cursor-pointer">Download Now</button>`
+          : `<button data-url="${escapeHtml(targetUrl)}" onclick="handleProtectedAction(this.dataset.url)" class="w-full py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs flex items-center justify-center gap-1.5 transition cursor-pointer">${ICON_TELEGRAM}<span>Buy via Telegram</span></button>`;
 
-        const imgHtml = item.image
-          ? `<img src="${escapeHtml(item.image)}" alt="${escapeHtml(item.title)}" onclick="openImageLightbox('${escapeHtml(item.image).replace(/'/g, "\\'")}', '${safeTitleAttr}')" class="w-full h-44 object-cover rounded-xl mb-3 border border-slate-800 cursor-zoom-in hover:opacity-90 transition" loading="lazy">`
+        const imgHtml = safeImg
+          ? `<img src="${escapeHtml(safeImg)}" alt="${escapeHtml(item.title)}" data-src="${escapeHtml(safeImg)}" data-cap="${escapeHtml(item.title)}" onclick="openImageLightbox(this.dataset.src, this.dataset.cap)" class="w-full h-44 object-cover rounded-xl mb-3 border border-slate-800 cursor-zoom-in hover:opacity-90 transition" loading="lazy">`
           : '';
 
-        const videoBtn = item.video
-          ? `<button onclick="handleProtectedAction('${escapeHtml(item.video).replace(/'/g, "\\'")}')" class="w-full py-2.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-white font-bold text-xs text-center transition cursor-pointer">🎬 Video</button>`
+        const videoBtn = safeVideo
+          ? `<button data-url="${escapeHtml(safeVideo)}" onclick="handleProtectedAction(this.dataset.url)" class="w-full py-2.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-white font-bold text-xs text-center transition cursor-pointer">Video</button>`
           : '';
 
         return `
@@ -841,7 +1104,7 @@
               <div class="flex items-center gap-2">
                 ${actionBtn}
                 ${videoBtn}
-                <button onclick="shareItem('${item.id}')" title="Share" class="px-3.5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 text-xs font-semibold transition shrink-0 cursor-pointer">Share</button>
+                <button data-id="${escapeHtml(item.id)}" onclick="shareItem(this.dataset.id)" title="Share" class="px-3.5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 text-xs font-semibold transition shrink-0 cursor-pointer">Share</button>
               </div>
             </div>
           </article>
@@ -854,7 +1117,72 @@
       p.addEventListener('click', () => { activeCategory = p.dataset.cat; renderSoftwareHub(); });
     });
 
-    // ---------- ADMIN AUTH ----------
+    // ---------- 9. REMOTE SERVICE RENDER (MY / EN + MMK / USD) ----------
+    function renderRemoteServices() {
+      const query = document.getElementById('serviceSearchInput').value.trim().toLowerCase();
+      const grid = document.getElementById('remoteServiceGrid');
+      const filtered = services.filter(s => {
+        if (!query) return true;
+        return [s.title, s.badge, s.descMy, s.descEn, s.priceMmk, s.priceUsd]
+          .some(v => String(v || '').toLowerCase().includes(query));
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div class="col-span-full text-center py-12 bg-slate-900/60 border border-dashed border-slate-700 rounded-2xl text-sm text-slate-400">${escapeHtml(t('rsEmpty'))}</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(s => {
+        const badgeText = s.badge || 'Remote Service';
+        const descText = currentLang === 'en'
+          ? (s.descEn || s.descMy || '')
+          : (s.descMy || s.descEn || '');
+        const primaryPrice = currentLang === 'en'
+          ? (s.priceUsd || s.priceMmk || t('contactPrice'))
+          : (s.priceMmk || s.priceUsd || t('contactPrice'));
+        const secondaryPrice = currentLang === 'en'
+          ? (s.priceUsd && s.priceMmk ? s.priceMmk : '')
+          : (s.priceMmk && s.priceUsd ? s.priceUsd : '');
+
+        const tgUrl = sanitizeUrl(s.telegram || 'https://t.me/MOEMOE34569', 'https://t.me/MOEMOE34569');
+        const viberRaw = String(s.viber || '09670145127').trim() || '09670145127';
+        const viberHref = `viber://chat?number=${encodeURIComponent(normalizeViberPhone(viberRaw))}`;
+        const safeImg = s.image ? sanitizeUrl(s.image, '') : '';
+        const imgHtml = safeImg
+          ? `<img src="${escapeHtml(safeImg)}" alt="${escapeHtml(s.title)}" data-src="${escapeHtml(safeImg)}" data-cap="${escapeHtml(s.title)}" onclick="openImageLightbox(this.dataset.src, this.dataset.cap)" class="w-full h-44 object-cover rounded-xl mb-3 border border-slate-800 cursor-zoom-in hover:opacity-90 transition" loading="lazy">`
+          : '';
+
+        return `
+          <article class="bg-slate-900/90 border border-slate-800 hover:border-purple-500/50 rounded-2xl p-5 flex flex-col justify-between gap-4 transition shadow-lg">
+            <div class="space-y-2.5">
+              ${imgHtml}
+              <div class="flex items-start justify-between gap-2">
+                <span class="px-2.5 py-0.5 rounded-full bg-purple-500/15 text-purple-300 border border-purple-500/35 text-[11px] font-bold">${escapeHtml(badgeText)}</span>
+                <div class="text-right shrink-0">
+                  <div class="px-2.5 py-0.5 rounded-full bg-amber-500/15 text-amber-300 border border-amber-500/40 text-[11px] font-bold whitespace-nowrap">${escapeHtml(primaryPrice)}</div>
+                  ${secondaryPrice ? `<div class="text-[10px] text-slate-400 font-mono mt-0.5 pr-1">${escapeHtml(secondaryPrice)}</div>` : ''}
+                </div>
+              </div>
+              <h3 class="font-bold text-slate-100 text-base leading-snug">${escapeHtml(s.title)}</h3>
+              ${descText ? `<p class="text-xs text-slate-300 leading-relaxed whitespace-pre-line">${escapeHtml(descText)}</p>` : ''}
+            </div>
+            <div class="pt-3 border-t border-slate-800/80 grid grid-cols-2 gap-2">
+              <a href="${escapeHtml(tgUrl)}" target="_blank" rel="noopener" class="py-2.5 px-3 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold text-xs flex items-center justify-center gap-1.5 transition">
+                ${ICON_TELEGRAM}
+                <span>Telegram</span>
+              </a>
+              <a href="${escapeHtml(viberHref)}" data-viber="${escapeHtml(viberRaw)}" onclick="copyViberToast(this.dataset.viber)" class="py-2.5 px-3 rounded-xl bg-purple-600 hover:bg-purple-500 text-white font-bold text-xs flex items-center justify-center gap-1.5 transition">
+                ${ICON_VIBER}
+                <span>Viber</span>
+              </a>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+    document.getElementById('serviceSearchInput').addEventListener('input', renderRemoteServices);
+
+    // ---------- 10. ADMIN AUTH ----------
     document.getElementById('adminLoginForm').addEventListener('submit', (e) => {
       e.preventDefault();
       if (document.getElementById('adminPasswordInput').value === ADMIN_PASS) {
@@ -862,7 +1190,7 @@
         document.getElementById('adminLoginGate').classList.add('hidden');
         document.getElementById('adminDashboardContent').classList.remove('hidden');
         document.getElementById('adminPasswordInput').value = '';
-        renderAdminTable(); renderAdminRentalTable();
+        renderAdminTable(); renderAdminRentalTable(); renderAdminServiceTable();
         showToast('Admin Dashboard သို့ အောင်မြင်စွာ ဝင်ရောက်ပြီးပါပြီ။');
       } else {
         showToast('Password မှားနေပါသည်။', 'error');
@@ -876,11 +1204,11 @@
       showToast('Admin မှ ထွက်လိုက်ပါပြီ။');
     }
 
-    // ---------- ADMIN: SOFTWARE & HARDWARE CRUD ----------
+    // ---------- 11. ADMIN: SOFTWARE & HARDWARE CRUD ----------
     function renderAdminTable() {
       const q = document.getElementById('adminSearchInput').value.trim().toLowerCase();
       const tbody = document.getElementById('adminTableBody');
-      const filtered = items.filter(i => !q || i.title.toLowerCase().includes(q) || i.category.toLowerCase().includes(q));
+      const filtered = items.filter(i => !q || (i.title || '').toLowerCase().includes(q) || (i.category || '').toLowerCase().includes(q));
       if (filtered.length === 0) {
         tbody.innerHTML = `<tr><td colspan="5" class="px-4 py-8 text-center text-slate-500">စာရင်းမရှိသေးပါ။</td></tr>`;
         return;
@@ -892,8 +1220,8 @@
           <td class="px-4 py-3 font-mono text-slate-400">${escapeHtml(item.version || '-')} • ${escapeHtml(item.size || '-')}</td>
           <td class="px-4 py-3">${item.type === 'Free' ? '<span class="text-emerald-400 font-bold">Free</span>' : `<span class="text-amber-400 font-bold">${escapeHtml(item.price || 'Paid')}</span>`}</td>
           <td class="px-4 py-3 text-right space-x-1.5 whitespace-nowrap">
-            <button onclick="startEditItem('${escapeHtml(item.id)}')" class="px-2.5 py-1 rounded-lg bg-cyan-500/20 hover:bg-cyan-500/30 text-cyan-300 font-semibold cursor-pointer">Edit</button>
-            <button onclick="deleteItem('${escapeHtml(item.id)}')" class="px-2.5 py-1 rounded-lg bg-rose-500/20 hover:bg-rose-500/30 text-rose-300 font-semibold cursor-pointer">Delete</button>
+            <button data-id="${escapeHtml(item.id)}" onclick="startEditItem(this.dataset.id)" class="px-2.5 py-1 rounded-lg bg-cyan-500/20 hover:bg-cyan-500/30 text-cyan-300 font-semibold cursor-pointer">Edit</button>
+            <button data-id="${escapeHtml(item.id)}" onclick="deleteItem(this.dataset.id)" class="px-2.5 py-1 rounded-lg bg-rose-500/20 hover:bg-rose-500/30 text-rose-300 font-semibold cursor-pointer">Delete</button>
           </td>
         </tr>
       `).join('');
@@ -970,7 +1298,7 @@
       }
     }
 
-    // ---------- ADMIN: TOOL RENTALS CRUD ----------
+    // ---------- 12. ADMIN: TOOL RENTALS CRUD ----------
     function renderAdminRentalTable() {
       const tbody = document.getElementById('adminRentalTableBody');
       if (rentals.length === 0) {
@@ -983,8 +1311,8 @@
           <td class="px-4 py-3 text-amber-400 font-bold">${escapeHtml(r.price || '-')}</td>
           <td class="px-4 py-3 text-slate-400 max-w-xs truncate">${escapeHtml(r.note || '-')}</td>
           <td class="px-4 py-3 text-right space-x-1.5 whitespace-nowrap">
-            <button onclick="startEditRental('${escapeHtml(r.id)}')" class="px-2.5 py-1 rounded-lg bg-cyan-500/20 hover:bg-cyan-500/30 text-cyan-300 font-semibold cursor-pointer">Edit</button>
-            <button onclick="deleteRental('${escapeHtml(r.id)}')" class="px-2.5 py-1 rounded-lg bg-rose-500/20 hover:bg-rose-500/30 text-rose-300 font-semibold cursor-pointer">Delete</button>
+            <button data-id="${escapeHtml(r.id)}" onclick="startEditRental(this.dataset.id)" class="px-2.5 py-1 rounded-lg bg-cyan-500/20 hover:bg-cyan-500/30 text-cyan-300 font-semibold cursor-pointer">Edit</button>
+            <button data-id="${escapeHtml(r.id)}" onclick="deleteRental(this.dataset.id)" class="px-2.5 py-1 rounded-lg bg-rose-500/20 hover:bg-rose-500/30 text-rose-300 font-semibold cursor-pointer">Delete</button>
           </td>
         </tr>
       `).join('');
@@ -1051,7 +1379,99 @@
       }
     }
 
-    // ---------- SHARE & BACKUP ----------
+    // ---------- 13. ADMIN: REMOTE SERVICES CRUD ----------
+    function renderAdminServiceTable() {
+      const tbody = document.getElementById('adminServiceTableBody');
+      if (services.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="4" class="px-4 py-8 text-center text-slate-500">Remote Service စာရင်းမရှိသေးပါ။</td></tr>`;
+        return;
+      }
+      tbody.innerHTML = services.map(s => {
+        const prices = [s.priceMmk, s.priceUsd].filter(Boolean).join(' / ') || '-';
+        return `
+          <tr class="hover:bg-slate-800/40 transition">
+            <td class="px-4 py-3 font-semibold text-slate-100">${escapeHtml(s.title)}</td>
+            <td class="px-4 py-3 text-purple-300">${escapeHtml(s.badge || '-')}</td>
+            <td class="px-4 py-3 text-amber-400 font-bold">${escapeHtml(prices)}</td>
+            <td class="px-4 py-3 text-right space-x-1.5 whitespace-nowrap">
+              <button data-id="${escapeHtml(s.id)}" onclick="startEditService(this.dataset.id)" class="px-2.5 py-1 rounded-lg bg-cyan-500/20 hover:bg-cyan-500/30 text-cyan-300 font-semibold cursor-pointer">Edit</button>
+              <button data-id="${escapeHtml(s.id)}" onclick="deleteService(this.dataset.id)" class="px-2.5 py-1 rounded-lg bg-rose-500/20 hover:bg-rose-500/30 text-rose-300 font-semibold cursor-pointer">Delete</button>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    document.getElementById('serviceForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const editId = document.getElementById('editServiceId').value;
+      const serviceData = {
+        title: document.getElementById('serviceTitle').value.trim(),
+        badge: document.getElementById('serviceBadge').value.trim(),
+        priceMmk: document.getElementById('servicePriceMmk').value.trim(),
+        priceUsd: document.getElementById('servicePriceUsd').value.trim(),
+        descMy: document.getElementById('serviceDescMy').value.trim(),
+        descEn: document.getElementById('serviceDescEn').value.trim(),
+        image: document.getElementById('serviceImage').value.trim(),
+        telegram: document.getElementById('serviceTelegram').value.trim() || 'https://t.me/MOEMOE34569',
+        viber: document.getElementById('serviceViber').value.trim() || '09670145127'
+      };
+      try {
+        if (editId) {
+          if (window.fbUpdateService) await window.fbUpdateService(editId, serviceData);
+          showToast('Remote Service အချက်အလက်ကို ပြင်ဆင်ပြီးပါပြီ');
+        } else {
+          if (window.fbAddService) await window.fbAddService(serviceData);
+          showToast('Remote Service အသစ် ထည့်သွင်းပြီးပါပြီ');
+        }
+        resetServiceForm();
+      } catch (err) {
+        showToast('Firebase Error: ' + err.message, 'error');
+      }
+    });
+
+    function startEditService(id) {
+      const s = services.find(x => x.id === id);
+      if (!s) return;
+      document.getElementById('editServiceId').value = s.id;
+      document.getElementById('serviceTitle').value = s.title || '';
+      document.getElementById('serviceBadge').value = s.badge || '';
+      document.getElementById('servicePriceMmk').value = s.priceMmk || '';
+      document.getElementById('servicePriceUsd').value = s.priceUsd || '';
+      document.getElementById('serviceDescMy').value = s.descMy || '';
+      document.getElementById('serviceDescEn').value = s.descEn || '';
+      document.getElementById('serviceImage').value = s.image || '';
+      document.getElementById('serviceTelegram').value = s.telegram || 'https://t.me/MOEMOE34569';
+      document.getElementById('serviceViber').value = s.viber || '09670145127';
+      document.getElementById('serviceFormHeading').textContent = 'Remote Service ပြင်ဆင်နေသည် (Editing)';
+      document.getElementById('saveServiceBtn').textContent = '✓ ပြင်ဆင်ချက် သိမ်းမည်';
+      document.getElementById('cancelServiceEditBtn').classList.remove('hidden');
+      document.getElementById('serviceTitle').focus();
+    }
+
+    function resetServiceForm() {
+      document.getElementById('serviceForm').reset();
+      document.getElementById('editServiceId').value = '';
+      document.getElementById('serviceTelegram').value = 'https://t.me/MOEMOE34569';
+      document.getElementById('serviceViber').value = '09670145127';
+      document.getElementById('serviceFormHeading').textContent = 'Remote Service အသစ် ထည့်ရန်';
+      document.getElementById('saveServiceBtn').textContent = '+ Remote Service သိမ်းဆည်းမည်';
+      document.getElementById('cancelServiceEditBtn').classList.add('hidden');
+    }
+
+    async function deleteService(id) {
+      const s = services.find(x => x.id === id);
+      if (!s) return;
+      if (!confirm(`"${s.title}" ကို Remote Service စာရင်းမှ ဖျက်ရန် သေချာပါသလား?`)) return;
+      try {
+        if (window.fbDeleteService) await window.fbDeleteService(id);
+        showToast('Remote Service စာရင်းမှ ဖျက်ပြီးပါပြီ။');
+      } catch (err) {
+        showToast('ဖျက်မရပါ: ' + err.message, 'error');
+      }
+    }
+
+    // ---------- 14. SHARE & BACKUP ----------
     function shareItem(id) {
       const item = items.find(i => i.id === id);
       if (!item) return;
@@ -1065,7 +1485,7 @@
     }
 
     function exportJsonData() {
-      const blob = new Blob([JSON.stringify({ items, rentals }, null, 2)], { type: 'application/json' });
+      const blob = new Blob([JSON.stringify({ items, rentals, services }, null, 2)], { type: 'application/json' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a'); a.href = url; a.download = 'mmsh-backup.json'; a.click();
       URL.revokeObjectURL(url);
@@ -1082,21 +1502,23 @@
           else {
             if (Array.isArray(parsed.items)) items = parsed.items;
             if (Array.isArray(parsed.rentals)) rentals = parsed.rentals;
+            if (Array.isArray(parsed.services)) services = parsed.services;
           }
-          saveItems(); saveRentals(); renderAdminTable(); renderAdminRentalTable(); renderSoftwareHub(); renderRentals();
+          saveItems(); saveRentals(); saveServices();
+          renderAdminTable(); renderAdminRentalTable(); renderAdminServiceTable();
+          renderSoftwareHub(); renderRentals(); renderRemoteServices();
           showToast('JSON Data ထည့်သွင်းပြီးပါပြီ။');
         } catch (err) { showToast('JSON ဖိုင်ပုံစံ မမှန်ပါ။', 'error'); }
       };
       reader.readAsText(file); e.target.value = '';
     });
 
-    // ---------- INIT ----------
+    // ---------- 15. INIT ----------
     window.addEventListener('load', () => {
       loadLocalData();
+      setLanguage(currentLang);
       switchTab('home');
       switchAdminSub('software');
-      renderRentals();
-      renderSoftwareHub();
       checkSharedItem();
     });
 
@@ -1140,6 +1562,7 @@
     const db = getFirestore(app);
     const itemsCol = collection(db, "software_items");
     const rentalsCol = collection(db, "rental_tools");
+    const servicesCol = collection(db, "remote_services");
     const auth = getAuth(app);
     const provider = new GoogleAuthProvider();
     const ADMIN_EMAIL = "moezawh369@gmail.com";
@@ -1160,7 +1583,15 @@
       renderAdminRentalTable();
     }, (err) => console.error("Firestore rentals sync error:", err));
 
-    // 3. Software & Hardware Firestore CRUD
+    // 3. Live Sync: Remote Services (id always uses Firestore doc ID)
+    onSnapshot(servicesCol, (snapshot) => {
+      services = snapshot.docs.map((d) => ({ ...d.data(), id: d.id }));
+      saveServices();
+      renderRemoteServices();
+      renderAdminServiceTable();
+    }, (err) => console.error("Firestore services sync error:", err));
+
+    // 4. Software & Hardware Firestore CRUD
     window.fbAddItem = async (itemData) => {
       await addDoc(itemsCol, { ...itemData, createdAt: serverTimestamp() });
     };
@@ -1180,7 +1611,7 @@
       }
     };
 
-    // 4. Tool Rentals Firestore CRUD
+    // 5. Tool Rentals Firestore CRUD
     window.fbAddRental = async (data) => {
       await addDoc(rentalsCol, { ...data, createdAt: serverTimestamp() });
     };
@@ -1200,7 +1631,18 @@
       }
     };
 
-    // 5. Normal User Gmail Login / Logout
+    // 6. Remote Services Firestore CRUD
+    window.fbAddService = async (data) => {
+      await addDoc(servicesCol, { ...data, createdAt: serverTimestamp() });
+    };
+    window.fbUpdateService = async (id, data) => {
+      await updateDoc(doc(db, "remote_services", String(id)), data);
+    };
+    window.fbDeleteService = async (id) => {
+      await deleteDoc(doc(db, "remote_services", String(id)));
+    };
+
+    // 7. Normal User Gmail Login / Logout
     window.userGoogleSignIn = async () => {
       try {
         const result = await signInWithPopup(auth, provider);
@@ -1218,7 +1660,7 @@
       showToast("Gmail အကောင့်မှ ထွက်လိုက်ပါပြီ။");
     };
 
-    // 6. Hidden Admin Login (Footer 6-tap)
+    // 8. Hidden Admin Login (Footer 6-tap)
     let adminTapCount = 0;
     let adminTapTimer = null;
     window.adminGoogleLogin = async () => {
@@ -1242,20 +1684,23 @@
       }
     };
 
-    // 7. Auth State Listener
+    // 9. Auth State Listener
     onAuthStateChanged(auth, (user) => {
       window.currentUser = user;
       const adminBtn = document.getElementById("headerAdminBtn");
       const userBadge = document.getElementById("userStatusBadge");
       const userEmailShort = document.getElementById("userEmailShort");
+      const mobileUserStatus = document.getElementById("mobileUserStatus");
+      const mobileUserEmail = document.getElementById("mobileUserEmail");
 
       if (user) {
         userEmailShort.textContent = user.email;
-        userBadge?.classList.remove("hidden");
-        userBadge?.classList.add("flex");
+        userBadge.style.display = '';
+        mobileUserEmail.textContent = user.email;
+        mobileUserStatus?.classList.remove("hidden");
       } else {
-        userBadge?.classList.add("hidden");
-        userBadge?.classList.remove("flex");
+        userBadge.style.display = 'none';
+        mobileUserStatus?.classList.add("hidden");
       }
 
       if (user && user.email === ADMIN_EMAIL) {
