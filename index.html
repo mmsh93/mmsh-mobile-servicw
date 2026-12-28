@@ -84,6 +84,7 @@
     /* Frosted glass tint so Cosmic Vivid peeks through cards cleanly */
     #tab-home .bg-slate-900\/90,
     #rentalGrid article,
+    #firmwareGrid article,
     #softwareGrid article,
     #remoteServiceGrid article {
       background-color: rgba(10, 18, 42, 0.72);
@@ -95,6 +96,8 @@
       from { opacity: 0; transform: translateY(6px); }
       to { opacity: 1; transform: translateY(0); }
     }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
   </style>
 </head>
 <body class="min-h-screen flex flex-col selection:bg-cyan-500/30 selection:text-cyan-200 relative">
@@ -169,16 +172,17 @@
           </div>
           <div class="min-w-0">
             <div class="font-bold text-xs sm:text-base text-slate-100 leading-tight tracking-tight whitespace-nowrap">MMSH Mobile Service</div>
-            <div class="hidden sm:block text-[10px] sm:text-[11px] text-cyan-400 font-medium whitespace-nowrap">Tool Rental • Software &amp; Hardware • Remote</div>
+            <div class="hidden sm:block text-[10px] sm:text-[11px] text-cyan-400 font-medium whitespace-nowrap">Tool Rental • Firmware • Software &amp; Hardware • Remote</div>
           </div>
         </button>
 
         <!-- Desktop Navigation Tabs (FRP Bypass is mobile-only) -->
         <nav class="hidden lg:flex items-center gap-1 bg-slate-900/90 border border-slate-800 p-1 rounded-xl">
-          <button data-tab="home" data-i18n="navHome" class="nav-tab px-3.5 py-2 rounded-lg text-xs font-semibold transition cursor-pointer whitespace-nowrap">Home</button>
-          <button data-tab="rentals" data-i18n="navRentals" class="nav-tab px-3.5 py-2 rounded-lg text-xs font-semibold transition cursor-pointer whitespace-nowrap">Tool ငှားရန်</button>
-          <button data-tab="software" class="nav-tab px-3.5 py-2 rounded-lg text-xs font-semibold transition cursor-pointer whitespace-nowrap">Software &amp; Hardware</button>
-          <button data-tab="services" class="nav-tab px-3.5 py-2 rounded-lg text-xs font-semibold transition cursor-pointer whitespace-nowrap">Remote Service</button>
+          <button data-tab="home" data-i18n="navHome" class="nav-tab px-3 py-2 rounded-lg text-xs font-semibold transition cursor-pointer whitespace-nowrap">Home</button>
+          <button data-tab="rentals" data-i18n="navRentals" class="nav-tab px-3 py-2 rounded-lg text-xs font-semibold transition cursor-pointer whitespace-nowrap">Tool ငှားရန်</button>
+          <button data-tab="firmware" data-i18n="navFirmware" class="nav-tab px-3 py-2 rounded-lg text-xs font-semibold transition cursor-pointer whitespace-nowrap">Firmware</button>
+          <button data-tab="software" class="nav-tab px-3 py-2 rounded-lg text-xs font-semibold transition cursor-pointer whitespace-nowrap">Software &amp; Hardware</button>
+          <button data-tab="services" class="nav-tab px-3 py-2 rounded-lg text-xs font-semibold transition cursor-pointer whitespace-nowrap">Remote Service</button>
         </nav>
 
         <!-- Right: Language Toggle, User Status, Admin Button & Mobile Menu Toggle -->
@@ -209,6 +213,7 @@
       <div id="mobileMenu" class="hidden lg:hidden pb-3 pt-1 border-t border-slate-800/80 space-y-1">
         <button data-tab="home" data-i18n="navHomeMob" class="nav-tab-mobile w-full text-left px-3 py-2.5 rounded-xl text-sm font-semibold transition cursor-pointer">ပင်မ (Home)</button>
         <button data-tab="rentals" data-i18n="navRentals" class="nav-tab-mobile w-full text-left px-3 py-2.5 rounded-xl text-sm font-semibold transition cursor-pointer">Tool ငှားရန်</button>
+        <button data-tab="firmware" data-i18n="navFirmware" class="nav-tab-mobile w-full text-left px-3 py-2.5 rounded-xl text-sm font-semibold transition cursor-pointer">Firmware</button>
         <!-- FRP Bypass: Mobile Only (< 768px) -->
         <a href="frp.html" class="block md:hidden px-3 py-2.5 rounded-xl text-sm font-semibold text-cyan-300 hover:text-white hover:bg-slate-800">FRP Bypass</a>
         <button data-tab="software" class="nav-tab-mobile w-full text-left px-3 py-2.5 rounded-xl text-sm font-semibold transition cursor-pointer">Software &amp; Hardware</button>
@@ -262,11 +267,16 @@
       </div>
 
       <!-- Quick Stats Cards -->
-      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+      <div class="grid grid-cols-2 lg:grid-cols-5 gap-3 sm:gap-4">
         <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-4 sm:p-5">
           <div data-i18n="statRentalsTitle" class="text-xs text-slate-400 font-medium">Tool ငှားရန် (Rentals)</div>
           <div id="homeTotalRentalsStat" class="text-2xl sm:text-3xl font-bold text-cyan-400 font-mono mt-1">0</div>
           <div data-i18n="statRentalsSub" class="text-[11px] text-emerald-400 mt-1">နာရီပိုင်း / ရက်ပိုင်း အငှား</div>
+        </div>
+        <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-4 sm:p-5">
+          <div data-i18n="statFwTitle" class="text-xs text-slate-400 font-medium">Firmware ဖိုင်များ</div>
+          <div id="homeTotalFirmwaresStat" class="text-2xl sm:text-3xl font-bold text-sky-400 font-mono mt-1">0</div>
+          <div data-i18n="statFwSub" class="text-[11px] text-slate-400 mt-1">Brand အလိုက် စုစည်းထား</div>
         </div>
         <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-4 sm:p-5">
           <div class="text-xs text-slate-400 font-medium">Software &amp; Hardware</div>
@@ -278,7 +288,7 @@
           <div id="homeTotalServicesStat" class="text-2xl sm:text-3xl font-bold text-amber-400 font-mono mt-1">0</div>
           <div class="text-[11px] text-slate-400 mt-1">FRP / Mi Account / Unlock</div>
         </div>
-        <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-4 sm:p-5">
+        <div class="col-span-2 lg:col-span-1 bg-slate-900/90 border border-slate-800 rounded-2xl p-4 sm:p-5">
           <div data-i18n="stat4Title" class="text-xs text-slate-400 font-medium">ဆက်သွယ်မှု (Support)</div>
           <div data-i18n="stat4Val" class="text-2xl sm:text-3xl font-bold text-purple-400 font-mono mt-1">ONLINE</div>
           <div data-i18n="stat4Sub" class="text-[11px] text-purple-300 mt-1">Telegram • Viber</div>
@@ -286,13 +296,21 @@
       </div>
 
       <!-- Quick Jump Cards -->
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
         <button onclick="switchTab('rentals')" class="text-left group bg-slate-900/90 hover:bg-slate-900 border border-slate-800 hover:border-cyan-500/60 rounded-2xl p-5 transition cursor-pointer shadow-lg">
           <div class="w-11 h-11 rounded-xl bg-cyan-500/15 text-cyan-400 flex items-center justify-center mb-3 group-hover:scale-105 transition">
             <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 5.25a3 3 0 013 3m3 0a6 6 0 01-7.029 5.912c-.563-.097-1.159.026-1.563.43L10.5 17.25H8.25v2.25H6v2.25H2.25v-2.818c0-.597.237-1.17.659-1.591l6.499-6.499c.404-.404.527-1 .43-1.563A6 6 0 1121.75 8.25z"/></svg>
           </div>
           <h3 data-i18n="cardRentTitle" class="font-bold text-slate-100 text-base">Tool ငှားရန် (Tool Rental)</h3>
           <p data-i18n="cardRentDesc" class="text-xs text-slate-400 mt-1.5 leading-relaxed">UnlockTool, DFT Pro, Chimera, AMT, Borneo စတဲ့ Software Tool တွေကို ဈေးနှုန်းသက်သာစွာ ငှားရမ်းအသုံးပြုပါ။</p>
+        </button>
+
+        <button onclick="switchTab('firmware')" class="text-left group bg-slate-900/90 hover:bg-slate-900 border border-slate-800 hover:border-sky-500/60 rounded-2xl p-5 transition cursor-pointer shadow-lg">
+          <div class="w-11 h-11 rounded-xl bg-sky-500/15 text-sky-400 flex items-center justify-center mb-3 group-hover:scale-105 transition">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8.25 3v1.5M4.5 8.25H3m18 0h-1.5M4.5 12H3m18 0h-1.5m-15 3.75H3m18 0h-1.5M8.25 19.5V21M12 3v1.5m0 15V21m3.75-18v1.5m0 15V21m-9-1.5h10.5a2.25 2.25 0 002.25-2.25V6.75a2.25 2.25 0 00-2.25-2.25H6.75A2.25 2.25 0 004.5 6.75v10.5a2.25 2.25 0 002.25 2.25zm.75-12h9v9h-9v-9z"/></svg>
+          </div>
+          <h3 data-i18n="cardFwTitle" class="font-bold text-slate-100 text-base">Firmware</h3>
+          <p data-i18n="cardFwDesc" class="text-xs text-slate-400 mt-1.5 leading-relaxed">Brand အလိုက် စုစည်းထားသော Stock ROM, Fastboot, EDL နှင့် Fix Firmware ဖိုင်များကို အမြန်ရှာဖွေရယူပါ။</p>
         </button>
 
         <button onclick="switchTab('software')" class="text-left group bg-slate-900/90 hover:bg-slate-900 border border-slate-800 hover:border-emerald-500/60 rounded-2xl p-5 transition cursor-pointer shadow-lg">
@@ -336,6 +354,45 @@
       </div>
 
       <div id="rentalGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+    </section>
+
+    <!-- ==================== TAB: FIRMWARE ==================== -->
+    <section id="tab-firmware" class="tab-panel hidden space-y-4">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div>
+          <h2 data-i18n-html="fwHeadingHtml" class="text-xl sm:text-2xl font-bold text-white">Firmware <span class="text-sky-400 text-base font-mono">(ROM / Fix Files)</span></h2>
+          <p data-i18n="fwSub" class="text-xs sm:text-sm text-slate-400">Brand အလိုက် Firmware ဖိုင်များ — Model နာမည်ဖြင့် ရှာဖွေပြီး Download သို့မဟုတ် Telegram / Viber မှ ဆက်သွယ်ရယူနိုင်ပါသည်</p>
+        </div>
+        <div class="relative w-full md:w-80">
+          <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z"/></svg>
+          <input id="fwSearchInput" data-i18n-ph="fwSearchPh" type="text" placeholder="Model သို့မဟုတ် Firmware နာမည် ရှာရန်..." class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-slate-900/90 border border-slate-700 focus:border-sky-500 text-xs sm:text-sm text-slate-100 outline-none transition"/>
+        </div>
+      </div>
+
+      <!-- Brand / Category Filter Pills (horizontal scroll on mobile, wrap on desktop) -->
+      <div class="flex flex-nowrap overflow-x-auto no-scrollbar pb-1 sm:pb-0 sm:flex-wrap sm:overflow-visible gap-2">
+        <button class="fw-cat-pill shrink-0 whitespace-nowrap px-3.5 py-1.5 rounded-full text-xs font-bold border transition cursor-pointer" data-cat="All">All</button>
+        <button class="fw-cat-pill shrink-0 whitespace-nowrap px-3.5 py-1.5 rounded-full text-xs font-semibold border transition cursor-pointer" data-cat="Xiaomi">Xiaomi</button>
+        <button class="fw-cat-pill shrink-0 whitespace-nowrap px-3.5 py-1.5 rounded-full text-xs font-semibold border transition cursor-pointer" data-cat="Samsung">Samsung</button>
+        <button class="fw-cat-pill shrink-0 whitespace-nowrap px-3.5 py-1.5 rounded-full text-xs font-semibold border transition cursor-pointer" data-cat="OPPO">OPPO</button>
+        <button class="fw-cat-pill shrink-0 whitespace-nowrap px-3.5 py-1.5 rounded-full text-xs font-semibold border transition cursor-pointer" data-cat="Vivo">Vivo</button>
+        <button class="fw-cat-pill shrink-0 whitespace-nowrap px-3.5 py-1.5 rounded-full text-xs font-semibold border transition cursor-pointer" data-cat="Realme">Realme</button>
+        <button class="fw-cat-pill shrink-0 whitespace-nowrap px-3.5 py-1.5 rounded-full text-xs font-semibold border transition cursor-pointer" data-cat="Tecno">Tecno</button>
+        <button class="fw-cat-pill shrink-0 whitespace-nowrap px-3.5 py-1.5 rounded-full text-xs font-semibold border transition cursor-pointer" data-cat="Infinix">Infinix</button>
+        <button class="fw-cat-pill shrink-0 whitespace-nowrap px-3.5 py-1.5 rounded-full text-xs font-semibold border transition cursor-pointer" data-cat="Itel">Itel</button>
+        <button class="fw-cat-pill shrink-0 whitespace-nowrap px-3.5 py-1.5 rounded-full text-xs font-semibold border transition cursor-pointer" data-cat="Honor">Honor</button>
+        <button class="fw-cat-pill shrink-0 whitespace-nowrap px-3.5 py-1.5 rounded-full text-xs font-semibold border transition cursor-pointer" data-cat="Huawei">Huawei</button>
+        <button class="fw-cat-pill shrink-0 whitespace-nowrap px-3.5 py-1.5 rounded-full text-xs font-semibold border transition cursor-pointer" data-cat="iPhone">iPhone</button>
+        <button class="fw-cat-pill shrink-0 whitespace-nowrap px-3.5 py-1.5 rounded-full text-xs font-semibold border transition cursor-pointer" data-cat="OnePlus">OnePlus</button>
+        <button class="fw-cat-pill shrink-0 whitespace-nowrap px-3.5 py-1.5 rounded-full text-xs font-semibold border transition cursor-pointer" data-cat="Meizu">Meizu</button>
+        <button class="fw-cat-pill shrink-0 whitespace-nowrap px-3.5 py-1.5 rounded-full text-xs font-semibold border transition cursor-pointer" data-cat="Motorola">Motorola</button>
+        <button class="fw-cat-pill shrink-0 whitespace-nowrap px-3.5 py-1.5 rounded-full text-xs font-semibold border transition cursor-pointer" data-cat="Nokia">Nokia</button>
+        <button class="fw-cat-pill shrink-0 whitespace-nowrap px-3.5 py-1.5 rounded-full text-xs font-semibold border transition cursor-pointer" data-cat="Lenovo">Lenovo</button>
+        <button class="fw-cat-pill shrink-0 whitespace-nowrap px-3.5 py-1.5 rounded-full text-xs font-semibold border transition cursor-pointer" data-cat="FRP / Unlock">FRP / Unlock</button>
+        <button class="fw-cat-pill shrink-0 whitespace-nowrap px-3.5 py-1.5 rounded-full text-xs font-semibold border transition cursor-pointer" data-cat="Other">Other</button>
+      </div>
+
+      <div id="firmwareGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
     </section>
 
     <!-- ==================== TAB 3: SOFTWARE & HARDWARE HUB ==================== -->
@@ -451,6 +508,7 @@
         <div class="flex flex-wrap gap-2">
           <button onclick="switchAdminSub('software')" data-adminsub="software" class="admin-sub-btn px-4 py-2.5 rounded-xl text-xs font-bold border transition cursor-pointer">Software &amp; Hardware စီမံရန်</button>
           <button onclick="switchAdminSub('rentals')" data-adminsub="rentals" class="admin-sub-btn px-4 py-2.5 rounded-xl text-xs font-bold border transition cursor-pointer">Tool ငှားရန် စီမံရန်</button>
+          <button onclick="switchAdminSub('firmware')" data-adminsub="firmware" class="admin-sub-btn px-4 py-2.5 rounded-xl text-xs font-bold border transition cursor-pointer">Firmware စီမံရန်</button>
           <button onclick="switchAdminSub('services')" data-adminsub="services" class="admin-sub-btn px-4 py-2.5 rounded-xl text-xs font-bold border transition cursor-pointer">Remote Service စီမံရန်</button>
         </div>
 
@@ -603,6 +661,92 @@
           </div>
         </div>
 
+        <!-- ===== ADMIN SUB: FIRMWARE ===== -->
+        <div id="admin-sub-firmware" class="hidden space-y-6">
+          <div class="grid grid-cols-3 gap-3">
+            <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4"><div class="text-xs text-slate-400">စုစုပေါင်း (Total)</div><div id="adminFwStatTotal" class="text-2xl font-bold text-white font-mono mt-1">0</div></div>
+            <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4"><div class="text-xs text-slate-400">Link ပါရှိ (Direct)</div><div id="adminFwStatLink" class="text-2xl font-bold text-emerald-400 font-mono mt-1">0</div></div>
+            <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4"><div class="text-xs text-slate-400">ဆက်သွယ်မေးရန် (Ask/Paid)</div><div id="adminFwStatContact" class="text-2xl font-bold text-sky-400 font-mono mt-1">0</div></div>
+          </div>
+
+          <div class="bg-slate-900 border border-slate-800 rounded-2xl p-5 space-y-4">
+            <div class="flex items-center justify-between">
+              <h3 id="fwFormHeading" class="font-bold text-slate-100 text-sm sm:text-base">Firmware အသစ် ထည့်ရန်</h3>
+              <button id="cancelFwEditBtn" onclick="resetFwForm()" class="hidden text-xs text-rose-400 hover:underline cursor-pointer">Edit ပယ်ဖျက်မည်</button>
+            </div>
+            <form id="fwForm" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3.5">
+              <input type="hidden" id="editFwId" value=""/>
+              <div class="lg:col-span-2">
+                <label class="block text-[11px] font-semibold text-slate-400 mb-1">Firmware နာမည် (Title) *</label>
+                <input id="fwTitle" required type="text" placeholder="ဥပမာ- Redmi Note 12 (tapas) Global Fastboot ROM" class="w-full px-3.5 py-2 rounded-xl bg-slate-950 border border-slate-700 focus:border-sky-500 text-xs sm:text-sm text-white outline-none"/>
+              </div>
+              <div>
+                <label class="block text-[11px] font-semibold text-slate-400 mb-1">Brand / အမျိုးအစား *</label>
+                <select id="fwCategory" class="w-full px-3.5 py-2 rounded-xl bg-slate-950 border border-slate-700 focus:border-sky-500 text-xs sm:text-sm text-white outline-none">
+                  <option value="Xiaomi">Xiaomi (Redmi / POCO)</option>
+                  <option value="Samsung">Samsung</option>
+                  <option value="OPPO">OPPO</option>
+                  <option value="Vivo">Vivo</option>
+                  <option value="Realme">Realme</option>
+                  <option value="Tecno">Tecno</option>
+                  <option value="Infinix">Infinix</option>
+                  <option value="Itel">Itel</option>
+                  <option value="Honor">Honor</option>
+                  <option value="Huawei">Huawei</option>
+                  <option value="iPhone">iPhone (Apple)</option>
+                  <option value="OnePlus">OnePlus</option>
+                  <option value="Meizu">Meizu</option>
+                  <option value="Motorola">Motorola</option>
+                  <option value="Nokia">Nokia</option>
+                  <option value="Lenovo">Lenovo</option>
+                  <option value="FRP / Unlock">FRP / Unlock</option>
+                  <option value="Other">Other</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-[11px] font-semibold text-slate-400 mb-1">ဈေးနှုန်း (Price - Optional)</label>
+                <input id="fwPrice" type="text" placeholder="Free ဆိုအလွတ်ထားပါ / 5,000 MMK" class="w-full px-3.5 py-2 rounded-xl bg-slate-950 border border-slate-700 focus:border-sky-500 text-xs sm:text-sm text-white outline-none"/>
+              </div>
+              <div class="lg:col-span-2">
+                <label class="block text-[11px] font-semibold text-slate-400 mb-1">Download Link (Optional)</label>
+                <input id="fwUrl" type="url" placeholder="https://... (Paid ဖိုင်ဖြစ်ရင် အလွတ်ထားပါ)" class="w-full px-3.5 py-2 rounded-xl bg-slate-950 border border-slate-700 focus:border-sky-500 text-xs sm:text-sm text-white outline-none"/>
+                <p id="fwUrlHint" class="text-[11px] text-slate-400 mt-1 leading-relaxed">Paid ဖိုင်ဖြစ်ရင် တကယ့် Google Drive / Download Link ကို မထည့်ဘဲ အလွတ်ထားပြီး Telegram / Viber မှသာ ပို့ပါ။</p>
+              </div>
+              <div class="lg:col-span-2">
+                <label class="block text-[11px] font-semibold text-slate-400 mb-1">မှတ်ချက် / Size / Password (Optional)</label>
+                <input id="fwNote" type="text" placeholder="ဥပမာ- Fastboot • 4.2GB • Tested • Pass: mmsh" class="w-full px-3.5 py-2 rounded-xl bg-slate-950 border border-slate-700 focus:border-sky-500 text-xs sm:text-sm text-white outline-none"/>
+              </div>
+              <div class="lg:col-span-4 flex justify-end">
+                <button type="submit" id="saveFwBtn" class="px-6 py-2.5 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold text-xs sm:text-sm transition cursor-pointer">+ Firmware သိမ်းဆည်းမည်</button>
+              </div>
+            </form>
+          </div>
+
+          <div class="bg-slate-900 border border-slate-800 rounded-2xl overflow-hidden">
+            <div class="p-4 border-b border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <div class="flex items-center gap-2.5">
+                <h3 class="font-bold text-slate-100 text-sm">ရှိပြီးသား Firmware စာရင်း</h3>
+                <span id="adminFwCount" class="text-xs font-mono text-sky-400">0 Files</span>
+              </div>
+              <input id="adminFwSearchInput" type="text" placeholder="Firmware ဇယားထဲတွင် ရှာရန်..." class="px-3 py-1.5 rounded-lg bg-slate-950 border border-slate-700 text-xs text-white outline-none w-full sm:w-56"/>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left text-xs">
+                <thead class="bg-slate-950/70 text-slate-400 border-b border-slate-800">
+                  <tr>
+                    <th class="px-4 py-3 font-semibold">Firmware Name</th>
+                    <th class="px-4 py-3 font-semibold">Category</th>
+                    <th class="px-4 py-3 font-semibold">Price / Status</th>
+                    <th class="px-4 py-3 font-semibold">Link</th>
+                    <th class="px-4 py-3 font-semibold text-right">Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="adminFwTableBody" class="divide-y divide-slate-800/80"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
         <!-- ===== ADMIN SUB 3: REMOTE SERVICE ===== -->
         <div id="admin-sub-services" class="hidden space-y-6">
           <div class="bg-slate-900 border border-slate-800 rounded-2xl p-5 space-y-4">
@@ -688,7 +832,7 @@
   <footer class="relative z-10 border-t border-slate-800/80 bg-slate-950/75 backdrop-blur-sm py-5 mt-8">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-400">
       <div onclick="adminGoogleLogin()" class="cursor-pointer select-none text-center sm:text-left">
-        © 2026 <span class="text-slate-300 font-semibold">MMSH Mobile Service</span> — Tool Rental • Software &amp; Hardware • Remote Service
+        © 2026 <span class="text-slate-300 font-semibold">MMSH Mobile Service</span> — Tool Rental • Firmware • Software &amp; Hardware • Remote Service
       </div>
       <div class="flex flex-wrap items-center justify-center gap-4">
         <a href="https://t.me/MOEMOE34569" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 text-sky-400 hover:underline font-medium">
@@ -718,6 +862,7 @@
         navHome: 'Home',
         navHomeMob: 'ပင်မ (Home)',
         navRentals: 'Tool ငှားရန်',
+        navFirmware: 'Firmware',
         signOut: 'ထွက်ရန်',
         loginTitle: 'Gmail ဖြင့် ဝင်ရောက်ပါ',
         loginDesc: 'လင့်ခ်များ ရယူရန်နှင့် ဆက်သွယ်ရန် သင့် Gmail အကောင့်ဖြင့် တစ်ကြိမ်သာ ဝင်ရောက်ပေးရန် လိုအပ်ပါသည်။',
@@ -727,12 +872,16 @@
         heroDesc: 'Unlock Tool / DFT Pro စသည့် Tool အငှားဝန်ဆောင်မှုများ၊ စိတ်ချရသော Free & Paid Software/Hardware ဖိုင်များနှင့် Remote Unlock ဝန်ဆောင်မှုများကို တစ်နေရာတည်းမှာ လွယ်ကူစွာ အသုံးပြုနိုင်ပါပြီ။',
         statRentalsTitle: 'Tool ငှားရန် (Rentals)',
         statRentalsSub: 'နာရီပိုင်း / ရက်ပိုင်း အငှား',
+        statFwTitle: 'Firmware ဖိုင်များ',
+        statFwSub: 'Brand အလိုက် စုစည်းထား',
         statItemsSub: 'Free & Paid ဖိုင်များ',
         stat4Title: 'ဆက်သွယ်မှု (Support)',
         stat4Val: 'ONLINE',
         stat4Sub: 'Telegram • Viber',
         cardRentTitle: 'Tool ငှားရန် (Tool Rental)',
         cardRentDesc: 'UnlockTool, DFT Pro, Chimera, AMT, Borneo စတဲ့ Software Tool တွေကို ဈေးနှုန်းသက်သာစွာ ငှားရမ်းအသုံးပြုပါ။',
+        cardFwTitle: 'Firmware',
+        cardFwDesc: 'Brand အလိုက် စုစည်းထားသော Stock ROM, Fastboot, EDL နှင့် Fix Firmware ဖိုင်များကို အမြန်ရှာဖွေရယူပါ။',
         cardSwDesc: 'Free Tools, Drivers, Firmware ဖိုင်များနှင့် Hardware Solution များကို ရှာဖွေဒေါင်းလုဒ် ရယူနိုင်ပါသည်။',
         cardRsDesc: 'Remote Unlock, FRP, Mi Account နှင့် အခြားဝန်ဆောင်မှုများကို Telegram / Viber မှတစ်ဆင့် တိုက်ရိုက်ဆက်သွယ်နိုင်ပါသည်။',
         cardFrpDesc: 'ဖုန်းအတွင်းမှ တိုက်ရိုက်အသုံးပြုနိုင်သော FRP Bypass shortcuts များ။',
@@ -740,6 +889,13 @@
         rentalsSub: 'လိုအပ်သော Tool များကို ဈေးနှုန်းသက်သာစွာဖြင့် အမြန်ငှားရမ်းနိုင်ပါသည်',
         rentalSearchPh: 'Tool နာမည် ရှာရန်...',
         rentalEmpty: 'ငှားရမ်းနိုင်သော Tool စာရင်း မရှိသေးပါ။',
+        fwHeadingHtml: 'Firmware <span class="text-sky-400 text-base font-mono">(ROM / Fix Files)</span>',
+        fwSub: 'Brand အလိုက် Firmware ဖိုင်များ — Model နာမည်ဖြင့် ရှာဖွေပြီး Download သို့မဟုတ် Telegram / Viber မှ ဆက်သွယ်ရယူနိုင်ပါသည်',
+        fwSearchPh: 'Model သို့မဟုတ် Firmware နာမည် ရှာရန်...',
+        fwEmpty: 'ရှာဖွေမှုနှင့် ကိုက်ညီသော Firmware စာရင်း မရှိသေးပါ။',
+        fwDownload: 'Download',
+        fwFreeBadge: 'FREE',
+        fwAskBadge: 'မေးမြန်းရန်',
         swSub: 'Free Tools, Drivers, Firmware ဖိုင်များနှင့် Hardware Solution များ',
         swSearchPh: 'Tool / Firmware / Hardware ရှာရန်...',
         swEmpty: 'ရှာဖွေမှုနှင့် ကိုက်ညီသော Software / Hardware မရှိသေးပါ။',
@@ -753,6 +909,7 @@
         navHome: 'Home',
         navHomeMob: 'Home',
         navRentals: 'Tool Rental',
+        navFirmware: 'Firmware',
         signOut: 'Sign Out',
         loginTitle: 'Sign in with Gmail',
         loginDesc: 'Please sign in once with your Google account to access links and services.',
@@ -762,12 +919,16 @@
         heroDesc: 'One-stop hub for UnlockTool & DFT Pro rentals, tested Free & Paid firmware/hardware files, and reliable remote unlock services.',
         statRentalsTitle: 'Tool Rentals',
         statRentalsSub: 'Hourly / Daily Rental',
+        statFwTitle: 'Firmware Files',
+        statFwSub: 'Sorted by brand',
         statItemsSub: 'Free & Paid Files',
         stat4Title: 'Global Payment',
         stat4Val: 'USDT',
         stat4Sub: 'Binance • TRC20 • BEP20',
         cardRentTitle: 'Tool Rental',
         cardRentDesc: 'Rent UnlockTool, DFT Pro, Chimera, AMT, Borneo and more at affordable hourly and daily rates.',
+        cardFwTitle: 'Firmware',
+        cardFwDesc: 'Search Stock ROM, Fastboot, EDL and Fix firmware files sorted by brand with direct contact options.',
         cardSwDesc: 'Browse and download Free Tools, Drivers, Firmware files, and Hardware Solutions.',
         cardRsDesc: 'Order Remote Unlock, FRP, Mi Account and digital services directly via Telegram or Viber.',
         cardFrpDesc: 'Quick FRP Bypass shortcuts optimized for mobile devices.',
@@ -775,6 +936,13 @@
         rentalsSub: 'Fast and affordable software tool rentals for mobile technicians',
         rentalSearchPh: 'Search tool name...',
         rentalEmpty: 'No rental tools available yet.',
+        fwHeadingHtml: 'Firmware <span class="text-sky-400 text-base font-mono">(ROM / Fix Files)</span>',
+        fwSub: 'Browse firmware files by brand — search by model name and download or request via Telegram / Viber',
+        fwSearchPh: 'Search model or firmware name...',
+        fwEmpty: 'No matching firmware files found.',
+        fwDownload: 'Download',
+        fwFreeBadge: 'FREE',
+        fwAskBadge: 'Ask',
         swSub: 'Free Tools, Drivers, Firmware files & Hardware Solutions',
         swSearchPh: 'Search Tool / Firmware / Hardware...',
         swEmpty: 'No matching Software / Hardware items found.',
@@ -820,6 +988,7 @@
         : 'MMSH Mobile Service — Tool ငှားရန် • Software & Hardware Hub';
 
       renderRentals();
+      renderFirmwares();
       renderSoftwareHub();
       renderRemoteServices();
     }
@@ -1491,11 +1660,14 @@
     const STORAGE_KEY = 'mmsh_mobile_hub_items_v1';
     const RENTAL_STORAGE_KEY = 'mmsh_mobile_hub_rentals_v1';
     const SERVICE_STORAGE_KEY = 'mmsh_mobile_hub_services_v1';
+    const FIRMWARE_STORAGE_KEY = 'mmsh_mobile_hub_firmwares_v1';
 
     let items = [];
     let rentals = [];
     let services = [];
+    let firmwares = [];
     let activeCategory = 'All';
+    let activeFwCategory = 'All';
     let isAdminLoggedIn = false;
 
     function loadLocalData() {
@@ -1506,6 +1678,8 @@
         if (rawR) { const pR = JSON.parse(rawR); if (Array.isArray(pR)) rentals = pR; }
         const rawS = localStorage.getItem(SERVICE_STORAGE_KEY);
         if (rawS) { const pS = JSON.parse(rawS); if (Array.isArray(pS)) services = pS; }
+        const rawF = localStorage.getItem(FIRMWARE_STORAGE_KEY);
+        if (rawF) { const pF = JSON.parse(rawF); if (Array.isArray(pF)) firmwares = pF; }
         const savedLang = localStorage.getItem(LANG_KEY);
         if (savedLang === 'en' || savedLang === 'my') currentLang = savedLang;
       } catch (err) {}
@@ -1524,18 +1698,30 @@
       try { localStorage.setItem(SERVICE_STORAGE_KEY, JSON.stringify(services)); } catch (err) {}
       updateAllCounts();
     }
+    function saveFirmwares() {
+      try { localStorage.setItem(FIRMWARE_STORAGE_KEY, JSON.stringify(firmwares)); } catch (err) {}
+      updateAllCounts();
+    }
 
     function updateAllCounts() {
       const total = items.length;
       const freeCount = items.filter(i => i.type === 'Free').length;
       const paidCount = items.filter(i => i.type !== 'Free').length;
+      const fwTotal = firmwares.length;
+      const fwWithLink = firmwares.filter(f => Boolean(String(f.url || '').trim())).length;
+      const fwContact = fwTotal - fwWithLink;
       document.getElementById('homeTotalItemsStat').textContent = total;
       document.getElementById('homeTotalRentalsStat').textContent = rentals.length;
+      document.getElementById('homeTotalFirmwaresStat').textContent = fwTotal;
       document.getElementById('homeTotalServicesStat').textContent = services.length;
       document.getElementById('adminStatTotal').textContent = total;
       document.getElementById('adminStatFree').textContent = freeCount;
       document.getElementById('adminStatPaid').textContent = paidCount;
+      document.getElementById('adminFwStatTotal').textContent = fwTotal;
+      document.getElementById('adminFwStatLink').textContent = fwWithLink;
+      document.getElementById('adminFwStatContact').textContent = fwContact;
       document.getElementById('adminRentalCount').textContent = `${rentals.length} Tools`;
+      document.getElementById('adminFwCount').textContent = `${fwTotal} Files`;
       document.getElementById('adminServiceCount').textContent = `${services.length} Services`;
     }
 
@@ -1556,8 +1742,8 @@
       document.querySelectorAll('.nav-tab').forEach(btn => {
         const active = btn.dataset.tab === tabName;
         btn.className = active
-          ? 'nav-tab px-3.5 py-2 rounded-lg text-xs font-bold transition cursor-pointer whitespace-nowrap bg-cyan-500 text-slate-950 shadow'
-          : 'nav-tab px-3.5 py-2 rounded-lg text-xs font-semibold transition cursor-pointer whitespace-nowrap text-slate-300 hover:text-white hover:bg-slate-800';
+          ? 'nav-tab px-3 py-2 rounded-lg text-xs font-bold transition cursor-pointer whitespace-nowrap bg-cyan-500 text-slate-950 shadow'
+          : 'nav-tab px-3 py-2 rounded-lg text-xs font-semibold transition cursor-pointer whitespace-nowrap text-slate-300 hover:text-white hover:bg-slate-800';
       });
       document.querySelectorAll('.nav-tab-mobile').forEach(btn => {
         const active = btn.dataset.tab === tabName;
@@ -1567,6 +1753,7 @@
       });
       document.getElementById('mobileMenu').classList.add('hidden');
       if (tabName === 'rentals') renderRentals();
+      if (tabName === 'firmware') renderFirmwares();
       if (tabName === 'software') renderSoftwareHub();
       if (tabName === 'services') renderRemoteServices();
       if (tabName === 'admin') {
@@ -1575,6 +1762,7 @@
           document.getElementById('adminDashboardContent').classList.remove('hidden');
           renderAdminTable();
           renderAdminRentalTable();
+          renderAdminFirmwareTable();
           renderAdminServiceTable();
         } else {
           document.getElementById('adminDashboardContent').classList.add('hidden');
@@ -1588,6 +1776,7 @@
     function switchAdminSub(sub) {
       document.getElementById('admin-sub-software').classList.toggle('hidden', sub !== 'software');
       document.getElementById('admin-sub-rentals').classList.toggle('hidden', sub !== 'rentals');
+      document.getElementById('admin-sub-firmware').classList.toggle('hidden', sub !== 'firmware');
       document.getElementById('admin-sub-services').classList.toggle('hidden', sub !== 'services');
       document.querySelectorAll('.admin-sub-btn').forEach(b => {
         const active = b.dataset.adminsub === sub;
@@ -1647,6 +1836,94 @@
       }).join('');
     }
     document.getElementById('rentalSearchInput').addEventListener('input', renderRentals);
+
+    // ---------- 7B. FIRMWARE RENDER (COMPACT, NO IMAGE) ----------
+    function renderFirmwares() {
+      const query = document.getElementById('fwSearchInput').value.trim().toLowerCase();
+      const grid = document.getElementById('firmwareGrid');
+
+      document.querySelectorAll('.fw-cat-pill').forEach(p => {
+        const active = p.dataset.cat === activeFwCategory;
+        p.className = active
+          ? 'fw-cat-pill shrink-0 whitespace-nowrap px-3.5 py-1.5 rounded-full text-xs font-bold border transition cursor-pointer bg-sky-500 text-slate-950 border-sky-400'
+          : 'fw-cat-pill shrink-0 whitespace-nowrap px-3.5 py-1.5 rounded-full text-xs font-semibold border transition cursor-pointer bg-slate-900/85 text-slate-300 border-slate-700 hover:bg-slate-800';
+      });
+
+      const filtered = firmwares.filter(fw => {
+        const cat = String(fw.category || '').trim();
+        const titleStr = String(fw.title || '');
+        const matchCat = activeFwCategory === 'All' ||
+          cat === activeFwCategory ||
+          (activeFwCategory === 'Xiaomi' && (!cat || cat === 'Other') && /redmi|xiaomi|poco|\bmi\s/i.test(titleStr)) ||
+          (activeFwCategory === 'iPhone' && (!cat || cat === 'Other') && /iphone|ipad|apple|ios/i.test(titleStr));
+        const matchQuery = !query || [fw.title, fw.category, fw.note, fw.price]
+          .some(v => String(v || '').toLowerCase().includes(query));
+        return matchCat && matchQuery;
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div class="col-span-full text-center py-12 bg-slate-900/60 border border-dashed border-slate-700 rounded-2xl text-sm text-slate-400">${escapeHtml(t('fwEmpty'))}</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(fw => {
+        const rawUrl = String(fw.url || '').trim();
+        const safeDlUrl = /^https?:\/\//i.test(rawUrl) ? sanitizeUrl(rawUrl, '') : '';
+        const hasLink = Boolean(safeDlUrl);
+        const priceText = String(fw.price || '').trim();
+        const badge = priceText
+          ? `<span class="px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-300 border border-amber-500/40 text-[10px] font-bold whitespace-nowrap">${escapeHtml(priceText)}</span>`
+          : (hasLink
+              ? `<span class="px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/40 text-[10px] font-bold whitespace-nowrap">${escapeHtml(t('fwFreeBadge'))}</span>`
+              : `<span class="px-2 py-0.5 rounded-full bg-slate-800 text-slate-300 border border-slate-600 text-[10px] font-semibold whitespace-nowrap">${escapeHtml(t('fwAskBadge'))}</span>`);
+
+        const tgMsg = currentLang === 'en'
+          ? `Hello, I want to ask about Firmware: ${fw.title}`
+          : `မင်္ဂလာပါ၊ Firmware အကြောင်း မေးချင်လို့ပါ: ${fw.title}`;
+        const tgUrl = `https://t.me/MOEMOE34569?text=${encodeURIComponent(tgMsg)}`;
+        const viberRaw = '09670145127';
+        const viberHref = `viber://chat?number=${encodeURIComponent(normalizeViberPhone(viberRaw))}`;
+        const noteText = String(fw.note || '').trim();
+
+        const downloadBtn = hasLink
+          ? `<button data-url="${escapeHtml(safeDlUrl)}" onclick="handleProtectedAction(this.dataset.url)" class="w-full py-2 px-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs flex items-center justify-center gap-1.5 transition cursor-pointer">
+              <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3"/></svg>
+              <span>${escapeHtml(t('fwDownload'))}</span>
+            </button>`
+          : '';
+
+        return `
+          <article class="bg-slate-900/90 border border-slate-800 hover:border-sky-500/50 rounded-2xl p-3.5 sm:p-4 flex flex-col justify-between gap-3 transition shadow-lg">
+            <div class="space-y-2">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-[10px] font-semibold text-sky-400 bg-sky-500/10 border border-sky-500/30 px-2 py-0.5 rounded-full truncate">${escapeHtml(fw.category || 'Other')}</span>
+                ${badge}
+              </div>
+              <h3 class="font-bold text-slate-100 text-sm sm:text-[15px] leading-snug break-words">${escapeHtml(fw.title)}</h3>
+              ${noteText ? `<p class="text-[11px] text-slate-400 leading-relaxed whitespace-pre-line break-words">${escapeHtml(noteText)}</p>` : ''}
+            </div>
+            <div class="pt-2.5 border-t border-slate-800/80 space-y-1.5">
+              ${downloadBtn}
+              <div class="flex items-center gap-1.5">
+                <a href="${escapeHtml(tgUrl)}" target="_blank" rel="noopener" class="flex-1 py-2 px-2 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold text-[11px] flex items-center justify-center gap-1 transition">
+                  ${ICON_TELEGRAM}
+                  <span>Telegram</span>
+                </a>
+                <a href="${escapeHtml(viberHref)}" data-viber="${escapeHtml(viberRaw)}" onclick="copyViberToast(this.dataset.viber)" class="flex-1 py-2 px-2 rounded-xl bg-purple-600 hover:bg-purple-500 text-white font-bold text-[11px] flex items-center justify-center gap-1 transition">
+                  ${ICON_VIBER}
+                  <span>Viber</span>
+                </a>
+                <button data-id="${escapeHtml(fw.id)}" onclick="shareFirmware(this.dataset.id)" title="Share" class="px-2.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 text-[11px] font-semibold transition shrink-0 cursor-pointer">Share</button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+    document.getElementById('fwSearchInput').addEventListener('input', renderFirmwares);
+    document.querySelectorAll('.fw-cat-pill').forEach(p => {
+      p.addEventListener('click', () => { activeFwCategory = p.dataset.cat; renderFirmwares(); });
+    });
 
     // ---------- 8. SOFTWARE & HARDWARE HUB RENDER ----------
     function renderSoftwareHub() {
@@ -1802,6 +2079,7 @@
     function adminLogout() {
       resetItemForm();
       resetRentalForm();
+      resetFwForm();
       resetServiceForm();
       if (window.adminGoogleSignOut) {
         window.adminGoogleSignOut();
@@ -2049,6 +2327,138 @@
       }
     }
 
+
+    // ---------- 12B. ADMIN: FIRMWARE CRUD ----------
+    function syncFwFormUi() {
+      const priceEl = document.getElementById('fwPrice');
+      const urlEl = document.getElementById('fwUrl');
+      const hintEl = document.getElementById('fwUrlHint');
+      if (!priceEl || !urlEl || !hintEl) return;
+      const hasPrice = Boolean(priceEl.value.trim());
+      const currentUrl = urlEl.value.trim();
+      if (hasPrice && currentUrl && !/^https:\/\/t\.me\//i.test(currentUrl)) {
+        hintEl.className = 'text-[11px] text-amber-300 mt-1 leading-relaxed';
+        hintEl.textContent = 'သတိ: Paid Firmware ထဲက Download Link ကို လူတိုင်းကြည့်နိုင်လို့ အလွတ်ထားပြီး Telegram / Viber မှသာ ပို့သင့်ပါတယ်။';
+      } else {
+        hintEl.className = 'text-[11px] text-slate-400 mt-1 leading-relaxed';
+        hintEl.textContent = 'Paid ဖိုင်ဖြစ်ရင် တကယ့် Google Drive / Download Link ကို မထည့်ဘဲ အလွတ်ထားပြီး Telegram / Viber မှသာ ပို့ပါ။';
+      }
+    }
+    document.getElementById('fwPrice').addEventListener('input', syncFwFormUi);
+    document.getElementById('fwUrl').addEventListener('input', syncFwFormUi);
+
+    function renderAdminFirmwareTable() {
+      const q = document.getElementById('adminFwSearchInput').value.trim().toLowerCase();
+      const tbody = document.getElementById('adminFwTableBody');
+      const filtered = firmwares.filter(f => !q || [f.title, f.category, f.note, f.price].some(v => String(v || '').toLowerCase().includes(q)));
+      if (filtered.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="5" class="px-4 py-8 text-center text-slate-500">Firmware စာရင်းမရှိသေးပါ။</td></tr>`;
+        return;
+      }
+      tbody.innerHTML = filtered.map(f => {
+        const rawUrl = String(f.url || '').trim();
+        const safeOpenUrl = /^https?:\/\//i.test(rawUrl) ? sanitizeUrl(rawUrl, '') : '';
+        const statusHtml = f.price
+          ? `<span class="text-amber-400 font-bold">${escapeHtml(f.price)}</span>`
+          : (safeOpenUrl
+              ? `<span class="text-emerald-400 font-bold">Free</span>`
+              : `<span class="text-slate-400 font-semibold">Ask</span>`);
+        const linkCell = safeOpenUrl
+          ? `<a href="${escapeHtml(safeOpenUrl)}" target="_blank" rel="noopener" class="inline-flex items-center px-2 py-0.5 rounded-md bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border border-emerald-500/30 font-semibold">Open ↗</a>`
+          : `<span class="text-slate-500">-</span>`;
+        return `
+          <tr class="hover:bg-slate-800/40 transition">
+            <td class="px-4 py-3 font-semibold text-slate-100 max-w-xs break-words">
+              <div>${escapeHtml(f.title)}</div>
+              ${f.note ? `<div class="text-[10px] font-normal text-slate-400 mt-0.5 truncate">${escapeHtml(f.note)}</div>` : ''}
+            </td>
+            <td class="px-4 py-3 text-sky-300 whitespace-nowrap">${escapeHtml(f.category || 'Other')}</td>
+            <td class="px-4 py-3 whitespace-nowrap">${statusHtml}</td>
+            <td class="px-4 py-3 whitespace-nowrap">${linkCell}</td>
+            <td class="px-4 py-3 text-right space-x-1.5 whitespace-nowrap">
+              <button data-id="${escapeHtml(f.id)}" onclick="startEditFirmware(this.dataset.id)" class="px-2.5 py-1 rounded-lg bg-cyan-500/20 hover:bg-cyan-500/30 text-cyan-300 font-semibold cursor-pointer">Edit</button>
+              <button data-id="${escapeHtml(f.id)}" onclick="deleteFirmware(this.dataset.id)" class="px-2.5 py-1 rounded-lg bg-rose-500/20 hover:bg-rose-500/30 text-rose-300 font-semibold cursor-pointer">Delete</button>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+    document.getElementById('adminFwSearchInput').addEventListener('input', renderAdminFirmwareTable);
+
+    document.getElementById('fwForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (!isAdminLoggedIn) {
+        showToast('Admin Google အကောင့်ဖြင့် အရင်ဝင်ပါ။', 'error');
+        return;
+      }
+      const editId = document.getElementById('editFwId').value;
+      const fwUrl = document.getElementById('fwUrl').value.trim();
+      if (fwUrl && !/^https?:\/\//i.test(fwUrl)) {
+        showToast('Link ကို http:// သို့မဟုတ် https:// ဖြင့် စရေးပေးပါ။', 'error');
+        return;
+      }
+      const payload = {
+        title: document.getElementById('fwTitle').value.trim(),
+        category: document.getElementById('fwCategory').value,
+        price: document.getElementById('fwPrice').value.trim(),
+        url: fwUrl,
+        note: document.getElementById('fwNote').value.trim()
+      };
+      try {
+        if (editId) {
+          if (window.fbUpdateFirmware) await window.fbUpdateFirmware(editId, payload);
+          showToast('Firmware အချက်အလက်ကို ပြင်ဆင်ပြီးပါပြီ');
+        } else {
+          if (window.fbAddFirmware) await window.fbAddFirmware(payload);
+          showToast('Firmware အသစ် ထည့်သွင်းပြီးပါပြီ');
+        }
+        resetFwForm();
+      } catch (err) {
+        showToast('Firebase Error: ' + err.message, 'error');
+      }
+    });
+
+    function startEditFirmware(id) {
+      const f = firmwares.find(x => String(x.id) === String(id));
+      if (!f) return;
+      document.getElementById('editFwId').value = f.id;
+      document.getElementById('fwTitle').value = f.title || '';
+      document.getElementById('fwCategory').value = f.category || 'Xiaomi';
+      document.getElementById('fwPrice').value = f.price || '';
+      document.getElementById('fwUrl').value = f.url || '';
+      document.getElementById('fwNote').value = f.note || '';
+      syncFwFormUi();
+      document.getElementById('fwFormHeading').textContent = 'Firmware ပြင်ဆင်နေသည် (Editing)';
+      document.getElementById('saveFwBtn').textContent = '✓ ပြင်ဆင်ချက် သိမ်းမည်';
+      document.getElementById('cancelFwEditBtn').classList.remove('hidden');
+      document.getElementById('fwTitle').focus();
+    }
+
+    function resetFwForm() {
+      document.getElementById('fwForm').reset();
+      document.getElementById('editFwId').value = '';
+      syncFwFormUi();
+      document.getElementById('fwFormHeading').textContent = 'Firmware အသစ် ထည့်ရန်';
+      document.getElementById('saveFwBtn').textContent = '+ Firmware သိမ်းဆည်းမည်';
+      document.getElementById('cancelFwEditBtn').classList.add('hidden');
+    }
+
+    async function deleteFirmware(id) {
+      if (!isAdminLoggedIn) {
+        showToast('Admin Google အကောင့်ဖြင့် အရင်ဝင်ပါ။', 'error');
+        return;
+      }
+      const f = firmwares.find(x => String(x.id) === String(id));
+      if (!f) return;
+      if (!confirm(`"${f.title}" ကို Firmware စာရင်းမှ ဖျက်ရန် သေချာပါသလား?`)) return;
+      try {
+        if (window.fbDeleteFirmware) await window.fbDeleteFirmware(id);
+        showToast('Firmware စာရင်းမှ ဖျက်ပြီးပါပြီ။');
+      } catch (err) {
+        showToast('ဖျက်မရပါ: ' + err.message, 'error');
+      }
+    }
+
     // ---------- 13. ADMIN: REMOTE SERVICES CRUD ----------
     function renderAdminServiceTable() {
       const tbody = document.getElementById('adminServiceTableBody');
@@ -2162,8 +2572,23 @@
       }
     }
 
+    function shareFirmware(id) {
+      const fw = firmwares.find(f => String(f.id) === String(id));
+      if (!fw) return;
+      const lines = [`📦 ${fw.title}`, `🏷️ Brand: ${fw.category || 'Other'}`];
+      if (fw.price) lines.push(`💰 Price: ${fw.price}`);
+      if (fw.note) lines.push(`📝 ${fw.note}`);
+      const shareText = lines.join('\n') + '\n👇 ကြည့်ရန်:\n';
+      const shareUrl = `${window.location.origin}${window.location.pathname}?fw=${encodeURIComponent(id)}`;
+      if (navigator.share) {
+        navigator.share({ title: fw.title, text: shareText, url: shareUrl }).catch(() => {});
+      } else {
+        navigator.clipboard.writeText(shareText + shareUrl).then(() => showToast('Firmware Share Link ကို Copy ကူးပြီးပါပြီ!')).catch(() => showToast('Copy ကူးမရပါ', 'error'));
+      }
+    }
+
     function exportJsonData() {
-      const blob = new Blob([JSON.stringify({ items, rentals, services }, null, 2)], { type: 'application/json' });
+      const blob = new Blob([JSON.stringify({ items, rentals, services, firmwares }, null, 2)], { type: 'application/json' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a'); a.href = url; a.download = 'mmsh-backup.json'; a.click();
       URL.revokeObjectURL(url);
@@ -2181,10 +2606,11 @@
             if (Array.isArray(parsed.items)) items = parsed.items;
             if (Array.isArray(parsed.rentals)) rentals = parsed.rentals;
             if (Array.isArray(parsed.services)) services = parsed.services;
+            if (Array.isArray(parsed.firmwares)) firmwares = parsed.firmwares;
           }
-          saveItems(); saveRentals(); saveServices();
-          renderAdminTable(); renderAdminRentalTable(); renderAdminServiceTable();
-          renderSoftwareHub(); renderRentals(); renderRemoteServices();
+          saveItems(); saveRentals(); saveServices(); saveFirmwares();
+          renderAdminTable(); renderAdminRentalTable(); renderAdminFirmwareTable(); renderAdminServiceTable();
+          renderSoftwareHub(); renderRentals(); renderFirmwares(); renderRemoteServices();
           showToast('JSON Data ထည့်သွင်းပြီးပါပြီ။');
         } catch (err) { showToast('JSON ဖိုင်ပုံစံ မမှန်ပါ။', 'error'); }
       };
@@ -2196,6 +2622,7 @@
       loadLocalData();
       setLanguage(currentLang);
       syncItemTypeUi();
+      syncFwFormUi();
       switchTab('home');
       switchAdminSub('software');
       checkSharedItem();
@@ -2203,6 +2630,24 @@
 
     function checkSharedItem() {
       const params = new URLSearchParams(window.location.search);
+      const sharedFwId = params.get('fw');
+      if (sharedFwId) {
+        let tries = 0;
+        const fwTimer = setInterval(() => {
+          tries++;
+          const found = firmwares.find(f => String(f.id) === String(sharedFwId));
+          if (found) {
+            clearInterval(fwTimer);
+            document.title = `${found.title} — MMSH Mobile Service`;
+            activeFwCategory = 'All';
+            switchTab('firmware');
+            const searchBox = document.getElementById('fwSearchInput');
+            if (searchBox) { searchBox.value = found.title; searchBox.dispatchEvent(new Event('input')); }
+            renderFirmwares();
+          } else if (tries > 15) { clearInterval(fwTimer); }
+        }, 500);
+        return;
+      }
       const sharedId = params.get('item');
       if (!sharedId) return;
       let tries = 0;
@@ -2242,6 +2687,7 @@
     const itemsCol = collection(db, "software_items");
     const rentalsCol = collection(db, "rental_tools");
     const servicesCol = collection(db, "remote_services");
+    const firmwaresCol = collection(db, "firmware_items");
     const auth = getAuth(app);
     const provider = new GoogleAuthProvider();
     const adminProvider = new GoogleAuthProvider();
@@ -2271,6 +2717,14 @@
       renderRemoteServices();
       renderAdminServiceTable();
     }, (err) => console.error("Firestore services sync error:", err));
+
+    // 3B. Live Sync: Firmwares
+    onSnapshot(firmwaresCol, (snapshot) => {
+      firmwares = snapshot.docs.map((d) => ({ ...d.data(), id: d.id }));
+      saveFirmwares();
+      renderFirmwares();
+      renderAdminFirmwareTable();
+    }, (err) => console.error("Firestore firmwares sync error:", err));
 
     // 4. Software & Hardware Firestore CRUD
     window.fbAddItem = async (itemData) => {
@@ -2325,6 +2779,28 @@
     };
     window.fbDeleteService = async (id) => {
       await deleteDoc(doc(db, "remote_services", String(id)));
+    };
+
+    // 6B. Firmwares Firestore CRUD
+    window.fbAddFirmware = async (data) => {
+      await addDoc(firmwaresCol, { ...data, createdAt: serverTimestamp() });
+    };
+    window.fbUpdateFirmware = async (id, data) => {
+      try {
+        await updateDoc(doc(db, "firmware_items", String(id)), data);
+      } catch (err) {
+        if (err && err.code === "not-found") {
+          const snap = await getDocs(query(firmwaresCol, where("id", "==", id)));
+          if (!snap.empty) {
+            await updateDoc(doc(db, "firmware_items", snap.docs[0].id), data);
+            return;
+          }
+        }
+        throw err;
+      }
+    };
+    window.fbDeleteFirmware = async (id) => {
+      await deleteDoc(doc(db, "firmware_items", String(id)));
     };
 
     // 7. Normal User Gmail Login / Logout
@@ -2419,6 +2895,7 @@
           adminDash?.classList.remove("hidden");
           renderAdminTable();
           renderAdminRentalTable();
+          renderAdminFirmwareTable();
           renderAdminServiceTable();
         }
       } else {
