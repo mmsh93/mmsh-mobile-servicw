@@ -271,6 +271,7 @@
         <a href="frp.html" class="block md:hidden px-3 py-2.5 rounded-xl text-sm font-semibold text-cyan-300 hover:text-white hover:bg-slate-800">FRP Bypass</a>
         <button data-tab="software" class="nav-tab-mobile w-full text-left px-3 py-2.5 rounded-xl text-sm font-semibold transition cursor-pointer">Software &amp; Hardware</button>
         <button data-tab="services" class="nav-tab-mobile w-full text-left px-3 py-2.5 rounded-xl text-sm font-semibold transition cursor-pointer">Remote Service</button>
+        <button id="mobileAdminBtn" onclick="openAdminTab()" class="hidden w-full text-left px-3 py-2.5 rounded-xl text-sm font-bold text-amber-400 hover:bg-slate-800 transition cursor-pointer">🛡️ Admin Dashboard</button>
         <div id="mobileUserStatus" class="hidden pt-2 mt-1 border-t border-slate-800/80 px-3 items-center justify-between text-xs">
           <span id="mobileUserEmail" class="text-cyan-300 font-mono truncate max-w-[200px]"></span>
           <button onclick="userGoogleSignOut()" data-i18n="signOut" class="text-rose-400 font-semibold cursor-pointer">ထွက်ရန်</button>
@@ -2758,6 +2759,14 @@
 
     // ---------- 15. INIT ----------
     window.addEventListener('load', () => {
+      try {
+        if (localStorage.getItem('mmsh_is_admin') === '1') {
+          const btn = document.getElementById('headerAdminBtn');
+          btn?.classList.remove('hidden');
+          btn?.classList.add('flex');
+          document.getElementById('mobileAdminBtn')?.classList.remove('hidden');
+        }
+      } catch (e) {}
       loadLocalData();
       setLanguage(currentLang);
       syncItemTypeUi();
@@ -3093,7 +3102,7 @@
 
   <!-- ==================== FIREBASE LIVE SYNC & AUTH MODULE ==================== -->
   <script type="module">
-    import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+    import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged, setPersistence, browserLocalPersistence } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
     import { getFirestore, collection, onSnapshot, addDoc, updateDoc, deleteDoc, doc, serverTimestamp, query, getDocs, where } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
@@ -3114,6 +3123,7 @@
     const servicesCol = collection(db, "remote_services");
     const firmwaresCol = collection(db, "firmware_items");
     const auth = getAuth(app);
+    setPersistence(auth, browserLocalPersistence).catch(console.error);
     const provider = new GoogleAuthProvider();
     const adminProvider = new GoogleAuthProvider();
     adminProvider.setCustomParameters({ prompt: "select_account" });
@@ -3314,9 +3324,12 @@
       const isVerifiedAdmin = Boolean(user && user.email === ADMIN_EMAIL && user.emailVerified);
       isAdminLoggedIn = isVerifiedAdmin;
 
+      const mobileAdminBtn = document.getElementById("mobileAdminBtn");
       if (isVerifiedAdmin) {
+        try { localStorage.setItem('mmsh_is_admin', '1'); } catch (e) {}
         adminBtn?.classList.remove("hidden");
         adminBtn?.classList.add("flex");
+        mobileAdminBtn?.classList.remove("hidden");
         if (adminTab && !adminTab.classList.contains("hidden")) {
           adminGate?.classList.add("hidden");
           adminDash?.classList.remove("hidden");
@@ -3326,8 +3339,10 @@
           renderAdminServiceTable();
         }
       } else {
+        try { localStorage.removeItem('mmsh_is_admin'); } catch (e) {}
         adminBtn?.classList.add("hidden");
         adminBtn?.classList.remove("flex");
+        mobileAdminBtn?.classList.add("hidden");
         adminDash?.classList.add("hidden");
         adminGate?.classList.remove("hidden");
       }
