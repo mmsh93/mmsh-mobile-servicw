@@ -180,11 +180,11 @@
   <!-- Auto Rent Result Modal -->
   <div id="rentResultModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
     <div class="bg-slate-900 border border-slate-700 rounded-2xl p-6 max-w-md w-full shadow-2xl space-y-4">
-      <h3 class="font-bold text-emerald-400 text-base">✅ Order အောင်မြင်ပါသည်</h3>
+      <h3 class="font-bold text-emerald-400 text-base">✅ Order Success</h3>
       <pre id="rentResultText" class="text-xs text-slate-100 bg-slate-950 border border-slate-800 rounded-xl p-3 whitespace-pre-wrap font-mono overflow-x-auto"></pre>
       <div class="flex gap-2">
         <button onclick="copyRentResult()" class="flex-1 py-2.5 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold text-xs cursor-pointer">Copy</button>
-        <button onclick="closeRentResultModal()" class="flex-1 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold text-xs cursor-pointer">ပိတ်မည်</button>
+        <button onclick="closeRentResultModal()" class="flex-1 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold text-xs cursor-pointer">Close</button>
       </div>
     </div>
   </div>
@@ -1841,7 +1841,7 @@ async function checkOrderStatus(orderCode) {
       <div class="bg-slate-900/95 border border-teal-500/40 rounded-2xl px-8 py-7 flex flex-col items-center gap-4 shadow-2xl">
         <div class="w-12 h-12 rounded-full border-4 border-slate-700 border-t-teal-400 animate-spin"></div>
         <div class="flex items-center gap-1.5 text-sm font-semibold text-slate-100">
-          <span>ခေတ္တစောင့်ပေးပါ</span>
+          <span>Loading...</span>
           <span class="flex gap-1 items-center ml-1">
             <span class="w-1.5 h-1.5 rounded-full bg-teal-400 animate-bounce" style="animation-delay:0ms"></span>
             <span class="w-1.5 h-1.5 rounded-full bg-teal-400 animate-bounce" style="animation-delay:150ms"></span>
@@ -1894,7 +1894,8 @@ async function checkOrderStatus(orderCode) {
       if (!window.currentUser) return openUserLoginModal();
       const m = document.getElementById('historyModal'), list = document.getElementById('historyList');
       m.classList.remove('hidden'); m.classList.add('flex');
-      list.innerHTML = `<div class="text-center text-cyan-400 py-6">မှတ်တမ်း ဆွဲယူနေပါသည်...</div>`;
+      list.innerHTML = `<div class="text-center text-cyan-400 py-6">Loading orders...</div>`;
+
       try {
         const res = await fetch(`${MMSH_API}/api/orders?email=${encodeURIComponent(window.currentUser.email)}`);
         const data = await res.json();
@@ -1914,7 +1915,19 @@ async function checkOrderStatus(orderCode) {
       <span class="px-2.5 py-0.5 rounded-full text-xs font-medium shrink-0 ${statusBadge}">${escapeHtml(o.status || 'done')}</span>
     </div>
     <div class="text-sm font-semibold text-amber-200/90 font-mono">${escapeHtml(o.price_mmk ? Number(o.price_mmk).toLocaleString() + ' MMK' : '')}</div>
-    ${o.result ? `<pre class="text-xs text-slate-300 bg-slate-950/90 border border-slate-800 rounded-xl p-3 overflow-x-auto whitespace-pre-wrap break-words leading-relaxed font-mono">${escapeHtml(o.result)}</pre>` : ''}
+   ${(() => {
+  if (!o.result) return '';
+  try {
+    const r = typeof o.result === 'string' ? JSON.parse(o.result) : o.result;
+    const msg = r?.SUCCESS?.[0]?.MESSAGE || r?.ERROR?.[0]?.MESSAGE || '';
+    const ref = r?.SUCCESS?.[0]?.REFERENCEID ? ` (Ref: #${r.SUCCESS[0].REFERENCEID})` : '';
+    const cleanText = msg ? `${msg}${ref}` : 'Processing...';
+    return `<div class="text-xs text-slate-300 bg-slate-950/90 border border-slate-800 rounded-xl p-3 font-mono">${escapeHtml(cleanText)}</div>`;
+  } catch (e) {
+    return '';
+  }
+})()}
+
     <div class="flex items-center justify-between pt-1 gap-2 flex-wrap">
       <span class="text-xs text-slate-400 font-mono">${escapeHtml(o.created_at || '')}</span>
       ${o.order_code ? `<button onclick="checkOrderStatus('${escapeHtml(o.order_code)}')" class="px-4 py-1.5 rounded-xl bg-teal-500/20 hover:bg-teal-500/35 text-teal-200 border border-teal-400/40 text-xs font-semibold cursor-pointer transition">🔄 Get User/Pass</button>` : ''}
