@@ -1834,7 +1834,25 @@ async function checkOrderStatus(orderCode) {
   try {
     const res = await fetch(`${MMSH_API}/api/order/${encodeURIComponent(orderCode)}`);
     const data = await res.json();
-    document.getElementById('rentResultText').textContent = JSON.stringify(data, null, 2);
+
+    // အရင်ဖွင့်ထားတဲ့ History Modal ကို ပိတ်မယ် (အပေါ်မှာ တန်းပေါ်အောင်)
+    const hm = document.getElementById('historyModal');
+    if (hm) { hm.classList.add('hidden'); hm.classList.remove('flex'); }
+
+    // CODE ထဲက User/Pass ကိုပဲ သန့်သန့်ရှင်းရှင်း ခွဲထုတ်မယ်
+    const rawCode = data?.result?.SUCCESS?.[0]?.CODE || '';
+    const cleanCode = rawCode.replace(/<br\s*\/?>/gi, '\n').replace(/\\r\\n|\\n/g, '\n').trim();
+
+    const textEl = document.getElementById('rentResultText');
+    if (cleanCode) {
+      textEl.textContent = `Order Code: ${data.order_code || orderCode}\n\n${cleanCode}`;
+    } else {
+      textEl.textContent = JSON.stringify(data, null, 2);
+    }
+
+    // မျက်လုံးမဝါးအောင် ဖောင့်ဆိုဒ်နဲ့ အရောင်ကို ပြတ်ပြတ်သားသား ပြင်မယ်
+    textEl.className = 'bg-slate-950 border border-emerald-500/40 rounded-xl p-4 text-sm text-emerald-300 font-mono whitespace-pre-wrap break-words leading-relaxed select-all';
+
     const rm = document.getElementById('rentResultModal');
     rm.classList.remove('hidden');
     rm.classList.add('flex');
@@ -1842,6 +1860,7 @@ async function checkOrderStatus(orderCode) {
     showToast('စစ်ဆေး၍ မရပါ: ' + err.message, 'error');
   }
 }
+
 
     async function openHistoryModal() {
       if (!window.currentUser) return openUserLoginModal();
