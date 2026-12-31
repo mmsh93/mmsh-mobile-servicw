@@ -2832,7 +2832,8 @@
       try {
         const res = await fetch(`${MMSH_API}/api/wallet?email=${encodeURIComponent(window.currentUser.email)}`);
         const data = await res.json();
-        const bal = Number(data.balance_mmk ?? data.balance ?? 0);
+        const bal = Number(data.wallet?.balance ?? data.wallet?.balance_mmk ?? data.balance_mmk ?? data.balance ?? 0);
+
         if (balEl) balEl.textContent = `${bal.toLocaleString()} MMK`;
       } catch (err) {
         console.error('Wallet fetch error:', err);
