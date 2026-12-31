@@ -1829,6 +1829,19 @@
         fetchWalletBalance();
       } catch (err) { showToast(err.message, 'error'); }
     }
+async function checkOrderStatus(orderCode) {
+  showToast('gsmeasyunlock မှ User/Pass ဆွဲယူနေပါသည်...');
+  try {
+    const res = await fetch(`${MMSH_API}/api/order/${encodeURIComponent(orderCode)}`);
+    const data = await res.json();
+    document.getElementById('rentResultText').textContent = JSON.stringify(data, null, 2);
+    const rm = document.getElementById('rentResultModal');
+    rm.classList.remove('hidden');
+    rm.classList.add('flex');
+  } catch (err) {
+    showToast('စစ်ဆေး၍ မရပါ: ' + err.message, 'error');
+  }
+}
 
     async function openHistoryModal() {
       if (!window.currentUser) return openUserLoginModal();
@@ -1848,6 +1861,8 @@
             </div>
             <div class="text-[11px] text-amber-300 font-mono">${escapeHtml(o.price_mmk ? Number(o.price_mmk).toLocaleString() + ' MMK' : '')}</div>
             ${o.result ? `<pre class="text-[10px] text-cyan-200 bg-slate-900 border border-slate-800 rounded-lg p-2 whitespace-pre-wrap font-mono overflow-x-auto">${escapeHtml(o.result)}</pre>` : ''}
+            ${o.order_code ? `<button onclick="checkOrderStatus('${escapeHtml(o.order_code)}')" class="mt-1 px-3 py-1.5 rounded-lg bg-cyan-500/20 hover:bg-cyan-500/35 text-cyan-300 border border-cyan-500/40 text-[11px] font-bold cursor-pointer">🔄 Get User/Pass</button>` : ''}
+
             <div class="text-[10px] text-slate-500">${escapeHtml(o.created_at || '')}</div>
           </div>`).join('');
       } catch (err) { list.innerHTML = `<div class="text-center text-rose-400 py-6">Error: ${escapeHtml(err.message)}</div>`; }
