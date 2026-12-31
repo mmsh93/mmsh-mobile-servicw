@@ -3003,13 +3003,14 @@
         showToast(err.message, 'error');
       }
     }
-
-    function closeRentResultModal() {
-      const rm = document.getElementById('rentResultModal');
-      rm.classList.add('hidden'); rm.classList.remove('flex');
-    }
     function copyRentResult() {
-          function openUserLoginModal() {
+      const txt = document.getElementById('rentResultText').textContent;
+      navigator.clipboard?.writeText(txt).then(() => showToast('Copy ကူးပြီးပါပြီ'));
+    }
+
+    function openUserLoginModal() {
+
+   
       const m = document.getElementById('userLoginModal');
       m.classList.remove('hidden'); m.classList.add('flex');
     }
@@ -3136,7 +3137,7 @@
 
       const txt = document.getElementById('rentResultText').textContent;
       navigator.clipboard?.writeText(txt).then(() => showToast('Copy ကူးပြီးပါပြီ'));
-    }
+    
 
     // ---------- VPS API IMPORTER (ADMIN) ----------
     async function loadVpsApiServices() {
