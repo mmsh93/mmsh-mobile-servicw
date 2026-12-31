@@ -190,8 +190,9 @@
   </div>
 
   <!-- Order History Modal -->
-  <div id="historyModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
-    <div class="bg-slate-900 border border-slate-700 rounded-2xl p-6 max-w-lg w-full shadow-2xl space-y-4">
+  <div id="historyModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 p-4">
+  <div class="bg-slate-900 border border-slate-700 rounded-2xl w-full max-w-3xl max-h-[90vh] p-6 flex flex-col">
+
       <div class="flex items-center justify-between">
         <h3 class="font-bold text-white text-base">📜 မှာယူမှု မှတ်တမ်း (Order History)</h3>
         <button onclick="closeHistoryModal()" class="text-slate-400 hover:text-white text-2xl leading-none cursor-pointer">&times;</button>
@@ -1872,18 +1873,28 @@ async function checkOrderStatus(orderCode) {
         const data = await res.json();
         const orders = data.orders || [];
         if (orders.length === 0) { list.innerHTML = `<div class="text-center text-slate-500 py-6">မှာယူထားသော မှတ်တမ်း မရှိသေးပါ။</div>`; return; }
-        list.innerHTML = orders.map(o => `
-          <div class="bg-slate-950 border border-slate-800 rounded-xl p-3 space-y-1.5">
-            <div class="flex items-center justify-between gap-2">
-              <span class="font-bold text-slate-100">${escapeHtml(o.title || o.service_name || 'Tool Order')}</span>
-              <span class="text-emerald-400 font-mono text-[10px]">${escapeHtml(o.status || 'done')}</span>
-            </div>
-            <div class="text-[11px] text-amber-300 font-mono">${escapeHtml(o.price_mmk ? Number(o.price_mmk).toLocaleString() + ' MMK' : '')}</div>
-            ${o.result ? `<pre class="text-[10px] text-cyan-200 bg-slate-900 border border-slate-800 rounded-lg p-2 whitespace-pre-wrap font-mono overflow-x-auto">${escapeHtml(o.result)}</pre>` : ''}
-            ${o.order_code ? `<button onclick="checkOrderStatus('${escapeHtml(o.order_code)}')" class="mt-1 px-3 py-1.5 rounded-lg bg-cyan-500/20 hover:bg-cyan-500/35 text-cyan-300 border border-cyan-500/40 text-[11px] font-bold cursor-pointer">🔄 Get User/Pass</button>` : ''}
+        list.innerHTML = orders.map(o => {
+  const statusText = (o.status || 'done').toLowerCase();
+  const isFailed = statusText.includes('fail') || statusText.includes('reject');
+  const statusBadge = isFailed
+    ? 'bg-rose-500/15 text-rose-300 border border-rose-500/30'
+    : 'bg-emerald-500/15 text-emerald-300 border border-emerald-500/30';
 
-            <div class="text-[10px] text-slate-500">${escapeHtml(o.created_at || '')}</div>
-          </div>`).join('');
+  return `
+  <div class="bg-slate-900/80 border border-slate-700/70 rounded-2xl p-4 space-y-2.5 shadow-sm">
+    <div class="flex items-start justify-between gap-3">
+      <span class="font-bold text-slate-100 text-sm sm:text-base leading-snug">${escapeHtml(o.title || o.service_name || 'Tool Order')}</span>
+      <span class="px-2.5 py-0.5 rounded-full text-xs font-medium shrink-0 ${statusBadge}">${escapeHtml(o.status || 'done')}</span>
+    </div>
+    <div class="text-sm font-semibold text-amber-200/90 font-mono">${escapeHtml(o.price_mmk ? Number(o.price_mmk).toLocaleString() + ' MMK' : '')}</div>
+    ${o.result ? `<pre class="text-xs text-slate-300 bg-slate-950/90 border border-slate-800 rounded-xl p-3 overflow-x-auto whitespace-pre-wrap break-words leading-relaxed font-mono">${escapeHtml(o.result)}</pre>` : ''}
+    <div class="flex items-center justify-between pt-1 gap-2 flex-wrap">
+      <span class="text-xs text-slate-400 font-mono">${escapeHtml(o.created_at || '')}</span>
+      ${o.order_code ? `<button onclick="checkOrderStatus('${escapeHtml(o.order_code)}')" class="px-4 py-1.5 rounded-xl bg-teal-500/20 hover:bg-teal-500/35 text-teal-200 border border-teal-400/40 text-xs font-semibold cursor-pointer transition">🔄 Get User/Pass</button>` : ''}
+    </div>
+  </div>`;
+}).join('');
+
       } catch (err) { list.innerHTML = `<div class="text-center text-rose-400 py-6">Error: ${escapeHtml(err.message)}</div>`; }
     }
 
