@@ -205,6 +205,19 @@
   </div>
 
   <!-- ==================== 1. HEADER & NAVIGATION ==================== -->
+     <!-- Order History Modal -->
+  <div id="historyModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
+    <div class="bg-slate-900 border border-slate-700 rounded-2xl p-6 max-w-lg w-full shadow-2xl space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="font-bold text-white text-base">📜 မှာယူမှု မှတ်တမ်း (Order History)</h3>
+        <button onclick="closeHistoryModal()" class="text-slate-400 hover:text-white text-2xl leading-none cursor-pointer">&times;</button>
+      </div>
+      <div id="historyList" class="max-h-96 overflow-y-auto space-y-2.5 text-xs">
+        <div class="text-center text-slate-400 py-6">ဆွဲယူနေပါသည်...</div>
+      </div>
+    </div>
+  </div>
+
   <header class="sticky top-0 z-40 bg-slate-950/75 backdrop-blur-md border-b border-slate-800/80">
     <div class="max-w-7xl mx-auto px-4 sm:px-6">
       <div class="flex items-center justify-between h-16 sm:h-18 gap-2 sm:gap-3">
@@ -240,27 +253,23 @@
             <button type="button" onclick="setLanguage('en')" data-lang="en" class="lang-btn px-2 py-1 rounded-lg transition cursor-pointer">EN</button>
           </div>
 
+                   <!-- Login Button (Login မဝင်ရသေးရင် ပေါ်မယ်) -->
+          <button id="headerLoginBtn" onclick="openUserLoginModal()" class="px-3 py-1.5 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold text-xs transition cursor-pointer whitespace-nowrap">
+            Login
+          </button>
+
           <!-- Wallet Balance Badge (Login ဝင်ပြီးမှ ပေါ်မယ်) -->
           <div id="walletBadge" class="hidden items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-emerald-500/15 border border-emerald-500/40 text-xs font-bold text-emerald-300">
             <span id="walletBalanceText" class="font-mono whitespace-nowrap">0 MMK</span>
             <button onclick="openTopupModal()" class="px-2 py-0.5 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-[10px] transition cursor-pointer whitespace-nowrap">+ Top-up</button>
+            <button onclick="openHistoryModal()" class="px-2 py-0.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-cyan-300 font-bold text-[10px] transition cursor-pointer whitespace-nowrap">History</button>
           </div>
 
           <div id="userStatusBadge" class="hidden sm:flex items-center gap-2 px-2.5 py-1.5 rounded-xl bg-slate-900 border border-slate-700 text-[11px] text-slate-300" style="display:none;">
-            <span id="userEmailShort" class="hidden xl:inline max-w-[90px] truncate text-cyan-300 font-mono"></span>
+            <span id="userEmailShort" class="hidden"></span>
             <button onclick="userGoogleSignOut()" data-i18n="signOut" class="text-rose-400 hover:underline font-semibold cursor-pointer whitespace-nowrap">ထွက်ရန်</button>
           </div>
 
-          <button onclick="openAdminTab()" id="headerAdminBtn" class="hidden px-2.5 sm:px-3 py-2 rounded-xl text-xs font-bold bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-400 hover:to-orange-400 text-slate-950 shadow-lg shadow-amber-500/20 items-center gap-1.5 transition cursor-pointer">
-            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z"/></svg>
-            <span class="hidden sm:inline">Admin</span>
-          </button>
-
-          <button id="mobileMenuBtn" class="lg:hidden p-2 rounded-xl bg-slate-900 border border-slate-700 text-slate-300 hover:text-white cursor-pointer" aria-label="Menu">
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5"/></svg>
-          </button>
-        </div>
-      </div>
 
       <!-- Mobile Navigation Dropdown -->
       <div id="mobileMenu" class="hidden lg:hidden pb-3 pt-1 border-t border-slate-800/80 space-y-1">
@@ -560,6 +569,8 @@
 
         <!-- Admin Section Switcher -->
         <div class="flex flex-wrap gap-2">
+          <button onclick="switchAdminSub('topups')" data-adminsub="topups" class="admin-sub-btn px-4 py-2.5 rounded-xl text-xs font-bold border transition cursor-pointer">💰 Top-up စီမံရန်</button>
+
           <button onclick="switchAdminSub('software')" data-adminsub="software" class="admin-sub-btn px-4 py-2.5 rounded-xl text-xs font-bold border transition cursor-pointer">Software &amp; Hardware စီမံရန်</button>
           <button onclick="switchAdminSub('rentals')" data-adminsub="rentals" class="admin-sub-btn px-4 py-2.5 rounded-xl text-xs font-bold border transition cursor-pointer">Tool ငှားရန် စီမံရန်</button>
           <button onclick="switchAdminSub('firmware')" data-adminsub="firmware" class="admin-sub-btn px-4 py-2.5 rounded-xl text-xs font-bold border transition cursor-pointer">Firmware စီမံရန်</button>
@@ -856,6 +867,37 @@
                   </tr>
                 </thead>
                 <tbody id="adminFwTableBody" class="divide-y divide-slate-800/80"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+        <!-- ===== ADMIN SUB 4: TOP-UP REQUESTS ===== -->
+        <div id="admin-sub-topups" class="hidden space-y-4">
+          <div class="bg-slate-900 border border-emerald-500/40 rounded-2xl overflow-hidden">
+            <div class="p-4 border-b border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <div>
+                <h3 class="font-bold text-emerald-300 text-sm">💰 User Top-up တောင်းဆိုချက်များ</h3>
+                <p class="text-[11px] text-slate-400">KPay / WavePay စစ်ပြီး ✅ Approve နှိပ်လိုက်တာနဲ့ Wallet ထဲ ငွေတန်းဝင်ပါမယ်</p>
+              </div>
+              <div class="flex items-center gap-2">
+                <button onclick="setAdminApiKey()" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-amber-300 border border-amber-500/40 text-xs font-bold cursor-pointer">🔑 Admin Key</button>
+                <button onclick="loadAdminTopups()" class="px-3 py-1.5 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 border border-emerald-500/40 text-xs font-bold cursor-pointer">🔄 Refresh</button>
+              </div>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left text-xs">
+                <thead class="bg-slate-950/70 text-slate-400 border-b border-slate-800">
+                  <tr>
+                    <th class="px-4 py-3 font-semibold">#ID / User</th>
+                    <th class="px-4 py-3 font-semibold">Amount</th>
+                    <th class="px-4 py-3 font-semibold">Method / Ref</th>
+                    <th class="px-4 py-3 font-semibold">Status</th>
+                    <th class="px-4 py-3 font-semibold text-right">Action</th>
+                  </tr>
+                </thead>
+                <tbody id="adminTopupTableBody" class="divide-y divide-slate-800/80">
+                  <tr><td colspan="5" class="px-4 py-6 text-center text-slate-500">🔑 Admin Key ထည့်ပြီး Refresh နှိပ်ပါ...</td></tr>
+                </tbody>
               </table>
             </div>
           </div>
@@ -1893,6 +1935,9 @@
     function openAdminTab() { switchTab('admin'); }
 
     function switchAdminSub(sub) {
+            document.getElementById('admin-sub-topups')?.classList.toggle('hidden', sub !== 'topups');
+      if (sub === 'topups') loadAdminTopups();
+
       document.getElementById('admin-sub-software').classList.toggle('hidden', sub !== 'software');
       document.getElementById('admin-sub-rentals').classList.toggle('hidden', sub !== 'rentals');
       document.getElementById('admin-sub-firmware').classList.toggle('hidden', sub !== 'firmware');
@@ -2964,6 +3009,131 @@
       rm.classList.add('hidden'); rm.classList.remove('flex');
     }
     function copyRentResult() {
+          function openUserLoginModal() {
+      const m = document.getElementById('userLoginModal');
+      m.classList.remove('hidden'); m.classList.add('flex');
+    }
+
+    function closeHistoryModal() {
+      const m = document.getElementById('historyModal');
+      m.classList.add('hidden'); m.classList.remove('flex');
+    }
+
+    async function openHistoryModal() {
+      if (!window.currentUser) return openUserLoginModal();
+      const m = document.getElementById('historyModal');
+      const list = document.getElementById('historyList');
+      m.classList.remove('hidden'); m.classList.add('flex');
+      list.innerHTML = `<div class="text-center text-cyan-400 py-6">မှတ်တမ်း ဆွဲယူနေပါသည်...</div>`;
+      try {
+        const res = await fetch(`${MMSH_API}/api/orders?email=${encodeURIComponent(window.currentUser.email)}`);
+        const data = await res.json();
+        const orders = data.orders || [];
+        if (orders.length === 0) {
+          list.innerHTML = `<div class="text-center text-slate-500 py-6">မှာယူထားသော မှတ်တမ်း မရှိသေးပါ။</div>`;
+          return;
+        }
+        list.innerHTML = orders.map(o => `
+          <div class="bg-slate-950 border border-slate-800 rounded-xl p-3 space-y-1.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-bold text-slate-100">${escapeHtml(o.title || o.service_name || 'Tool Order')}</span>
+              <span class="text-emerald-400 font-mono text-[10px]">${escapeHtml(o.status || 'done')}</span>
+            </div>
+            <div class="text-[11px] text-amber-300 font-mono">${escapeHtml(o.price_mmk ? Number(o.price_mmk).toLocaleString() + ' MMK' : '')}</div>
+            ${o.result ? `<pre class="text-[10px] text-cyan-200 bg-slate-900 border border-slate-800 rounded-lg p-2 whitespace-pre-wrap font-mono overflow-x-auto">${escapeHtml(o.result)}</pre>` : ''}
+            <div class="text-[10px] text-slate-500">${escapeHtml(o.created_at || '')}</div>
+          </div>
+        `).join('');
+      } catch (err) {
+        list.innerHTML = `<div class="text-center text-rose-400 py-6">Error: ${escapeHtml(err.message)}</div>`;
+      }
+    }
+
+    function getAdminApiKey() {
+      return localStorage.getItem('mmsh_admin_api_key') || '';
+    }
+    function setAdminApiKey() {
+      const k = prompt('VPS web_api.py ထဲက ADMIN_SECRET_KEY ကို ထည့်ပါ:', getAdminApiKey());
+      if (k !== null) {
+        localStorage.setItem('mmsh_admin_api_key', k.trim());
+        showToast('Admin Key သိမ်းပြီးပါပြီ');
+        loadAdminTopups();
+      }
+    }
+
+    async function loadAdminTopups() {
+      const tbody = document.getElementById('adminTopupTableBody');
+      if (!tbody) return;
+      const key = getAdminApiKey();
+      if (!key) {
+        tbody.innerHTML = `<tr><td colspan="5" class="px-4 py-6 text-center text-amber-300">🔑 Admin Key ခလုတ်ကို နှိပ်ပြီး Secret Key ထည့်ပေးပါ</td></tr>`;
+        return;
+      }
+      tbody.innerHTML = `<tr><td colspan="5" class="px-4 py-6 text-center text-cyan-400">ဆွဲယူနေပါသည်...</td></tr>`;
+      try {
+        const res = await fetch(`${MMSH_API}/api/admin/topups`, {
+          headers: { 'X-Admin-Key': key }
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error || 'Unauthorized');
+        const list = data.topups || [];
+        if (list.length === 0) {
+          tbody.innerHTML = `<tr><td colspan="5" class="px-4 py-6 text-center text-slate-500">Top-up တောင်းဆိုချက် မရှိသေးပါ။</td></tr>`;
+          return;
+        }
+        tbody.innerHTML = list.map(t => {
+          const isPending = t.status === 'pending';
+          const statusBadge = t.status === 'approved'
+            ? `<span class="px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 text-[10px] font-bold">approved</span>`
+            : t.status === 'rejected'
+              ? `<span class="px-2 py-0.5 rounded-full bg-rose-500/20 text-rose-300 text-[10px] font-bold">rejected</span>`
+              : `<span class="px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 text-[10px] font-bold">pending</span>`;
+          const actionBtns = isPending
+            ? `<button onclick="handleAdminTopupAction(${t.id}, 'approve')" class="px-2.5 py-1 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-[11px] cursor-pointer">✅ Approve</button>
+               <button onclick="handleAdminTopupAction(${t.id}, 'reject')" class="px-2.5 py-1 rounded-lg bg-rose-500/20 hover:bg-rose-500/35 text-rose-300 font-bold text-[11px] cursor-pointer">❌ Reject</button>`
+            : `<span class="text-slate-500 text-[10px]">ပြီးစီး</span>`;
+          return `
+            <tr class="hover:bg-slate-800/40 transition">
+              <td class="px-4 py-3">
+                <div class="font-bold text-slate-100">#${t.id}</div>
+                <div class="text-[11px] text-cyan-300 font-mono">${escapeHtml(t.email || '')}</div>
+              </td>
+              <td class="px-4 py-3 font-mono font-bold text-amber-300">${Number(t.amount_mmk || 0).toLocaleString()} MMK</td>
+              <td class="px-4 py-3">
+                <div class="text-slate-200">${escapeHtml(t.method || '')}</div>
+                <div class="text-[11px] text-slate-400 font-mono">Ref: ${escapeHtml(t.tx_ref || '-')}</div>
+              </td>
+              <td class="px-4 py-3">${statusBadge}</td>
+              <td class="px-4 py-3 text-right space-x-1 whitespace-nowrap">${actionBtns}</td>
+            </tr>
+          `;
+        }).join('');
+      } catch (err) {
+        tbody.innerHTML = `<tr><td colspan="5" class="px-4 py-6 text-center text-rose-400">Error: ${escapeHtml(err.message)}</td></tr>`;
+      }
+    }
+
+    async function handleAdminTopupAction(id, action) {
+      const label = action === 'approve' ? 'အတည်ပြုပြီး ငွေထည့်ပေးမလား?' : 'ပယ်ဖျက် (Reject) မလား?';
+      if (!confirm(`Top-up #${id} ကို ${label}`)) return;
+      try {
+        const res = await fetch(`${MMSH_API}/api/admin/topup/action`, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'X-Admin-Key': getAdminApiKey()
+          },
+          body: JSON.stringify({ id, action })
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error || 'မအောင်မြင်ပါ');
+        showToast(action === 'approve' ? `Top-up #${id} ငွေထည့်ပေးပြီးပါပြီ!` : `Top-up #${id} ပယ်ဖျက်လိုက်ပါပြီ`);
+        loadAdminTopups();
+      } catch (err) {
+        showToast(err.message, 'error');
+      }
+    }
+
       const txt = document.getElementById('rentResultText').textContent;
       navigator.clipboard?.writeText(txt).then(() => showToast('Copy ကူးပြီးပါပြီ'));
     }
@@ -3313,11 +3483,15 @@
       if (user) {
         userEmailShort.textContent = user.email;
         userBadge.style.display = '';
+                document.getElementById('headerLoginBtn')?.classList.add('hidden');
+
         mobileUserEmail.textContent = user.email;
         mobileUserStatus?.classList.remove("hidden");
         mobileUserStatus?.classList.add("flex");
       } else {
         userBadge.style.display = 'none';
+                document.getElementById('headerLoginBtn')?.classList.remove('hidden');
+
         mobileUserStatus?.classList.add("hidden");
         mobileUserStatus?.classList.remove("flex");
       }
