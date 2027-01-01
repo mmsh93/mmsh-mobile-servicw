@@ -183,7 +183,8 @@
       <h3 class="font-bold text-emerald-400 text-base">✅ Order Success</h3>
       <pre id="rentResultText" class="text-xs text-slate-100 bg-slate-950 border border-slate-800 rounded-xl p-3 whitespace-pre-wrap font-mono overflow-x-auto"></pre>
       <div class="flex gap-2">
-        <button onclick="copyRentResult()" class="flex-1 py-2.5 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold text-xs cursor-pointer">Copy</button>
+        <button id="copyRentResultBtn" onclick="copyRentResult()" class="flex-1 py-2.5 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 text-sm font-bold cursor-pointer transition">Copy</button>
+
         <button onclick="closeRentResultModal()" class="flex-1 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold text-xs cursor-pointer">Close</button>
       </div>
     </div>
@@ -1740,10 +1741,7 @@
       rm.classList.add('hidden'); rm.classList.remove('flex');
     }
 
-    function copyRentResult() {
-      const txt = document.getElementById('rentResultText').textContent;
-      navigator.clipboard?.writeText(txt).then(() => showToast('Copy ကူးပြီးပါပြီ'));
-    }
+   
 
     function closeHistoryModal() {
       const m = document.getElementById('historyModal');
@@ -1793,20 +1791,82 @@
       } catch (err) { showToast(err.message, 'error'); }
       finally { btn.disabled = false; btn.textContent = 'တောင်းဆိုချက် ပို့မည် (Submit)'; }
     });
+    function copyRentResult() {
+  const text = document.getElementById('rentResultText')?.textContent || '';
+  if (!text) return;
+
+  navigator.clipboard.writeText(text).then(() => {
+    const btn = document.getElementById('copyRentResultBtn');
+    if (btn) {
+      const oldText = btn.textContent;
+      btn.textContent = '✓ Copied!';
+      btn.classList.remove('bg-cyan-500', 'hover:bg-cyan-400');
+      btn.classList.add('bg-emerald-500', 'text-slate-950');
+      setTimeout(() => {
+        btn.textContent = oldText;
+        btn.classList.remove('bg-emerald-500');
+        btn.classList.add('bg-cyan-500', 'hover:bg-cyan-400');
+      }, 2000);
+    }
+    if (typeof showToast === 'function') showToast('Copied to clipboard!');
+  });
+}
+
+function showCenterConfirm(title, message) {
+  return new Promise((resolve) => {
+    const old = document.getElementById('mmshConfirmModal');
+    if (old) old.remove();
+
+    const modal = document.createElement('div');
+    modal.id = 'mmshConfirmModal';
+    modal.className = 'fixed inset-0 z-[9999] bg-black/70 backdrop-blur-sm flex items-center justify-center p-4';
+    modal.innerHTML = `
+      <div class="bg-slate-900 border border-slate-700 rounded-2xl w-full max-w-md p-6 shadow-2xl space-y-5">
+        <h3 class="text-lg font-bold text-slate-100 text-center">${escapeHtml(title)}</h3>
+        <p class="text-sm text-slate-300 text-center leading-relaxed">${escapeHtml(message)}</p>
+        <div class="flex gap-3 pt-1">
+          <button id="mmshConfirmCancel" class="flex-1 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-sm font-semibold border border-slate-600 cursor-pointer transition">Cancel</button>
+          <button id="mmshConfirmOk" class="flex-1 py-2.5 rounded-xl bg-teal-500 hover:bg-teal-400 text-slate-950 text-sm font-bold cursor-pointer transition">Confirm</button>
+        </div>
+      </div>
+    `;
+    document.body.appendChild(modal);
+
+    const cleanup = (val) => { modal.remove(); resolve(val); };
+    modal.querySelector('#mmshConfirmCancel').onclick = () => cleanup(false);
+    modal.querySelector('#mmshConfirmOk').onclick = () => cleanup(true);
+  });
+}
 
     async function handleAutoRent(rentalId) {
       if (!window.currentUser) return openUserLoginModal();
       const r = rentals.find(x => String(x.id) === String(rentalId));
       if (!r || !r.service_id) return showToast('ဤ Tool သည် Auto Rent မချိတ်ရသေးပါ — Telegram မှ ဆက်သွယ်ပါ', 'error');
-      if (!confirm(`"${r.title}" ကို ${r.price} ဖြင့် Wallet မှ ငွေဖြတ်ပြီး အငှားယူမလား?`)) return;
-      showToast('Order တင်နေပါသည်... ခဏစောင့်ပါ');
+      const confirmed = await showCenterConfirm(
+  'Confirm Rental Order',
+  `Rent "${r.title}" for ${r.price} from your Wallet?`
+);
+if (!confirmed) return;
+showToast('Placing your order... Please wait.');
+
       try {
         const res = await fetch(`${MMSH_API}/api/rent`, {
           method: 'POST', headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ email: window.currentUser.email, service_id: r.service_id, title: r.title })
         });
-        const data = await res.json(); if (!res.ok) throw new Error(data.error || 'ငှားရမ်းမှု မအောင်မြင်ပါ');
-        document.getElementById('rentResultText').textContent = data.result || data.credentials || JSON.stringify(data, null, 2);
+        const data = await res.json(); if (!res.ok) throw new Error(data.error || 'Rental failed');
+        const textEl = document.getElementById('rentResultText');
+if (data.order_code) {
+  textEl.textContent =
+    `✅ Order Submitted Successfully!\n\n` +
+    `Order Code : ${data.order_code}\n` +
+    `Ref ID     : #${data.reference_id || '-'}\n` +
+    `Status     : ${data.status || 'submitted'}\n\n` +
+    `Go to "History" -> "Get User/Pass" to view your login details.`;
+} else {
+  textEl.textContent = data.result || data.credentials || 'Order submitted successfully.';
+}
+
         const rm = document.getElementById('rentResultModal'); rm.classList.remove('hidden'); rm.classList.add('flex');
         fetchWalletBalance();
       } catch (err) { showToast(err.message, 'error'); }
@@ -1817,15 +1877,31 @@
       const s = services.find(x => String(x.id) === String(serviceDocId));
       if (!s || !s.service_id) return showToast('ဤ Service သည် Auto Order မချိတ်ရသေးပါ — Telegram မှ ဆက်သွယ်ပါ', 'error');
       const priceLabel = s.priceMmk || s.priceUsd || '';
-      if (!confirm(`"${s.title}" ကို ${priceLabel} ဖြင့် Wallet မှ ငွေဖြတ်ပြီး Order တင်မလား?`)) return;
-      showToast('Order တင်နေပါသည်... ခဏစောင့်ပါ');
+    const confirmed = await showCenterConfirm(
+  'Confirm Remote Order',
+  `Order "${s.title}" for ${priceLabel} from your Wallet?`
+);
+if (!confirmed) return;
+showToast('Placing your order... Please wait.');
+
       try {
         const res = await fetch(`${MMSH_API}/api/rent`, {
           method: 'POST', headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ email: window.currentUser.email, service_id: s.service_id, title: s.title })
         });
         const data = await res.json(); if (!res.ok) throw new Error(data.error || 'Order မအောင်မြင်ပါ');
-        document.getElementById('rentResultText').textContent = data.result || data.credentials || JSON.stringify(data, null, 2);
+       const textEl = document.getElementById('rentResultText');
+if (data.order_code) {
+  textEl.textContent =
+    `✅ Order Submitted Successfully!\n\n` +
+    `Order Code : ${data.order_code}\n` +
+    `Ref ID     : #${data.reference_id || '-'}\n` +
+    `Status     : ${data.status || 'submitted'}\n\n` +
+    `Go to "History" -> "Get User/Pass" to view your details.`;
+} else {
+  textEl.textContent = data.result || data.credentials || 'Order submitted successfully.';
+}
+
         const rm = document.getElementById('rentResultModal'); rm.classList.remove('hidden'); rm.classList.add('flex');
         fetchWalletBalance();
       } catch (err) { showToast(err.message, 'error'); }
@@ -1914,7 +1990,15 @@ async function checkOrderStatus(orderCode) {
       <span class="font-bold text-slate-100 text-sm sm:text-base leading-snug">${escapeHtml(o.title || o.service_name || 'Tool Order')}</span>
       <span class="px-2.5 py-0.5 rounded-full text-xs font-medium shrink-0 ${statusBadge}">${escapeHtml(o.status || 'done')}</span>
     </div>
-    <div class="text-sm font-semibold text-amber-200/90 font-mono">${escapeHtml(o.price_mmk ? Number(o.price_mmk).toLocaleString() + ' MMK' : '')}</div>
+    ${(() => {
+  const titleKey = String(o.title || o.service_name || '').trim().toLowerCase();
+  const matched =
+    (typeof rentals !== 'undefined' ? rentals : []).find(x => String(x.title || '').trim().toLowerCase() === titleKey) ||
+    (typeof services !== 'undefined' ? services : []).find(x => String(x.title || '').trim().toLowerCase() === titleKey);
+  const displayPrice = matched?.price || matched?.priceMmk || (o.price_mmk ? Number(o.price_mmk).toLocaleString() + ' MMK' : '');
+  return `<div class="text-sm font-semibold text-amber-200/90 font-mono">${escapeHtml(displayPrice)}</div>`;
+})()}
+
    ${(() => {
   if (!o.result) return '';
   try {
