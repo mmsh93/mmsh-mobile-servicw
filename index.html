@@ -972,6 +972,12 @@
           <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="currentColor"><path d="M12.01 2C6.48 2 2.2 5.91 2.2 10.74c0 2.75 1.35 5.21 3.49 6.82v3.35c0 .44.49.7.85.46l2.96-1.95c.81.19 1.65.29 2.51.29 5.53 0 9.8-3.91 9.8-8.97S17.54 2 12.01 2zm4.82 12.33c-.22.61-1.26 1.17-1.74 1.24-.45.06-1.02.09-1.65-.1-.39-.12-.89-.29-1.53-.56-2.69-1.15-4.44-3.85-4.57-4.03-.13-.18-1.09-1.45-1.09-2.76 0-1.31.69-1.95.94-2.22.24-.27.53-.34.71-.34h.51c.16 0 .38-.06.6.46.22.53.75 1.84.82 1.97.07.13.11.29.02.47-.09.18-.13.29-.27.45-.13.16-.28.35-.4.47-.13.13-.27.28-.12.55.16.27.69 1.14 1.49 1.84 1.02.91 1.88 1.19 2.15 1.33.27.13.42.11.58-.07.16-.18.67-.78.85-1.05.18-.27.36-.22.6-.13.24.09 1.56.74 1.83.87.27.13.45.2.51.31.07.12.07.65-.15 1.26z"/></svg>
           <span>09670145127</span>
         </a>
+        <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-slate-800/80 border border-slate-700 text-xs text-slate-300">
+  <span>👁</span>
+  <span id="siteViewCount" class="font-mono font-semibold text-cyan-300">...</span>
+  <span>views</span>
+</div>
+
       </div>
     </div>
   </footer>
@@ -2332,6 +2338,22 @@ async function checkOrderStatus(orderCode) {
         adminDash?.classList.add("hidden"); adminGate?.classList.remove("hidden");
       }
     });
+    const viewMethod = sessionStorage.getItem('mmsh_viewed') ? 'GET' : 'POST';
+
+fetch(`${MMSH_API}/api/view`, { method: viewMethod })
+  .then(r => r.json())
+  .then(d => {
+    sessionStorage.setItem('mmsh_viewed', '1');
+    const el = document.getElementById('siteViewCount');
+    if (el && d.views !== undefined) {
+      el.textContent = Number(d.views).toLocaleString();
+    }
+  })
+  .catch(() => {
+    const el = document.getElementById('siteViewCount');
+    if (el) el.textContent = '0';
+  });
+
   </script>
 </body>
 </html>
