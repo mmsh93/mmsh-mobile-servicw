@@ -1922,12 +1922,24 @@ showToast('Placing your order... Please wait.');
           method: 'POST', headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ email: window.currentUser.email, service_id: r.service_id, title: r.title })
         });
-        const text = await res.text();
+              const text = await res.text();
         let data = {};
         try { data = JSON.parse(text); } catch (e) {}
-        if (!res.ok) {
-          throw new Error(data.error || data.message || text || `Error ${res.status}`);
+        if (!res.ok || data.ok === false || data.status === 'failed') {
+          let errMsg =
+            data.error ||
+            data.message ||
+            data?.response?.ERROR?.[0]?.FULL_DESCRIPTION ||
+            data?.response?.ERROR?.[0]?.MESSAGE ||
+            'Rental failed';
+          errMsg = String(errMsg).replace(/<[^>]*>/g, '').replace(/^error:\s*/i, '').trim();
+          if (errMsg.toLowerCase().includes('not enough credit') || errMsg.toLowerCase().includes('insufficient')) {
+            errMsg = 'လက်ကျန်ငွေ (သို့) Server Credit မလုံလောက်ပါ။';
+          }
+          throw new Error(errMsg);
         }
+
+        
 
 
         const textEl = document.getElementById('rentResultText');
