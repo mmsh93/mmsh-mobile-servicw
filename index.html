@@ -1922,7 +1922,12 @@ showToast('Placing your order... Please wait.');
           method: 'POST', headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ email: window.currentUser.email, service_id: r.service_id, title: r.title })
         });
-        const data = await res.json(); if (!res.ok) throw new Error(data.error || 'Rental failed');
+        const data = await res.json();
+if (!res.ok) {
+  const msg = data.error || data.message || data.msg || 'Rental failed';
+  throw new Error(msg.toLowerCase().includes('insufficient') || msg.toLowerCase().includes('balance') ? 'ငွေမလုံလောက်ပါ။ ကျေးဇူးပြု၍ ငွေအရင်ဖြည့်ပါ (Insufficient balance)' : msg);
+}
+
         const textEl = document.getElementById('rentResultText');
 if (data.order_code) {
   textEl.textContent =
