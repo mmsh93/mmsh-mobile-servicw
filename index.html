@@ -2263,9 +2263,43 @@ async function checkOrderStatus(orderCode) {
 
     window.fbAddRental = async (d) => addDoc(rentalsCol, { ...d, createdAt: serverTimestamp() });
     window.fbUpdateRental = async (id, d) => {
-      try { await updateDoc(doc(db, "rental_tools", String(id)), d); }
-      catch (err) { if (err?.code === "not-found") { const snap = await getDocs(query(rentalsCol, where("id", "==", id))); if (!snap.empty) return updateDoc(doc(db, "rental_tools", snap.docs[0].id), d); } throw err; }
-    };
+  try {
+    await updateDoc(doc(db, "rental_tools", String(id)), d);
+  } catch (err) {
+    if (err?.code === "not-found") {
+      const snap = await getDocs(query(rentalsCol, where("id", "==", id)));
+      if (!snap.empty) {
+        await updateDoc(doc(db, "rental_tools", snap.docs[0].id), d);
+      } else {
+        throw err;
+      }
+    } else {
+      throw err;
+    }
+  }
+
+  // VPS SQLite (mmsh_database.sqlite3) ကိုပါ တစ်ပြိုင်တည်း update လုပ်ရန်
+  try {
+    const sid = d.service_id || d.serviceId;
+    const rawPrice = d.price ?? d.customer_price_mmk;
+    if (sid && rawPrice !== undefined && rawPrice !== null) {
+      const cleanPrice = parseInt(String(rawPrice).replace(/[^0-9]/g, ""), 10);
+      if (!isNaN(cleanPrice)) {
+        await fetch("/api/admin/update_price", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            service_id: String(sid),
+            customer_price_mmk: cleanPrice
+          })
+        });
+      }
+    }
+  } catch (apiErr) {
+    console.error("VPS price sync error:", apiErr);
+  }
+};
+
     window.fbDeleteRental = async (id) => deleteDoc(doc(db, "rental_tools", String(id)));
 
     window.fbAddService = async (d) => addDoc(servicesCol, { ...d, createdAt: serverTimestamp() });
