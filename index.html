@@ -2285,7 +2285,8 @@ async function checkOrderStatus(orderCode) {
     if (sid && rawPrice !== undefined && rawPrice !== null) {
       const cleanPrice = parseInt(String(rawPrice).replace(/[^0-9]/g, ""), 10);
       if (!isNaN(cleanPrice)) {
-        await fetch("/api/admin/update_price", {
+        await fetch(`${MMSH_API}/api/admin/update_price`, {
+
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
